@@ -289,3 +289,7 @@ Laboratory only: layered procedural humanoid meshes, facial features, leather an
 
 ## v0.7.4.7
 Laboratory only: wider sweep, guard-directed blade orientation and rebound, directional defender recoil including blocked outcomes, staff geometry and shield/armour details. Outcome remains predetermined; guard alignment is approximate, not a collision solver. Existing narration and campaign unchanged. Syntax checked; visual approval pending.
+
+
+## v0.7.4.8 — Dynamic laboratory motion
+Laboratory only: separate pelvis and torso, two-bone leg IK with forward knee bend, wider lateral sweep and sidestep, cubic pose interpolation, bevelled blade and additional anatomy/armour geometry. Existing attack durations, outcomes and audio retained. Procedural approximation; foot planting during root translation and exact collision not guaranteed. Syntax/ZIP checks only; visual approval pending.

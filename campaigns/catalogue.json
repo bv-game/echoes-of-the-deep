@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "campaigns": [
+    {
+      "id": "original",
+      "title": "Echoes of the Deep",
+      "path": "echoes-of-the-deep/campaign.json"
+    }
+  ]
+}

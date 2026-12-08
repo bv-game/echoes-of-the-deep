@@ -197,3 +197,7 @@ Explore consolidates room searches, adjacent trap disarming and furniture. Dwarf
 - Triggered traps stay active until disarmed by Dwarf (100%) or Wizard (75%); any hero may cross, triggering damage and forced turn end. Leaving a trap does not trigger it. Disarmed traps safe. Prototype generic camera recoil/flash; distinct trap models and longer specialist animations planned.
 - Door geometry prepared before opening; discovery remains separate. Furniture top details and visibility improved. Dark persistent discovery dialog. Existing test save retained; restart to retest.
 - Final campaign normally at most one secret per room; exceptions for larger chambers. Full source/device regression pending.
+
+
+## v0.6.3
+Prototype Move & Attack via enemy inspection, using selected adjacent route or shortest explored route; interruptions cancel follow-up. Known trap crossing warning and avoidance (Barbarian 50%, Dwarf 2/3, Elf 5/6, Wizard 50%); unknown traps trigger. Corner markers on restored/revealed traps. Dark dialogs, brick wall material, three procedural attack motions, pause performance readout. Diagonal ranges, detailed defence/spell variants and articulated models pending. Browser testing pending. Campaign target 12 linked quests, future expansions 8–15.

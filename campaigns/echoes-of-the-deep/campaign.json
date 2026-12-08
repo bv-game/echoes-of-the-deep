@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "original",
+  "title": "Echoes of the Deep",
+  "plannedQuests": 12,
+  "board": "board.json",
+  "quests": [
+    {
+      "id": "prototype",
+      "title": "Testing dungeon",
+      "file": "prototype.json"
+    }
+  ]
+}

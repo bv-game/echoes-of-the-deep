@@ -195,3 +195,7 @@ Prototype Move & Attack via enemy inspection, using selected adjacent route or s
 
 ## v0.6.3.1 — implemented, device testing pending
 Material pass: deterministic 512px stone and timber maps, bump detail, revised iron and ambient lighting. Pressure plates activate on entry, pause for notice, resume route. Duplicate interaction reason suppressed.
+
+
+## v0.6.3.2 — Trap rules (supersedes earlier avoidance rules)
+Known active traps: warn before route; cancel preserves route and action. Dwarf 100%, Wizard 75% disarm with unused primary action; no additional movement cost, remaining route may continue in first person. Further active traps, non-specialists, used action or concealed traps trigger on entry, lose 1 HP and end turn. Successful disarm is permanent and saved. Manual disarm uses the same procedural 5-second camera and light sequence; manual failure damages from adjacent square. Movement failure enters trap square (existing ally collision safeguard applies). No safe-crossing probability remains. Existing visual materials retained. Implemented in source; device testing pending.

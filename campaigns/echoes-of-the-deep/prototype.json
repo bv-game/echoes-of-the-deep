@@ -117,6 +117,18 @@
       4
     ],
     [
+      2,
+      4
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      7
+    ],
+    [
       15,
       6
     ]
@@ -181,6 +193,107 @@
     {
       "type": "defeatAll",
       "description": "Defeat all test enemies"
+    }
+  ],
+  "locks": [
+    {
+      "cell": [
+        9,
+        5
+      ],
+      "type": "key",
+      "item": "iron-key",
+      "reason": "An iron lock bars the way. Find the iron key in the entrance chamber."
+    },
+    {
+      "cell": [
+        4,
+        10
+      ],
+      "type": "mechanism",
+      "item": "plate-switch",
+      "reason": "A mechanism holds this door shut."
+    },
+    {
+      "cell": [
+        18,
+        5
+      ],
+      "type": "magic",
+      "item": "seal-rune",
+      "reason": "A magical seal bars the way. A matching rune can dispel it."
+    }
+  ],
+  "items": [
+    {
+      "id": "iron-key",
+      "name": "Iron key",
+      "room": 0
+    },
+    {
+      "id": "seal-rune",
+      "name": "Seal rune",
+      "room": 0
+    },
+    {
+      "id": "plate-switch",
+      "name": "Activated pressure plate",
+      "room": -1
+    }
+  ],
+  "furniture": [
+    {
+      "id": "books",
+      "kind": "bookcase",
+      "cell": [
+        2,
+        1
+      ],
+      "label": "Inspect bookcase",
+      "message": "A note describes a pressure plate opening the lower passage."
+    },
+    {
+      "id": "rack",
+      "kind": "rack",
+      "cell": [
+        4,
+        1
+      ],
+      "label": "Inspect weapon rack",
+      "reward": "Iron longsword",
+      "message": "Iron longsword recovered."
+    },
+    {
+      "id": "tomb",
+      "kind": "sarcophagus",
+      "cell": [
+        4,
+        8
+      ],
+      "label": "Open sarcophagus",
+      "coins": 35,
+      "message": "35 gold recovered from the sarcophagus."
+    },
+    {
+      "id": "statue",
+      "kind": "statue",
+      "cell": [
+        8,
+        2
+      ],
+      "label": "Inspect statue",
+      "message": "An inscription points to the plate near the southern wall."
+    },
+    {
+      "id": "plate",
+      "kind": "plate",
+      "cell": [
+        4,
+        9
+      ],
+      "label": "Operate pressure plate",
+      "item": "plate-switch",
+      "message": "A mechanism unlocks the lower passage."
     }
   ]
 }

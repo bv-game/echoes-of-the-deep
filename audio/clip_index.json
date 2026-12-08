@@ -1,0 +1,188 @@
+[
+  {
+    "id": "campaign_intro",
+    "source": "A",
+    "start": 0,
+    "end": 109.056
+  },
+  {
+    "id": "quest_01_intro",
+    "source": "B",
+    "start": 0,
+    "end": 75.776
+  },
+  {
+    "id": "gameplay_01",
+    "source": "C",
+    "start": 0,
+    "end": 9.35
+  },
+  {
+    "id": "gameplay_02",
+    "source": "C",
+    "start": 9.35,
+    "end": 14.18
+  },
+  {
+    "id": "gameplay_03",
+    "source": "C",
+    "start": 14.18,
+    "end": 20.18
+  },
+  {
+    "id": "gameplay_04",
+    "source": "C",
+    "start": 20.18,
+    "end": 26.66
+  },
+  {
+    "id": "gameplay_05",
+    "source": "C",
+    "start": 26.66,
+    "end": 39.27
+  },
+  {
+    "id": "gameplay_06",
+    "source": "C",
+    "start": 39.27,
+    "end": 49.73
+  },
+  {
+    "id": "gameplay_07",
+    "source": "C",
+    "start": 49.73,
+    "end": 55.64
+  },
+  {
+    "id": "gameplay_08",
+    "source": "C",
+    "start": 55.64,
+    "end": 62.88
+  },
+  {
+    "id": "gameplay_09",
+    "source": "C",
+    "start": 62.88,
+    "end": 70.37
+  },
+  {
+    "id": "gameplay_10",
+    "source": "C",
+    "start": 70.37,
+    "end": 80.28
+  },
+  {
+    "id": "gameplay_11",
+    "source": "C",
+    "start": 80.28,
+    "end": 87.83
+  },
+  {
+    "id": "gameplay_12",
+    "source": "C",
+    "start": 87.83,
+    "end": 95.4
+  },
+  {
+    "id": "gameplay_13",
+    "source": "C",
+    "start": 95.4,
+    "end": 102.25
+  },
+  {
+    "id": "gameplay_14",
+    "source": "C",
+    "start": 102.25,
+    "end": 109.57
+  },
+  {
+    "id": "gameplay_15",
+    "source": "C",
+    "start": 109.57,
+    "end": 113.86
+  },
+  {
+    "id": "gameplay_16",
+    "source": "C",
+    "start": 113.86,
+    "end": 119.3
+  },
+  {
+    "id": "gameplay_17",
+    "source": "C",
+    "start": 119.3,
+    "end": 126.74
+  },
+  {
+    "id": "gameplay_18",
+    "source": "C",
+    "start": 126.74,
+    "end": 135.96
+  },
+  {
+    "id": "gameplay_19",
+    "source": "C",
+    "start": 135.96,
+    "end": 144.93
+  },
+  {
+    "id": "gameplay_20",
+    "source": "C",
+    "start": 144.93,
+    "end": 153.07
+  },
+  {
+    "id": "gameplay_21",
+    "source": "C",
+    "start": 153.07,
+    "end": 159.97
+  },
+  {
+    "id": "gameplay_22",
+    "source": "C",
+    "start": 159.97,
+    "end": 164.19
+  },
+  {
+    "id": "gameplay_23",
+    "source": "C",
+    "start": 164.19,
+    "end": 171.2
+  },
+  {
+    "id": "gameplay_24",
+    "source": "C",
+    "start": 171.2,
+    "end": 176.57
+  },
+  {
+    "id": "gameplay_25",
+    "source": "C",
+    "start": 176.57,
+    "end": 187.136
+  },
+  {
+    "id": "quest_01_victory_all",
+    "source": "D",
+    "start": 0,
+    "end": 30.1
+  },
+  {
+    "id": "quest_01_victory_losses",
+    "source": "D",
+    "start": 30.1,
+    "end": 56.2
+  },
+  {
+    "id": "quest_01_victory_one",
+    "source": "D",
+    "start": 56.2,
+    "end": 82.05
+  },
+  {
+    "id": "quest_01_defeat",
+    "source": "D",
+    "start": 82.05,
+    "end": 112.64
+  }
+]

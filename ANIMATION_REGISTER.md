@@ -39,3 +39,27 @@ Full viewport illustrated SVG chamber, independent head and staff gestures, cand
 
 ## v0.7.2.2
 Implemented: slow stooped Elder posture, small independent head/grip/breath movements; speech activity estimated from audio silence detection. Subtitle cues use measured speech intervals and short chunks, not verified word alignment. Cinematics close two seconds after audio ends; replay/pause cancel pending close; skip closes immediately. Existing audio and save schema unchanged. Test on iPhone: all six speeches, pause/replay near ending, mute, skip, automatic destination, subtitle timing, reduced motion, gameplay/save regression. Device testing pending.
+
+
+## v0.7.2.3 — Narrator refinement
+Continuous frame-based gesture easing with speech onset and settling envelopes; no switching animation durations. Reduced-motion respected. Campaign intro cues provisionally adjusted against existing detected speech intervals, not word-aligned or listening-verified. Other cues unchanged. Test late intro subtitles, natural sentence endings, pause/replay/mute/skip, auto return, quest intro/outcomes, saved progress and combat regression on iPhone.
+
+
+## v0.7.3 — Guild inspection
+Inspection auto rotates slowly; drag overrides rotation, pinch zooms. Shared procedural weapon geometry. No new combat animation.
+
+
+## v0.7.3.1 — Weapon inspection controls
+Weapon inspection only: horizontal drag rotates, vertical drag pans, pinch zooms (0.75–2.8×); two-finger vertical movement also pans. Manual interaction stops auto-rotation until Reset view or reopening. Reset restores initial framing, rotation and zoom. No gameplay cost or save changes. Narration unchanged. Implemented; device testing pending.
+
+
+## v0.7.3.2 — Player ownership
+Hero panels display the saved player name separately from class; selecting a living eligible hero displays a nonblocking 2.2-second turn announcement after camera transition. Duplicate names are allowed; blank names fall back to class. No save schema or turn rules changed. Live device verification pending.
+
+
+## v0.7.3.3
+Player assignments editable in pause and Guild, blank uses class, duplicates allowed, cancel leaves unchanged, save failure rolls back; existing active save and restart snapshot ownership updated. Enemy defence prompt identifies owner. Barbarian melee first-person shoulder/elbow/wrist prototype with three gesture variants; ranged and other heroes unchanged. Full body, defence, injury and death articulation deferred. Syntax checked; device testing pending.
+
+
+## v0.7.4 — Barbarian visibility and arena
+Implemented prototype: overhead, cross-body, rising; five eased key poses; 3.4s standard / 4.4s critical; shared quest and arena rig. Block/miss target reactions; full-body, defensive and injury animations pending. Device test pending.

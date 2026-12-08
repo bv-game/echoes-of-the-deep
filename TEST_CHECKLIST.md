@@ -17,3 +17,38 @@
 
 ## v0.7.2.2
 Implemented: slow stooped Elder posture, small independent head/grip/breath movements; speech activity estimated from audio silence detection. Subtitle cues use measured speech intervals and short chunks, not verified word alignment. Cinematics close two seconds after audio ends; replay/pause cancel pending close; skip closes immediately. Existing audio and save schema unchanged. Test on iPhone: all six speeches, pause/replay near ending, mute, skip, automatic destination, subtitle timing, reduced motion, gameplay/save regression. Device testing pending.
+
+
+## v0.7.2.3 — Narrator refinement
+Continuous frame-based gesture easing with speech onset and settling envelopes; no switching animation durations. Reduced-motion respected. Campaign intro cues provisionally adjusted against existing detected speech intervals, not word-aligned or listening-verified. Other cues unchanged. Test late intro subtitles, natural sentence endings, pause/replay/mute/skip, auto return, quest intro/outcomes, saved progress and combat regression on iPhone.
+
+
+## v0.7.3 — Guild inspection
+- Inspect all nine weapons; verify thumbnails, rotation, pinch, comparison, cancel, purchase, insufficient funds, incompatible hero and active quest browse-only.
+- Verify backpack, equip, shield restriction, save/reload, narrator, movement and combat regression.
+- Browser/device tests pending.
+
+
+## v0.7.3.1 — Weapon inspection controls
+Test portrait and landscape: full weapon initially visible; horizontal rotation; vertical pan to both ends at maximum zoom; pinch; reset restores framing and automatic rotation; reopen another weapon; nonweapon inspection; purchase/cancel, saved quest lock, narration and combat regression. Device tests pending.
+
+
+## v0.7.3.2 — Player ownership
+Hero panels display the saved player name separately from class; selecting a living eligible hero displays a nonblocking 2.2-second turn announcement after camera transition. Duplicate names are allowed; blank names fall back to class. No save schema or turn rules changed. Live device verification pending.
+
+- Test duplicate owners, blank owners, switching heroes, saved names, narrow landscape/portrait, dice and combat, and weapon preview regression.
+
+
+## v0.7.3.3
+Player assignments editable in pause and Guild, blank uses class, duplicates allowed, cancel leaves unchanged, save failure rolls back; existing active save and restart snapshot ownership updated. Enemy defence prompt identifies owner. Barbarian melee first-person shoulder/elbow/wrist prototype with three gesture variants; ranged and other heroes unchanged. Full body, defence, injury and death articulation deferred. Syntax checked; device testing pending.
+
+Test: blank names, duplicate names, clear name, cancel, reassign mid-turn, reload, restart, Guild active-save reassignment, defence prompt, Barbarian melee hit/miss/critical, ranged regression, narration and preview regression.
+
+
+## v0.7.4 — Barbarian visibility and arena
+- [ ] Open arena; test three attacks and four outcomes.
+- [ ] Check landscape and portrait framing, grip and visible sweep.
+- [ ] Repeat and close arena; continue saved quest unchanged.
+- [ ] Test real Barbarian attack, dice and enemy reactions.
+- [ ] Check other heroes, player assignment, guild, narration and save.
+- [ ] Device performance and rendering. Syntax check only before release.

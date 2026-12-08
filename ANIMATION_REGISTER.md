@@ -28,3 +28,7 @@ Tests: own-square disarm, diagonal staff/longsword vs short sword, ranged limits
 
 ## v0.7.1 — Narrator foundation
 Implemented: animated SVG elder, main menu styling, skippable quest briefing and outcome-dependent closing, pressure plate voice cue, optional device speech and persistent subtitles during scenes. No combat or merchant changes in this build. Live testing pending.
+
+
+## v0.7.2 — Recorded narration and atmosphere
+Implemented: separate campaign story and quest briefing, recorded MP3 playback with replay/skip, survivor-specific outcomes and defeat, selected contextual discovery/combat/loot/plate cues, 22-second ordinary commentary cooldown, independent persistent voice/music/ambience levels and ducking. Audio starts after interaction; procedural original oscillator music and randomized stereo drip/rustle effects are provisional, not recorded Foley. All 31 clips packaged; unused clips reserved. Clip boundaries and spoken wording require listening QA. No gameplay costs or animation timing changes intended. Previous saves retained. Static syntax and archive checks only; device testing pending.

@@ -95,3 +95,11 @@ Laboratory only: separate pelvis and torso, two-bone leg IK with forward knee be
 - [ ] First-person and external views
 - [ ] Block/recoil and no repeating sound
 - [ ] Campaign save and gameplay unchanged
+
+
+## v0.7.4.9 — Laboratory choreography
+Laboratory only: wider lunge and lateral sweep, temporary foot lift, larger defender displacement and attack-specific shield angle/height. Return to starting positions at cycle end. Dice and campaign unchanged. Procedural contact remains approximate; visual testing pending. Narration unchanged.
+
+- [ ] Check both fighters return to start.
+- [ ] Check overhead, sweep and rising shield alignment on block and clearance on hit.
+- [ ] Check first-person and external views, grip, footwork, audio and campaign regression.

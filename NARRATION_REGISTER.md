@@ -50,3 +50,7 @@ Laboratory prototype: shared weapon grip targets, analytic elbow solver, longswo
 
 ## v0.7.4.4
 Laboratory only: forward blade orientation constraint, iterative shared grip reach projection, first-person camera moved forward and shoulder markers hidden, slower wind-up and accelerating strike, impact at 55% of playback. No campaign or narration changes. Prototype constraints are not full collision detection. Pending visual testing: both swords, all three strikes, both grips, first-person and external cameras, blocked/partial/hit/miss/critical, slow motion, return to menu and campaign regression.
+
+
+## v0.7.4.5 — laboratory motion and audio
+Prototype: distinct overhead, sweep and rising grip poses, torso lean/twist, leg articulation, faster weapon-specific timing (1.8s broadsword / 2.2s longsword), attack-specific particle height, one-shot swing/contact tones; ambient/music buses muted while arena open and restored on close. No campaign combat changes. Pending visual testing: all attacks and outcomes in both camera modes, grip and clipping, foot sliding, actual contact alignment, silence between tests, audio restoration, save and gameplay regression. Contact is authored, not collision-solved; no full physics or planted-foot IK.

@@ -201,3 +201,7 @@ Explore consolidates room searches, adjacent trap disarming and furniture. Dwarf
 
 ## v0.6.3
 Prototype Move & Attack via enemy inspection, using selected adjacent route or shortest explored route; interruptions cancel follow-up. Known trap crossing warning and avoidance (Barbarian 50%, Dwarf 2/3, Elf 5/6, Wizard 50%); unknown traps trigger. Corner markers on restored/revealed traps. Dark dialogs, brick wall material, three procedural attack motions, pause performance readout. Diagonal ranges, detailed defence/spell variants and articulated models pending. Browser testing pending. Campaign target 12 linked quests, future expansions 8–15.
+
+
+## v0.6.3.1 — implemented, device testing pending
+v0.6.3.1 uses shared procedural material maps; future photo maps can replace them. Permanent pressure plates activate on entry without action cost.

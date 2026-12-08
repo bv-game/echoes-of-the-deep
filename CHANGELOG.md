@@ -67,3 +67,116 @@ Keep one full-screen WebGL drawing buffer; interpolate the GPU viewport and came
 
 ## v0.2.10 experimental
 Full viewport rendering in both views, compact floating translucent controls and peripheral vignette. Standalone home-screen manifest and provisional icons; no service worker/offline caching. Existing mechanics retained. Device testing pending; revert to v0.2.9 if needed.
+
+## v0.3.0 — First Blood
+Initial stationary goblin at (6,4), line-of-sight discovery, blocked enemy tile, movement interruption at safe square, adjacent melee, standard six-face dice, prototype camera lunge and death. Enemy AI, weighted luck, articulated attacks and full combat dice UI deferred.
+
+## v0.3.1
+- Uncommitted heroes may be switched; rolled movement retained per hero. Door opening, movement, action or ending movement commits the selection. Planned routes clear on switching.
+- Floor discovery samples tile corners and intermediate walking positions independently of enemy visibility. Mobile visual verification pending.
+
+## v0.3.2 — Cinematic dice
+Manual attack roll prompt after camera approach; animated CSS 3D dice for movement, attack and automatic defence; fixed outcomes, highlighted successes, outcome-dependent camera reaction. Existing unweighted rules retained. No physics, articulated weapons or audio yet. Device testing pending.
+
+## v0.3.3 — Continuous walking restoration
+- Group straight runs regardless of enemy discovery state; interrupt at the next unoccupied square on discovery, retaining unused movement.
+- Syntax and archive checks only; mobile test pending.
+
+
+## v0.3.4 — Dungeon Master
+After all living heroes finish, a discovered visible goblin can pursue a visible hero up to six squares, then attack if adjacent. Hero defence is manually rolled. Fallen heroes cannot act or block movement. Extended attack anticipation and defeat animation; procedural models remain placeholders. No changes to walking code. Syntax checked; device testing pending.
+
+
+## v0.3.5
+Multiple enemy instances: goblin, orc, skeleton; individual stats and sequential DM turns; persistent defeated models; extended procedural combat beats; stable upper-wall depth-write setting. Models remain provisional recoloured geometry. Adjacent attack selects first available enemy. Mobile transition and gameplay tests pending.
+
+## v0.3.6
+- Two latest completed activity entries and expandable quest history. Enemy movement counts visible squares only.
+- Explicit target chooser for multiple adjacent enemies; inspection remains noncommittal.
+- Class-dependent procedural attack rhythm and miss reaction.
+- Syntax checked; mobile testing pending.
+
+## v0.4.0 — Treasure and exploration
+- Three fixed discoverable chests with hinged lids, first-person opening sequence, shared gold and individual collected items.
+- One search per room, blocked by visible enemies in the room. Chest interaction consumes primary action; existing movement rules retained.
+- Party treasure dialog and activity history entries. Item use/equipment, traps, random loot and persistence remain future work.
+- Static syntax and archive checks; mobile gameplay untested.
+
+
+## v0.4.1 — Refinements
+- Chest front faces interacting hero on all four sides; orientation persists.
+- Upper walls use depth-writing alpha-hash cutaway instead of transparent sorting; tiny seam separates coincident faces.
+- Status bar constrained outside navigation column; version in pause menu; singular movement grammar.
+- No new gameplay mechanics. Mobile visual verification pending.
+
+
+## v0.4.2
+Activity notifications show for four seconds after cinematics, fade for one second, then collapse. Prototype trap searches and movement-triggered nonfatal traps; secret cache search and collection. Actual secret passages, disarming and lethal trap handling deferred.
+
+
+## v0.4.2.1 — Deployment hotfix
+Version labels and JavaScript cache key aligned; .nojekyll added for static hosting. Gameplay unchanged. GitHub deployment failure cause not verified.
+
+
+## v0.4.3
+Full status panel auto-hides after four seconds plus one-second fade; manual Status toggle and compact board movement counter. Disabled footer actions hidden. Adjacent discovered traps can be disarmed as a primary action; Dwarf guaranteed, others provisional 67% success; failure triggers nonfatal damage. Moved first trap off occupied chest tile. Physical secret passages deferred. Mobile testing pending.
+
+## v0.4.4
+Contextual board inspection for traps, chests, enemies and doors; explicit action restrictions; diamond trap marker; concealed stone connection between existing rooms, revealed by secret search and opened with camera transition and rising stone animation. Trap trigger/disarm cinematics deferred. Static syntax checks only; mobile testing pending.
+
+## v0.4.5
+- Hidden cache collection from same or adjacent tile, contextual inspection, one action, 60 gold, marker removal and reward cinematic.
+- Initial spellbook: Wizard 2 casts each of Fireball, Healing, Frost; Elf 1 Healing and 2 Frost. Range 5, line of sight, one primary action, fixed damage/healing, procedural projectile. Frost status deferred.
+- Syntax and ZIP checks only; browser testing pending.
+
+
+## v0.4.6
+Starter healing and strength potion per hero for testing; one potion per turn, free action. Once-per-quest class abilities, temporary attack/defence bonuses, Frost skips next visible enemy turn. Camera and walking unchanged. Poison/burn deferred. Browser testing pending.
+
+## v0.5.0
+Individual inventory, starter weapons, class restrictions, equipping updates attack dice, adjacent backpack transfers, Pack button. Syntax and archive checks; browser testing pending.
+
+## v0.5.1
+Seven equipment slots, armour defence, two-handed axe and shield exclusion. Test equipment in starting backpacks; no map changes.
+
+
+## v0.5.2 — Guild prototype
+Pre-quest merchant interface, shared 600 test gold, purchases, backpack sales at half price, healer service logic. No return from dungeon, persistence, or 3D guild yet. Original campaign 12 quests; future expansion packs 8–15.
+
+## v0.5.3
+- Campaign-scoped local save, stable autosave, manual save, continue and pre-quest restart.
+- Prototype only; no cross-device sync, export or full campaign completion yet.
+
+## v0.5.4
+External JSON catalogue, campaign, board and prototype encounter data. Existing save key and map preserved. Single campaign boot only; objectives descriptive, not enforced.
+
+## v0.6.0 — The First Trial
+Development quest: defeat all three existing enemies and open first chest; explicit completion grants 100 gold, retains gear, restores surviving heroes, resets dungeon and saves completion count. Defeat offers restart. Existing campaign JSON and layout unchanged; objectives currently hardcoded. One repeatable test quest, not final campaign.
+
+## v0.6.0.1
+- Adjacent chest interaction from either view for all living heroes, even with enemies present; primary action still required.
+- Adjacent board door shortcut and cinematic opening.
+- Visible enemy camera centring and tracking.
+- Reset stale encounter flag at route start; report genuine interruptions.
+- Browser gameplay testing pending.
+
+
+## v0.6.0.2 — Escape
+Concealed prototype trapdoor at (2,5), discovered by secret search; saved and reset with quest. Primary objectives, no discovered living enemies, and a surviving hero on exit required. All survivors escape via prototype third-person animation; rewards committed afterward. Existing test objective still requires all three enemies. Future quest exits may be data-defined.
+
+## v0.6.1
+Independent room search control; shared quest items and data-driven key, rune and story locks. Existing saves can load; restart recommended for clean testing.
+
+
+## v0.6.1.1 — Search visibility hotfix
+Dedicated persistent header Search room control in both views. Blocked searches explain the reason in the dialog; no movement prerequisite. Existing action and room-threat restrictions retained.
+
+## v0.6.2
+Explore consolidates room searches, adjacent trap disarming and furniture. Dwarf 100%, Wizard 75%; other heroes cannot disarm. Prototype furniture and manually operated pressure plate unlock a nonessential passage. Furniture use and trap outcomes persist. Full furniture cinematics and automatic pressure plate triggers deferred.
+
+
+## v0.6.2.1 — Exploration test edition
+- Separate test save namespace; previous save retained. Four entrance traps and one neighbouring trap. Furniture in entrance chamber; bookcase (2,1), rack (4,1), sarcophagus (4,8), statue (8,2), plate (4,9).
+- Walking across disarmed traps adds a downward camera glance without changing movement cost.
+- Secret discoveries, quest items and furniture results use persistent closeable notices; full details recorded in History.
+- Pending: specialist disarm animations lasting 5–8 seconds, expanded important-event notifications. Device testing pending.

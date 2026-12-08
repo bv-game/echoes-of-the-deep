@@ -1,0 +1,78 @@
+# Echoes of the Deep — living handbook rules register
+Baseline: v0.6.2 | 8 December 2026 | Development reference, not final player manual.
+Sources: v0.6.2 game.js, DESIGN.md, CHANGELOG.md, campaign configuration and agreed design discussions. Current rules below are source-reviewed in part; device verification remains necessary. Planned features are explicitly separated. Supersede outdated rules rather than silently merging them. Keep a copy with each release.
+
+## 1. Party and turns
+Four heroes; solo or local shared-device play. Optional player names. Base stats (attack/defence/HP/mind): Barbarian 3/2/8/2; Dwarf 2/2/7/3; Elf 2/2/6/4; Wizard 1/2/4/6. Dynamic order, each living hero once per round, then Dungeon Master enemy phase. Fallen heroes cannot act. Select an unused hero before committing movement/action. One primary action per turn; acting before movement allows subsequent movement; acting after moving forfeits remaining movement. Free turning and door opening. End turn ends remaining opportunities. Busy animations and unresolved rolls block other actions.
+
+## 2. Movement and views
+Roll two numbered six-sided dice for movement. Orthogonal steps cost one point; no diagonals, walls, closed doors or enemies. Allies may be passed but not occupied as destination. Board: drag pan, pinch/zoom controls, centre, custom route or shortest path, undo, clear, confirm; green reachable, gold planned. Route can revisit squares; unused points retained on arrival or legitimate interruption. Discoveries, traps and obstructions may interrupt. Stop ends movement. First-person walk and turn controls; manual view switching; route animation descends to first person and returns to board. Hero-specific gait is cosmetic. Unexplored areas and undiscovered enemies hidden. Visible enemy movement should centre and track enemy. Status auto fades, can restore; activity history, gold and movement allowance. Pause menu, version, objectives.
+
+## 3. Action eligibility matrix
+All means all four living heroes on their active turn. Primary means unused action required; after moving, primary action ends remaining movement. No movement roll required for primary actions.
+
+| Action | Heroes | Cost | Conditions / result |
+|---|---|---|---|
+| Search treasure | All | Primary | Inside room, no visible living enemies in room; gold once per room, quest items may be found |
+| Search traps | All | Primary | Same room restrictions; reveals undiscovered traps |
+| Search secrets | All | Primary | Same restrictions; reveals secret caches, doors, concealed exit |
+| Disarm trap | Dwarf, Wizard | Primary | Discovered active trap, orthogonally adjacent, no visible enemies in current room; Dwarf 100%, Wizard 75%; failure triggers trap |
+| Cross trap | All | Movement | Can deliberately risk active trap; prototype damage up to 1 HP, nonfatal; spent trap safe |
+| Open chest | All | Primary | Adjacent, discovered, unopened; enemies do not block; gold shared, item to hero |
+| Collect secret cache | All | Primary | On or adjacent to discovered unclaimed cache; clear visible enemies first |
+| Open normal/secret door | All | No primary or movement cost | Adjacent, discovered if secret, closed, lock requirement satisfied; reveals area |
+| Inspect object / enemy / objectives | All | Free | Contextual inspection, no reward without action |
+| Furniture interaction | All | Primary | Visible object within one square, inside room, no visible enemies in room, unused object |
+| Melee attack | All | Primary | Adjacent enemy; weapon determines dice |
+| Cast spell | Elf, Wizard | Primary + one cast | Eligible target within 5 squares and line of sight |
+| Use potion | All | Free, one per turn | Own potion; healing only if injured; strength before primary action |
+| Class ability | All | Free, once per quest | Before primary action; class-specific bonus |
+| Equip / remove armour | All | Free | Active living hero before movement and primary action; compatible item in own pack |
+| Transfer backpack item | All | Free | Same timing; adjacent living recipient |
+| Escape | Any survivor | Quest completion | Objectives done, all discovered enemies defeated, exit found, at least one living hero on exit |
+
+Explore menu in both views consolidates search, adjacent disarm and furniture. Search reasons: busy/choosing/dead/done, action used, outside room, visible enemies in room. Disarm reasons include wrong class, inactive trap, distance, action and room threat. Red active, green disarmed, grey triggered. Wizard disarm does not consume spell. Secret cache golden marker; collect separately. Furniture examples: bookcase clue, weapon rack longsword, sarcophagus 35 gold, statue inscription, manually operated pressure plate unlocks passage. No repeated rewards. Door locks: key, rune/magic, mechanism, story restriction; shared quest items, no need to transfer. Essential routes must be solvable with one survivor; alternate route or accessible key, never lock required key behind own door. Spell-based seals and automatic plates planned, not current.
+
+## 4. Combat, magic and supplies
+Attack skulls minus appropriate shields; dice faces 3 skulls, 2 hero shields, 1 monster shield. Manual hero attack and defence rolls, enemy rolls automatic. Current enemies goblin, orc, skeleton; visible enemies pursue and attack adjacent heroes in DM phase. Frost skips next enemy turn if survives. Critical and defeat animations are prototypes; corpses persist. Current melee adjacency only; weapon-specific range, diagonal attacks and Move & Attack planned. Wizard starts Fireball twice (2 damage), Frost twice (1 damage and freeze), Healing twice (up to 3 HP); Elf Frost twice and Healing once. Healing targets living injured heroes, damage targets visible living enemies; line of sight and range 5. Barbarian/Dwarf no normal spells. Healing potion restores up to 2 HP; strength adds 2 attack dice to next attack this round. One potion per turn, free. Once-per-quest abilities: Barbarian Mighty Strike +2 attack dice; Dwarf Iron Resolve +2 defence; Elf Precision Strike +1 attack; Wizard Arcane Shield +2 defence. Bonuses apply to next relevant roll this round. Full status effects, mind mechanics, weighted luck and expanded spell schools planned.
+
+## 5. Equipment catalogue (current source)
+B Barbarian, D Dwarf, E Elf, W Wizard. Seven slots: main hand, offhand, head, body, hands, feet, accessory. Shared gold, individual backpacks. Replacing equipment returns old item to pack; two-handed axe removes shield automatically; shield cannot be equipped with axe. Defence bonuses additive to base defence. Inspect other packs; transfer only under conditions above.
+
+| Item | Classes | Effect | Rarity |
+|---|---|---|---|
+| Broadsword | B | 3 attack | Common |
+| Short sword | D,E | 2 attack | Common |
+| Staff | W | 1 attack | Common |
+| Iron longsword | B,D,E | 3 attack | Uncommon |
+| Battle axe | B,D | 4 attack, two-handed | Uncommon |
+| Iron shield | B,D,E | +1 defence | Common |
+| Iron helmet | B,D,E | +1 defence | Common |
+| Chain armour | B,D | +2 defence | Uncommon |
+| Leather gloves | All | 0 defence | Common |
+| Leather boots | All | 0 defence | Common |
+| Ward amulet | All | +1 defence | Uncommon |
+| Healing/strength potion | All | See above | Common |
+
+## 6. Guild, saves and quest lifecycle
+Guild menu before quest; select merchant and recipient. Blacksmith, armoury, apothecary, arcane merchant, healer, sell. Shared gold; purchases go to selected living hero; insufficient funds block purchase; sell priced backpack items at half price rounded down. Heal living injured heroes free, resurrect fallen for 250 gold (prototype). Starting test allowance 600. Local save, stable-state autosave and manual save, Continue Game, save and return to menu, restart with confirmation restores prequest snapshot. Save includes heroes, equipment, gold, doors, enemies, exploration, traps, secrets, furniture, quest items and exit discovery. No save during active animations/rolls. Clearing browser storage can lose save. One local profile currently; export/import and independent multiple campaign saves planned.
+The First Trial: defeat all three enemies, open first chest, discover trapdoor via secret search, one living hero reaches exit, no discovered living enemies. All living heroes escape together, cinematic then 100 gold reward, stats, surviving heroes restored, fallen require guild resurrection. Total defeat restart; no rewards from abandoned attempt. Optional exploration before escape; future quests need not require undiscovered enemies. Test quest repeatable; not final campaign.
+
+## 7. Future handbook coverage checklist (approved/planned, not current functionality)
+- Campaign: continuous 12 quests, escalating complexity, final multi-phase boss; future 8–15 quest campaigns, data-only import, standalone/continuation, campaign selection, replay, New Game Plus, Ironman, master board designed after quests, quest-specific access and exits, optional objectives, journal, clues, alternate routes, secret ending and fragments.
+- Combat: Move & Attack, ranged/diagonal weapon rules, LOS, criticals, boss phases, enemy AI, variants, environmental attacks, difficulty and calibrated player luck, mind and statuses, death/recovery, resurrection items, spell schools, Fortune's Blessing, artefacts, consumables, combinations, class abilities and progression.
+- Exploration: multiple trap types and specialist affinities, secret mechanisms, puzzles, furniture, breakable containers, NPCs, wandering merchants, locked doors, spell seals, automatic pressure plates, escape types, accessibility validation.
+- Equipment: full catalogue with prices, stats, classes, rarity, range, slots, upgrades, enchantments, curses, inventory capacity, storage, transfers, fallen gear, selling, cosmetic equipment, visible models.
+- Guild: 3D merchants, training, wardrobe, trophies, healing/resurrection, quest selection, storage, changing player assignment and cosmetics between quests.
+- Interface: all controls in both views, contextual reasons, thumb reach, left-handed mode, camera modes, speed/skip, graphics/audio/accessibility, subtitles, gore, help, pause, menu, installation and troubleshooting.
+- Presentation: narrator, music, ambience, character appearances/colours/emblems, dice cosmetics, achievements and trophy animations, bestiary, equipment encyclopaedia, tutorial and contextual guidance, save profiles/export/import/migration.
+
+## 8. Maintenance and verification
+For each new release: inventory all new/changed UI controls, actions, eligibility predicates, costs, ranges, probabilities, target restrictions, outcomes, persistence and exceptions; record source location and test cases; mark implemented vs approved/planned vs device-tested. Review every old rule affected by change. Preserve versioned register with source archives. Final handbook must include complete action-by-class matrix, timing examples, blocked-action troubleshooting, glossary, searchable contents and spoiler-safe treatment of secrets. This baseline is not an exhaustive line-by-line audit; exact merchant prices, every UI gesture, enemy stats, save edge cases and all future features require further source review and playtesting before final publication. Current v0.6.2 device testing pending.
+
+
+## v0.6.2.1 — Exploration test edition
+- Separate test save namespace; previous save retained. Four entrance traps and one neighbouring trap. Furniture in entrance chamber; bookcase (2,1), rack (4,1), sarcophagus (4,8), statue (8,2), plate (4,9).
+- Walking across disarmed traps adds a downward camera glance without changing movement cost.
+- Secret discoveries, quest items and furniture results use persistent closeable notices; full details recorded in History.
+- Pending: specialist disarm animations lasting 5–8 seconds, expanded important-event notifications. Device testing pending.

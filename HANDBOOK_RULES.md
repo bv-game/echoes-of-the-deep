@@ -76,3 +76,10 @@ For each new release: inventory all new/changed UI controls, actions, eligibilit
 - Walking across disarmed traps adds a downward camera glance without changing movement cost.
 - Secret discoveries, quest items and furniture results use persistent closeable notices; full details recorded in History.
 - Pending: specialist disarm animations lasting 5–8 seconds, expanded important-event notifications. Device testing pending.
+
+
+## v0.6.2.2 — Exploration refinements (device testing pending)
+- One random undiscovered result per search category per primary action; repeat on later eligible turns. Treasure includes one coin reward or one quest item. No remaining count shown.
+- Triggered traps stay active until disarmed by Dwarf (100%) or Wizard (75%); any hero may cross, triggering damage and forced turn end. Leaving a trap does not trigger it. Disarmed traps safe. Prototype generic camera recoil/flash; distinct trap models and longer specialist animations planned.
+- Door geometry prepared before opening; discovery remains separate. Furniture top details and visibility improved. Dark persistent discovery dialog. Existing test save retained; restart to retest.
+- Final campaign normally at most one secret per room; exceptions for larger chambers. Full source/device regression pending.

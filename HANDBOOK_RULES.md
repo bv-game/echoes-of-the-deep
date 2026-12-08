@@ -152,3 +152,7 @@ Player assignments editable in pause and Guild, blank uses class, duplicates all
 
 ## v0.7.4 — Barbarian visibility and arena
 Arena accessible from entrance menu, any player, no gold, action, movement or quest effects. Select one of three strikes and hit/critical/blocked/miss; repeat freely. Close disabled during playback. Outcomes are visual tests, not dice rolls.
+
+
+## v0.7.4.1 — isolated animation laboratory
+Full-body procedural jointed attacker and shield target, grid, side/three-quarter/reverse camera, normal/half/quarter speed, optional stylised blood particles on hit/critical only. No campaign writes or changes to dungeon animation rig. Prototype poses, not collision-verified. Test portrait/landscape framing, all attacks/outcomes, shield reaction, particles toggle, speed, camera, close/reopen, saved campaign and dungeon combat regression. Syntax checked; device testing pending.

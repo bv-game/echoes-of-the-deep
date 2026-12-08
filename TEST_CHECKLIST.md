@@ -52,3 +52,7 @@ Test: blank names, duplicate names, clear name, cancel, reassign mid-turn, reloa
 - [ ] Test real Barbarian attack, dice and enemy reactions.
 - [ ] Check other heroes, player assignment, guild, narration and save.
 - [ ] Device performance and rendering. Syntax check only before release.
+
+
+## v0.7.4.1 — isolated animation laboratory
+Full-body procedural jointed attacker and shield target, grid, side/three-quarter/reverse camera, normal/half/quarter speed, optional stylised blood particles on hit/critical only. No campaign writes or changes to dungeon animation rig. Prototype poses, not collision-verified. Test portrait/landscape framing, all attacks/outcomes, shield reaction, particles toggle, speed, camera, close/reopen, saved campaign and dungeon combat regression. Syntax checked; device testing pending.

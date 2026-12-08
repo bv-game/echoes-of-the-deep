@@ -106,3 +106,7 @@ Laboratory only: wider lunge and lateral sweep, temporary foot lift, larger defe
 
 ## v0.7.4.10
 Laboratory only: revised lateral windup and diagonal rising poses; delayed forward lunge, distinct grip constraints retained. Broader human chest, exposed muscle shapes, hair, shorter (83% scale) green orc, reduced metal chest armour, procedural skin/leather grain, dungeon hemisphere and warm point lights. References: https://posearc.art/en/post/2076/conan-themed-barbarian-warrior-muscle-and-weapon-sketch-reference and https://www.mangaestudio.com/wp-content/uploads/2025/01/Beginners-Guide-to-Fantasy-Drawing-MisaArt-2024_compressed.pdf#page=164 (visual inspiration only; no copied assets). Contact remains approximate; no gameplay rules changed. Visual verification pending.
+
+
+## v0.7.4.11 — Arena initialization hotfix
+Define the missing leather texture locally before character material construction; release texture maps on arena close. Disable playback if initialization fails. No intended changes to combat choreography, narration or campaign saves. Pending browser/device verification: open arena, see both characters, play each weapon and outcome, close and reopen, check campaign resume.

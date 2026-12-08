@@ -73,3 +73,7 @@ Laboratory only: wider lunge and lateral sweep, temporary foot lift, larger defe
 
 ## v0.7.4.10
 No narration changes.
+
+
+## v0.7.4.11 — Arena initialization hotfix
+Define the missing leather texture locally before character material construction; release texture maps on arena close. Disable playback if initialization fails. No intended changes to combat choreography, narration or campaign saves. Pending browser/device verification: open arena, see both characters, play each weapon and outcome, close and reopen, check campaign resume.

@@ -42,3 +42,7 @@ Full-body procedural jointed attacker and shield target, grid, side/three-quarte
 
 ## v0.7.4.2 — Laboratory scene correction
 Updated module cache key (previous HTML still requested v0.7.4), scoped canvas positioning, orthographic full-body framing and perpendicular weapon grip. Laboratory only; campaign rules unchanged. Visual verification pending on iPhone.
+
+
+## v0.7.4.3
+Laboratory prototype: shared weapon grip targets, analytic elbow solver, longsword two-handed equipment restriction, first-person camera, selectable shield/sword/staff defence and partial block outcome. Not visually validated; clipping, reach, staff geometry and contact timing require testing. Dungeon animation integration deferred. Narration unchanged.

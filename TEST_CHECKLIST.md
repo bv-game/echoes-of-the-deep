@@ -63,3 +63,7 @@ Updated module cache key (previous HTML still requested v0.7.4), scoped canvas p
 - Confirm version 0.7.4.2, two full bodies and grid on initial open.
 - Check side/three-quarter/opposite, portrait/landscape, all attacks and grip, outcomes and blood toggle.
 - Close/reopen arena; verify campaign save, combat, guild and narration unchanged.
+
+
+## v0.7.4.3
+Laboratory prototype: shared weapon grip targets, analytic elbow solver, longsword two-handed equipment restriction, first-person camera, selectable shield/sword/staff defence and partial block outcome. Not visually validated; clipping, reach, staff geometry and contact timing require testing. Dungeon animation integration deferred. Narration unchanged.

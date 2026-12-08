@@ -198,3 +198,6 @@ Define the missing leather texture locally before character material constructio
 
 ## v0.7.4.12 — sweep refinement
 Laboratory only: dedicated continuous lateral blade arc, distinct grip reach for one/two hands, delayed forward movement, blend back to guard. Prior hideTex local declaration retained. Attack controls locked during playback. Overhead/rising trajectories unchanged. Visual contact remains approximate. Research reference: https://swordfight.uk/the-six-cuts/ and https://www.hema101.com/post/meyer-s-longsword-101-chapters-1-4 (visual choreography inspiration). Test both weapons, hit/block/miss/partial, all views, repeated opening, textures, campaign regression. Not browser verified.
+
+## v0.7.5.0 — Local Mixamo motion experiment
+Local FBX selection in arena; original skinned model and separate motion clip, matching bone tracks, provisional two-hand sword alignment. No FBX redistribution or campaign changes. Test loading both files, replay, speed, cameras, procedural fallback and saved progress. Browser rendering and contact alignment not verified.

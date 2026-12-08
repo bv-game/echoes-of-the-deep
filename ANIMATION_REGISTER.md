@@ -17,3 +17,7 @@ Implemented, device testing pending: Walk & Open Door at a planned adjacent dest
 
 ## v0.6.3.4
 Walk & Open Chest: preorient to final adjacent tile, continuous walk, short facing transition, existing downward glance/lid/glow/reward, return board once. Walk & Interact furniture: short turn (~700ms), procedural inspection glance (~1s), existing persistent discovery dialog, return board. No articulated hand/object-specific motions yet. Pressure plate existing glance/notice retained; restored activation reconciles silently except new activation log. Enemy pursuit uses existing tracked movement and defence cinematics. Implemented in source; visual device testing pending.
+
+
+## v0.6.3.5 — Guild recovery
+Implemented, live testing pending: Healer’s Sanctuary opens by default when heroes are fallen; select a fallen hero and confirm resurrection for 150 shared gold, full HP/mind and starting spells, retained equipment. Transactions require no active quest and successful save; insufficient gold disables resurrection. Purchases and sales save immediately with rollback on failure. Dungeon entry requires a living hero. Quest completion summary uses separate lines and removes Close. Future campaign pricing: quests 1–4 150, 5–8 175, 9–12 200; only 150 implemented in prototype. Resurrection uses confirmation and text feedback; magical cinematic remains planned. Landscape-first unchanged.

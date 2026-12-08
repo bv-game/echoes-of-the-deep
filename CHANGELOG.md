@@ -210,3 +210,7 @@ Implemented, device testing pending: Walk & Open Door at a planned adjacent dest
 - Walk & Interact for discovered unopened chests and visible unused furniture; chest orientation set before descent, continuous first-person interaction; primary action costs retained. Multiple choices use existing dialog. Interrupted route cancels follow-up.
 - Removed automatic secret cache collection on stepping onto square; deliberate action awards configured gold. Prevent frame commit past interruption; dead allies no longer sidestep. Failed manual disarm clears movement before ending turn. Healing potion cap guard strengthened.
 - Static syntax and isolated rule checks only; live browser and device tests pending. No campaign JSON or save schema changes.
+
+
+## v0.6.3.5 — Guild recovery
+Implemented, live testing pending: Healer’s Sanctuary opens by default when heroes are fallen; select a fallen hero and confirm resurrection for 150 shared gold, full HP/mind and starting spells, retained equipment. Transactions require no active quest and successful save; insufficient gold disables resurrection. Purchases and sales save immediately with rollback on failure. Dungeon entry requires a living hero. Quest completion summary uses separate lines and removes Close. Future campaign pricing: quests 1–4 150, 5–8 175, 9–12 200; only 150 implemented in prototype. Resurrection uses confirmation and text feedback; magical cinematic remains planned. Landscape-first unchanged.

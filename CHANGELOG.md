@@ -203,3 +203,10 @@ Known active traps: warn before route; cancel preserves route and action. Dwarf 
 
 ## v0.6.3.3 — exploration refinement
 Implemented, device testing pending: Walk & Open Door at a planned adjacent destination (choose door if multiple), no movement/action cost, continuous first-person turn/open/reveal before board return; interrupted routes do not open doors. Manual successful disarm preserves remaining movement; failed disarm ends turn. Movement/combat dice and disarm checks recorded in status/history. Escape confirmation once per attempt, continue exploring or reopen via Objectives/Escape dungeon when eligible. Active saved quest main menu retains Continue, New Game (confirmation), and read-only Guild Hall; no purchases/healing while quest saved. Existing save key retained. Furniture remains the existing one-use adjacent primary-action prototype, pressure plates automatic; advanced furniture animations and content deferred.
+
+## v0.6.3.4 — gameplay integrity
+- Discovered living enemies take DM turns regardless of current hero line of sight; shortest reachable path to any living hero, through explored passable cells only. Board visibility persists in explored cells; first-person sight remains obstructed.
+- Pressure plate ordinary route tile; removed redundant Explore action. Shared permanent activation and saved-state reconciliation for occupied/previously activated plates. Movement activation notice retained.
+- Walk & Interact for discovered unopened chests and visible unused furniture; chest orientation set before descent, continuous first-person interaction; primary action costs retained. Multiple choices use existing dialog. Interrupted route cancels follow-up.
+- Removed automatic secret cache collection on stepping onto square; deliberate action awards configured gold. Prevent frame commit past interruption; dead allies no longer sidestep. Failed manual disarm clears movement before ending turn. Healing potion cap guard strengthened.
+- Static syntax and isolated rule checks only; live browser and device tests pending. No campaign JSON or save schema changes.

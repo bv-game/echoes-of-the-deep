@@ -70,3 +70,6 @@ Laboratory only: separate pelvis and torso, two-bone leg IK with forward knee be
 
 ## v0.7.4.9 — Laboratory choreography
 Laboratory only: wider lunge and lateral sweep, temporary foot lift, larger defender displacement and attack-specific shield angle/height. Return to starting positions at cycle end. Dice and campaign unchanged. Procedural contact remains approximate; visual testing pending. Narration unchanged.
+
+## v0.7.4.10
+No narration changes.

@@ -86,3 +86,7 @@ Prototype: distinct overhead, sweep and rising grip poses, torso lean/twist, leg
 
 ## v0.7.4.6
 Laboratory only: layered procedural humanoid meshes, facial features, leather and metal equipment, rounded shield, rising strike intermediate looping pose. Campaign and narration unchanged. Visual validation pending. Test rising preparation, grip, clipping, all camera angles, defence outcomes, audio silence and campaign regression.
+
+
+## v0.7.4.7
+Laboratory only: wider sweep, guard-directed blade orientation and rebound, directional defender recoil including blocked outcomes, staff geometry and shield/armour details. Outcome remains predetermined; guard alignment is approximate, not a collision solver. Existing narration and campaign unchanged. Syntax checked; visual approval pending.

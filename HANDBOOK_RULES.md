@@ -233,3 +233,7 @@ Visible imported clip names or exact fallback reason; raised external camera; en
 
 ## v0.7.5.8 — Shared animation library
 Main menu ZIP import, incremental merge, binary header and required filename checks, Blob storage with File reconstruction, transaction read-back size verification, persistence request and startup restore awaited by quest combat. No gameplay or narration changes. No FBX distributed. Runtime iOS testing pending.
+
+
+## v0.7.5.9
+Dice outcomes unchanged. Standard imported attacks and defence use first person; critical or lethal attacks use external camera. Legacy fallback unchanged.

@@ -144,3 +144,7 @@ Visible imported clip names or exact fallback reason; raised external camera; en
 
 ## v0.7.5.8 — Shared animation library
 Main menu ZIP import, incremental merge, binary header and required filename checks, Blob storage with File reconstruction, transaction read-back size verification, persistence request and startup restore awaited by quest combat. No gameplay or narration changes. No FBX distributed. Runtime iOS testing pending.
+
+
+## v0.7.5.9
+Imported quest playback compensates horizontal hip translation for surviving actors. Fatal defender motion is not anchored. Successful imported death skips the legacy animated fall; static legacy corpse remains after playback. Head-relative FP is provisional; mesh clipping and seamless idle transitions not yet verified.

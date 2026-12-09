@@ -154,3 +154,7 @@ Main menu ZIP import, incremental merge, binary header and required filename che
 - [ ] Reload and verify restored 22.
 - [ ] Replay ten pairings; test dungeon hero and enemy attacks.
 - [ ] Verify campaign save and dice outcomes.
+
+
+## v0.7.5.9
+Test ordinary hero and enemy attacks in FP; all-skull and fatal external camera; no repeated death fall; no horizontal drift; shield and weapon visibility; return to tactical squares; import persistence and campaign save regression. Check head/body clipping and camera comfort.

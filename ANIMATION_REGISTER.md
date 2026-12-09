@@ -164,3 +164,7 @@ Pack identity inferred from model presence and distinctive archive paths; wrong 
 
 ## v0.7.6.3
 Warrior Sword And Shield Idle native export: implemented playback, not visually validated. Existing retargeting disabled; Goblin unchanged. Weapon attachment and contact pending.
+
+
+## v0.7.6.4 — Warrior native action test
+Five local Warrior-specific clips: idle loops; cross-body attack, block and impact play once then fade to idle; death holds. Horizontal hips translation fixed to initial clip values. Experimental rigid sword/right hand and shield/left forearm attachment, local offset/rotation calibration. No automatic collision correction or duel/dungeon integration. Goblin native playback retained. Narration unchanged. Test import, idle, attack, block, impact, death, grip controls and persistence, stationary feet, Goblin and campaign regression. Syntax/archive checks only; visual approval pending.

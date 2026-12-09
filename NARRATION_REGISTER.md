@@ -172,3 +172,7 @@ No narration changes.
 - No automatic full-cycle collision scan, arm correction or dungeon integration. Existing single-pose bounding-box diagnostic is approximate.
 - Test both packs, approved grips, both attack directions, impact/block/death, pause/quarter speed, camera and dungeon regression. Visual tests pending.
 Narration unchanged.
+
+
+## v0.7.7.1 — Duel reach calibration
+User confirmed 14/15 prior checks; dungeon regression outstanding. Approved Warrior grips unchanged. Provisional procedural Goblin sword on right hand bone, adjustable angle and offset; actual grip and reach unverified. Separation 0.65–3 m, approach 0–1 m capped for clearance, eased out and back over attack duration (not footstep IK). Timing defaults Warrior block/impact/death 1/45/5%, Goblin 60/60/65%. Pairings saved locally and exported JSON; no gameplay rule or narration changes. Test both packs, sword attachment and grip, each reaction and delay, separation, approach, pause/frame step, camera orbit, save/export, death hold and dungeon regression. No automatic collision guarantee.

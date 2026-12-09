@@ -373,3 +373,7 @@ Experimental local grip defaults: sword Z +5°, shield X +25°; new storage key 
 
 ## v0.7.6.7 — Grip inspection
 Hand focus pauses playback; camera presets and zoom work in focus. Translucent equipment and three estimated grip-axis markers assist manual calibration. Sword alignment optionally estimates axis and midpoint from index/little finger bases; manual depth and roll correction required. Existing save/export retained. Finger pose override, exact shield handle detection, clothing fix and collision correction not implemented. Test focus, transparency, markers, bone inspection, estimated alignment, fine adjustments, save/export and all existing clips; visual validation pending. Narration unchanged.
+
+
+## v0.7.6.8 — palm depth and mobile calibration
+Preserve native clips and existing saved grip settings. Auto-align retains finger-base axis and adds an experimental 8 mm offset toward the projected proximal finger direction; quick deeper/out buttons adjust by 2 mm without changing rotation. Sticky preview and calibration controls directly below camera controls. Save explicitly. Direction and clearance require visual validation; no collision or finger pose correction. Test auto-align, both nudge directions, sticky preview on iPhone, save/restore, all five clips, Goblin and dungeon regression.

@@ -232,3 +232,7 @@ Goblin shield visually accepted by user; sword orientation and controls not acce
 
 ## v0.7.7.5 — Goblin sequence
 Lab only: independent starting/attack separation up to 4.5m, in-place backward walk, anticipation, engine-controlled strike travel, reaction delay, recovery idle and backward return. Full profiles saved to existing pairing export. Existing grips retained. Travel and walking speed provisional; no dungeon clearance integration. Test on device: select attack, retreat, contact, landing, recovery, pause/frame step, export; test shorter attacks with equal separation and zero travel. Syntax checked; visual approval pending.
+
+
+## v0.7.7.6 — Goblin grip persistence
+Active-character quick save/export routing; explicit Goblin JSON export/copy/import; local and last pairing recovery previews; autosave on explicit edits. Warrior defaults unchanged. Recovery depends on existing browser storage; no approved Goblin values supplied. Combat sequence unchanged. Test recovery, inspect before saving, verify JSON character Goblin and version 0.7.7.6, reload and compare both grips, reject Warrior JSON, verify Warrior and combat regression. Implemented; browser testing and approval pending.

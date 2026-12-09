@@ -447,3 +447,22 @@ User observed retreat → idle → attack → backward snap → forward walk. La
 
 ## v0.7.7.12 — Contact travel calibration
 User confirmed overhead recovery no longer snaps in v0.7.7.11; other attacks not yet approved. Default starting gap 1.3m. Total travel now explicit, not silently increased. Contact travel percentage splits total displacement at reaction delay; remaining travel occurs during follow-through. Default 90% provisional. Saved profiles include contactTravel. Existing pelvis anchor, recovery, equipment and reaction presets retained. Landing clearance minimum 0.35m. Test overhead at 4.3m, 32% delay, 3.35m total, 90% contact; compare 80/95%, verify contact, crouch, backward recovery and export. No new narration or dungeon integration. Visual testing pending.
+
+
+## v0.7.7.13 — Goblin calibrated presets
+All twelve user-tested screenshot profiles from v0.7.7.12 are built in; selecting attack/reaction restores exact visible values, starting separation 1.3m. Latest supplied screenshot wins. Hidden backward speed retained from previous matching preset (impact speed for previously missing reactions); idle pause .35s retained. These hidden values are not screenshot-verified. No changes to dungeon combat or narration.
+
+| Attack | Reaction | Launch m | Delay % | Travel m | At contact % | Back speed m/s |
+|---|---|---:|---:|---:|---:|---:|
+| goblin-overhead-sword-strike | block | 4.7 | 30 | 3.75 | 85 | 1 |
+| goblin-overhead-sword-strike | hit | 4.3 | 32 | 3.35 | 82 | 0.9 |
+| goblin-overhead-sword-strike | death | 3.5 | 45 | 2.9 | 93 | 0.8 |
+| goblin-overhead-sword-strike-2 | block | 4.4 | 39 | 3.6 | 69 | 1 |
+| goblin-overhead-sword-strike-2 | hit | 4 | 45 | 3.05 | 90 | 1 |
+| goblin-overhead-sword-strike-2 | death | 3.6 | 45 | 2.8 | 93 | 1 |
+| goblin-horizontal-sword-slash | block | 3.4 | 21 | 1.9 | 97 | 0.8 |
+| goblin-horizontal-sword-slash | hit | 3 | 30 | 2.05 | 90 | 1 |
+| goblin-horizontal-sword-slash | death | 3 | 30 | 2.05 | 90 | 1 |
+| goblin-rising-sword-strike | block | 2.6 | 30 | 1.45 | 90 | 1 |
+| goblin-rising-sword-strike | hit | 2.4 | 30 | 1.45 | 78 | 1 |
+| goblin-rising-sword-strike | death | 2.4 | 30 | 1.45 | 90 | 1 |

@@ -260,3 +260,7 @@ User observed retreat → idle → attack → backward snap → forward walk. La
 
 ## v0.7.7.12 — Contact travel calibration
 User confirmed overhead recovery no longer snaps in v0.7.7.11; other attacks not yet approved. Default starting gap 1.3m. Total travel now explicit, not silently increased. Contact travel percentage splits total displacement at reaction delay; remaining travel occurs during follow-through. Default 90% provisional. Saved profiles include contactTravel. Existing pelvis anchor, recovery, equipment and reaction presets retained. Landing clearance minimum 0.35m. Test overhead at 4.3m, 32% delay, 3.35m total, 90% contact; compare 80/95%, verify contact, crouch, backward recovery and export. No new narration or dungeon integration. Visual testing pending.
+
+
+## v0.7.7.13
+Check all 12 selector combinations against ANIMATION_REGISTER.md; switch away and back; verify 1.3m and exact travel/contact values, play representative block/hit/death, confirm return and fallen pose. Device playback pending.

@@ -277,3 +277,7 @@ Preserve native clips and existing saved grip settings. Auto-align retains finge
 
 ## v0.7.6.9 — Locked sword / shield calibration
 User approved sword grip from exported JSON: [-0.04, -0.04553869698440093, -0.013043154516533931, 51.84289262455311, 19.43790854791116, 38.82372966759558]. Locked default overrides previous local sword settings. Shield remains provisional; finger-base pivot estimate preserves rotation, not actual handle detection. Shield depth and 2-degree local-axis rotation buttons; local save readback and visible confirmation. Existing packs and clips unchanged. Visual testing pending; collision clearance and clothing unresolved.
+
+
+## v0.7.6.10
+Lab only: shield left/right 2 mm at current pose, no rotation changes; save explicitly; export current settings or copy JSON. Sword remains locked.

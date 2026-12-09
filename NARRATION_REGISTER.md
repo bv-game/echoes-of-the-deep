@@ -159,3 +159,7 @@ Narration unchanged. Preserve native clips and existing saved grip settings. Aut
 
 ## v0.7.6.9
 No narration changes.
+
+
+## v0.7.6.10
+No narration changes.

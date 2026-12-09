@@ -200,3 +200,7 @@ Preserve native clips and existing saved grip settings. Auto-align retains finge
 User approved sword grip from exported JSON: [-0.04, -0.04553869698440093, -0.013043154516533931, 51.84289262455311, 19.43790854791116, 38.82372966759558]. Locked default overrides previous local sword settings. Shield remains provisional; finger-base pivot estimate preserves rotation, not actual handle detection. Shield depth and 2-degree local-axis rotation buttons; local save readback and visible confirmation. Existing packs and clips unchanged. Visual testing pending; collision clearance and clothing unresolved.
 
 Test: restore Warrior; verify locked sword across clips; shield depth/rotation; save confirmation; reopen and restore; export; Goblin regression.
+
+
+## v0.7.6.10
+Pending device tests: restore saved shield; left/right direction from front and rear; save confirmation; JSON export and copy fallback; sword unchanged; all clips and Goblin regression.

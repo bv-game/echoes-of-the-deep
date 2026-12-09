@@ -347,3 +347,7 @@ Main menu ZIP import, incremental merge, binary header and required filename che
 
 ## v0.7.5.9
 Normal imported combat uses the active hero head-relative first-person camera; all-skull criticals and lethal strikes use external cinematic view. Horizontal hip drift is compensated for surviving actors; tactical coordinates unchanged.
+
+
+## v0.7.6.0 — Character validation milestone
+Separate character lab with private ZIP import, IndexedDB readback, provisional material mapping, native Goblin clip playback and 0.2-second crossfades. Warrior retargeting, geometry reduction, persistent dungeon actors, root correction and equipment attachment pending. No campaign or narration changes. Test both packs, textures, rotation, Goblin idle/attack/hit/death, restore after restart, and existing quest combat regression. Browser visual testing pending.

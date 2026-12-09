@@ -148,3 +148,7 @@ Main menu ZIP import, incremental merge, binary header and required filename che
 
 ## v0.7.5.9
 Imported quest playback compensates horizontal hip translation for surviving actors. Fatal defender motion is not anchored. Successful imported death skips the legacy animated fall; static legacy corpse remains after playback. Head-relative FP is provisional; mesh clipping and seamless idle transitions not yet verified.
+
+
+## v0.7.6.0 — Character validation milestone
+Separate character lab with private ZIP import, IndexedDB readback, provisional material mapping, native Goblin clip playback and 0.2-second crossfades. Warrior retargeting, geometry reduction, persistent dungeon actors, root correction and equipment attachment pending. No campaign or narration changes. Test both packs, textures, rotation, Goblin idle/attack/hit/death, restore after restart, and existing quest combat regression. Browser visual testing pending.

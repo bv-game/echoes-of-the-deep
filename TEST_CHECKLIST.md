@@ -158,3 +158,7 @@ Main menu ZIP import, incremental merge, binary header and required filename che
 
 ## v0.7.5.9
 Test ordinary hero and enemy attacks in FP; all-skull and fatal external camera; no repeated death fall; no horizontal drift; shield and weapon visibility; return to tactical squares; import persistence and campaign save regression. Check head/body clipping and camera comfort.
+
+
+## v0.7.6.0 — Character validation milestone
+Separate character lab with private ZIP import, IndexedDB readback, provisional material mapping, native Goblin clip playback and 0.2-second crossfades. Warrior retargeting, geometry reduction, persistent dungeon actors, root correction and equipment attachment pending. No campaign or narration changes. Test both packs, textures, rotation, Goblin idle/attack/hit/death, restore after restart, and existing quest combat regression. Browser visual testing pending.

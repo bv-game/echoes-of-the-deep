@@ -341,3 +341,7 @@ Main menu ZIP import, incremental merge, binary header and required filename che
 
 ## v0.7.5.9
 Added horizontal hip anchoring, outcome-dependent camera and suppression of duplicate procedural enemy death after successful imported playback.
+
+
+## v0.7.6.0 — Character validation milestone
+Separate character lab with private ZIP import, IndexedDB readback, provisional material mapping, native Goblin clip playback and 0.2-second crossfades. Warrior retargeting, geometry reduction, persistent dungeon actors, root correction and equipment attachment pending. No campaign or narration changes. Test both packs, textures, rotation, Goblin idle/attack/hit/death, restore after restart, and existing quest combat regression. Browser visual testing pending.

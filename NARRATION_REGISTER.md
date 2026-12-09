@@ -156,3 +156,6 @@ Hand focus pauses playback; camera presets and zoom work in focus. Translucent e
 
 ## v0.7.6.8 — palm depth and mobile calibration
 Narration unchanged. Preserve native clips and existing saved grip settings. Auto-align retains finger-base axis and adds an experimental 8 mm offset toward the projected proximal finger direction; quick deeper/out buttons adjust by 2 mm without changing rotation. Sticky preview and calibration controls directly below camera controls. Save explicitly. Direction and clearance require visual validation; no collision or finger pose correction. Test auto-align, both nudge directions, sticky preview on iPhone, save/restore, all five clips, Goblin and dungeon regression.
+
+## v0.7.6.9
+No narration changes.

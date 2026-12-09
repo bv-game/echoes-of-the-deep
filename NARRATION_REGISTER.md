@@ -208,3 +208,7 @@ Screenshot-derived presets: {"goblin-overhead-sword-strike": {"hit": [4.7, 32, 0
 
 ## v0.7.7.9
 No narration changes.
+
+
+## v0.7.7.10 — Recovery continuity
+Goblin Mixamo horizontal hip translation normalized to common bind position across imported clips and embedded idle; carrier retains strike endpoint through recovery idle. Recovery minimum 0.65s for nonzero travel; status reports distance and duration. Screenshot provisional presets: overhead impact 4.3m/32%, block 4.7m/30%, death 3.5m/21% travel 1.8m; overhead 2 impact 4m/45% travel 1.5m. Existing grip values unchanged. Visual approval pending; test both recovery directions, slow motion, repeat and death camera. Narration unchanged.

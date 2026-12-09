@@ -349,3 +349,7 @@ User-approved screenshot: horizontal sword slash versus Warrior block: starting 
 
 ### v0.7.7.15 — Warrior calibration
 Dedicated Warrior attack/reaction panel, provisional 1.3m separation, 30% delay, .25m travel, 90% at contact. Goblin profiles retained including amended horizontal block. Warrior recovery is interpolated pending walking clips; Goblin eye-level experimental. Test all three reactions, camera, return and Goblin regression on iPhone; not yet approved.
+
+
+## v0.7.7.16 — Warrior batch calibration
+Existing Goblin profiles unchanged. User-approved Warrior cross-body attack: separation 1.3m, travel 0.20m, 100% at contact; block delay 30%, impact/death 40%. Expanded private pack contains 22 animation files. New sword/shield attacks use reference-based estimates, not geometry-based automatic calibration. Approve & Next saves completed exchange and starts next. Backward in-place recovery used when available. Two-handed attacks excluded from shield batch. Dodge and alternate deaths retained for later integration. Runtime playback not verified; test load, approved presets, recovery, batch progression, export and Goblin regression on device. No narration changes.

@@ -186,3 +186,7 @@ Implemented provisional geometry-bound sword grip and shield rear-face anchors, 
 
 ## v0.7.6.6
 Experimental local grip defaults: sword Z +5°, shield X +25°; new storage key preserves previous calibration. Numeric adjustment and JSON export, four camera presets, current-pose sampled bounding-box overlap diagnostic (not exact collision), optional unmatched clothing visibility diagnostic. Native clips unchanged. Finger/arm correction and full-cycle collision testing pending. Verify grip, presets, export, clothing toggle, all five clips and Goblin regression on device. Narration unchanged.
+
+
+## v0.7.6.7 — Grip inspection
+Hand focus pauses playback; camera presets and zoom work in focus. Translucent equipment and three estimated grip-axis markers assist manual calibration. Sword alignment optionally estimates axis and midpoint from index/little finger bases; manual depth and roll correction required. Existing save/export retained. Finger pose override, exact shield handle detection, clothing fix and collision correction not implemented. Test focus, transparency, markers, bone inspection, estimated alignment, fine adjustments, save/export and all existing clips; visual validation pending. Narration unchanged.

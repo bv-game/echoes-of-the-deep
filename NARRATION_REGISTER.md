@@ -188,3 +188,7 @@ Dedicated Goblin hand-local XYZ (2 mm) and rotation (2 degree) controls, finger-
 
 ### v0.7.7.4
 Goblin shield visually accepted by user; sword orientation and controls not accepted. Added explicitly sword-only upward/outward alignment, 180-degree flip and 45-degree diagnostic rotation, with selected-slot labels and feedback. Existing shield and Warrior profiles preserved. Pending iPhone visual test; finger bases unavailable in reported pose. No gameplay or narration changes.
+
+
+## v0.7.7.5 — Goblin sequence
+Lab only: independent starting/attack separation up to 4.5m, in-place backward walk, anticipation, engine-controlled strike travel, reaction delay, recovery idle and backward return. Full profiles saved to existing pairing export. Existing grips retained. Travel and walking speed provisional; no dungeon clearance integration. Test on device: select attack, retreat, contact, landing, recovery, pause/frame step, export; test shorter attacks with equal separation and zero travel. Syntax checked; visual approval pending.

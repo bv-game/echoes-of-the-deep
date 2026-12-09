@@ -333,3 +333,7 @@ Local library reused for adjacent sword combat in both directions. Dice and HP u
 
 ## v0.7.5.7 — Quest animation diagnostics
 Visible imported clip names or exact fallback reason; raised external camera; enemy height uses enemy membership; shield check uses equipment name. No dice or saved pairing changes. Syntax checked; device test pending. Test sword hero and enemy turns, screenshot notice, verify dice and save regression.
+
+
+## v0.7.5.8 — Shared animation library
+Main menu ZIP import, incremental merge, binary header and required filename checks, Blob storage with File reconstruction, transaction read-back size verification, persistence request and startup restore awaited by quest combat. No gameplay or narration changes. No FBX distributed. Runtime iOS testing pending.

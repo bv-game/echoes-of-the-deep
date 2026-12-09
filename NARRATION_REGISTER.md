@@ -196,3 +196,7 @@ Lab only: independent starting/attack separation up to 4.5m, in-place backward w
 
 ## v0.7.7.6 — Goblin grip persistence
 Active-character quick save/export routing; explicit Goblin JSON export/copy/import; local and last pairing recovery previews; autosave on explicit edits. Warrior defaults unchanged. Recovery depends on existing browser storage; no approved Goblin values supplied. Combat sequence unchanged. Test recovery, inspect before saving, verify JSON character Goblin and version 0.7.7.6, reload and compare both grips, reject Warrior JSON, verify Warrior and combat regression. Implemented; browser testing and approval pending.
+
+
+## v0.7.7.7
+Approved Goblin grip baseline: `{"sword": [0.004, 0.1360000000000001, 0.022000000000000006, 11.790838815285142, 11.719708898907488, -70.45092241044392], "shield": [0, 0, 0.04, 0, 0, 0]}`. Existing valid local custom settings retained. Full sequence uses independent attack/reaction/delay selectors, visible validation errors; individual previews resume paused playback. Test both characters, all four attacks, impact/block/death, backward preparation/recovery, grip persistence. Runtime visual approval pending.

@@ -220,3 +220,7 @@ User confirmed 14/15 prior checks; dungeon regression outstanding. Approved Warr
 
 ## v0.7.7.2 — Goblin Mixamo lab
 Private character-specific model and clips, native pack fallback, provisional sword tilt and optional shield. Dungeon integration deferred until character library approved. Syntax/ZIP checks only; visual playback, grip clearance, walking choreography and texture matching require testing.
+
+
+## v0.7.7.3 — Goblin grip controls
+Dedicated Goblin hand-local XYZ (2 mm) and rotation (2 degree) controls, finger-base estimate, hand camera, independent local save/readback and JSON export. Left Mixamo hand prefix normalized. Warrior profiles unchanged. Implemented; syntax checked, visual/iPhone testing pending. Test both slots independently, save/reload/export, duel and Warrior regression. Collision and natural grip not approved.

@@ -267,3 +267,11 @@ All twelve user-tested screenshot profiles from v0.7.7.12 are built in; selectin
 | goblin-rising-sword-strike | block | 2.6 | 30 | 1.45 | 90 | 1 |
 | goblin-rising-sword-strike | hit | 2.4 | 30 | 1.45 | 78 | 1 |
 | goblin-rising-sword-strike | death | 2.4 | 30 | 1.45 | 90 | 1 |
+
+
+## v0.7.7.14 — Goblin final amendment / Warrior calibration
+User-approved screenshot: horizontal sword slash versus Warrior block: starting gap 1.3m, launch 2.8m, delay 13%, travel 1.4m, contact travel 90%. Retain prior backward speed 0.8m/s and pause 0.35s; other 11 presets unchanged. Next test existing Warrior individual exchanges (block, impact, death), not yet calibrated. No dungeon or narration changes. Verify preset on device and test reverse exchanges.
+
+
+### v0.7.7.15 — Warrior calibration
+Dedicated Warrior attack/reaction panel, provisional 1.3m separation, 30% delay, .25m travel, 90% at contact. Goblin profiles retained including amended horizontal block. Warrior recovery is interpolated pending walking clips; Goblin eye-level experimental. Test all three reactions, camera, return and Goblin regression on iPhone; not yet approved.

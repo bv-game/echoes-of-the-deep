@@ -120,3 +120,7 @@ Local FBX skin and attack plus optional Sword And Shield Block file; second refe
 
 ## v0.7.5.2 — Local animation library
 ZIP import, IndexedDB persistence, clip selection, saved pairing recall with nonconsecutive random selection, defender speed and separation controls. Approved baseline Great Sword Slash / Shield block at 50%, speed 1, separation 2.1. No FBX distributed. Campaign and narration unchanged. Test ZIP import, reload persistence, baseline, both shield variants, timing, speed, spacing, save/recall, procedural return and campaign resume. Single-handed grip, idle blending, fatal pose persistence and scrub controls deferred. Browser test pending.
+
+
+## v0.7.5.3 — pairing review and export
+Existing echoes-pairings localStorage and animation IndexedDB keys unchanged. Saved pairings list supports replay (load preview), edit, confirmed deletion, random recall and JSON export with text fallback. Export contains filenames and timing/speed/separation only; no FBX. Advanced/manual import controls collapsed. No motion or campaign/narration changes. Implemented; syntax checked, iPhone verification pending. Test: existing saved count, export contents, replay/edit/delete (use disposable pairing), random recall, ZIP persistence, baseline 50%, campaign resume.

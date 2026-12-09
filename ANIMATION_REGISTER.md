@@ -152,3 +152,7 @@ Imported quest playback compensates horizontal hip translation for surviving act
 
 ## v0.7.6.0 — Character validation milestone
 Separate character lab with private ZIP import, IndexedDB readback, provisional material mapping, native Goblin clip playback and 0.2-second crossfades. Warrior retargeting, geometry reduction, persistent dungeon actors, root correction and equipment attachment pending. No campaign or narration changes. Test both packs, textures, rotation, Goblin idle/attack/hit/death, restore after restart, and existing quest combat regression. Browser visual testing pending.
+
+
+## v0.7.6.1 — Experimental character lab
+Right-hand melee, left-hand shield convention approved; mirroring and grip calibration pending. Experimental Warrior rotation retargeting from local Mixamo library, Goblin clip selector, idle recovery, duel preview and pinch zoom. Test both saved packs, idle/attack/hit/death, three additional Goblin attacks, duel timing, grip and clipping, reload, campaign regression. No dungeon or narration changes. Visual approval pending.

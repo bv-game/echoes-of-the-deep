@@ -128,3 +128,7 @@ Existing echoes-pairings localStorage and animation IndexedDB keys unchanged. Sa
 
 ## v0.7.5.4 — Pairing save verification
 Preserve existing storage key and schema. Accept manual filenames as fallback; verify storage readback and show explicit success count or error at save. No combat or narration changes. Test save, count, reopen saved list, export, reload persistence and campaign regression. Device verification pending; prior unsaved calibrations cannot be reconstructed. Manual-file pairings require matching library files for recall.
+
+
+## v0.7.5.5 — Shield alignment and approved timing baseline
+Ten timing presets seeded once without overwriting existing local edits. Nine from exported JSON plus original 50% baseline. Outcome and weapon tags provisional; no campaign changes. Shield uses world-space facing toward attacker and approximate torso clearance, not blade tracking or arm IK. Original sword motion unchanged. Test all three views, mirrored blocks, grip clearance, saved pairings/export, repeat attacks and campaign regression. Idle blending, single-handed grip, automatic outcome selection and full collision remain pending. Narration unchanged.

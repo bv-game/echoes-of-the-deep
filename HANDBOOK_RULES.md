@@ -261,3 +261,7 @@ Five local Warrior-specific clips: idle loops; cross-body attack, block and impa
 
 ## v0.7.6.5 — Equipment calibration
 Implemented provisional geometry-bound sword grip and shield rear-face anchors, left hand attachment, independent saved calibration, pause, 30 fps frame step, quarter speed and zoom. Bounds-based grip estimates require visual correction; no automatic collision solver or arm IK implemented. Test all five clips at quarter speed, check palm contact and clipping, save and restore offsets, Goblin and dungeon regression. Prior version retained.
+
+
+## v0.7.6.6
+Experimental local grip defaults: sword Z +5°, shield X +25°; new storage key preserves previous calibration. Numeric adjustment and JSON export, four camera presets, current-pose sampled bounding-box overlap diagnostic (not exact collision), optional unmatched clothing visibility diagnostic. Native clips unchanged. Finger/arm correction and full-cycle collision testing pending. Verify grip, presets, export, clothing toggle, all five clips and Goblin regression on device. Narration unchanged.

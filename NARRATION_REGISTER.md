@@ -204,3 +204,7 @@ Approved Goblin grip baseline: `{"sword": [0.004, 0.1360000000000001, 0.02200000
 
 ## v0.7.7.8 — Goblin profile and death camera
 Screenshot-derived presets: {"goblin-overhead-sword-strike": {"hit": [4.7, 32, 0.9, 2.4], "block": [4.7, 35, 1, 2.4], "death": [3.5, 21, 0.8, 2.4]}, "goblin-overhead-sword-strike-2": {"hit": [3.5, 35, 1, 2.4], "block": [4.7, 44, 1, 2.4]}, "goblin-horizontal-sword-slash": {"hit": [3, 30, 1, 1.9], "block": [3, 21, 0.8, 1.9]}, "goblin-rising-sword-strike": {"hit": [2.4, 30, 1, 1.3]}} (distance m, delay %, walk m/s, engine travel m). Idle .35s. Horizontal 3m and rising 2.4m fixed in sequence UI; travel 1.9m/1.3m provisional, not approved. Other distances up to 5.5m. Forward in-place recovery when landing short, backward when overshooting home. First-person Warrior death cuts to elevated external camera to avoid body intersection; visual verification pending. Test all eight profiles, short travel/contact, both recovery directions, death pose and camera, grip persistence. Dungeon integration and collision checks deferred. Narration unchanged.
+
+
+## v0.7.7.9
+No narration changes.

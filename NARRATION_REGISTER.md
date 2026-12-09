@@ -216,3 +216,7 @@ Goblin Mixamo horizontal hip translation normalized to common bind position acro
 
 ## v0.7.7.11 — Goblin recovery continuity
 User observed retreat → idle → attack → backward snap → forward walk. Lab now compensates clip-local horizontal pelvis displacement against the carrier, samples mixer before sequence transition, and ensures commanded attack travel reaches slightly past home (subject to minimum defender clearance). Effective travel is shown in the input. Existing grip and reaction presets retained. Pending device visual verification; no dungeon integration or approval. Test overhead impact/block, replay, short attacks, quarter speed and death camera; verify no snap and backward recovery.
+
+
+## v0.7.7.12 — Contact travel calibration
+User confirmed overhead recovery no longer snaps in v0.7.7.11; other attacks not yet approved. Default starting gap 1.3m. Total travel now explicit, not silently increased. Contact travel percentage splits total displacement at reaction delay; remaining travel occurs during follow-through. Default 90% provisional. Saved profiles include contactTravel. Existing pelvis anchor, recovery, equipment and reaction presets retained. Landing clearance minimum 0.35m. Test overhead at 4.3m, 32% delay, 3.35m total, 90% contact; compare 80/95%, verify contact, crouch, backward recovery and export. No new narration or dungeon integration. Visual testing pending.

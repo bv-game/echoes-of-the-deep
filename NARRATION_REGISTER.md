@@ -84,3 +84,7 @@ Laboratory only: dedicated continuous lateral blade arc, distinct grip reach for
 
 ## v0.7.5.0 — Local Mixamo motion experiment
 Local FBX selection in arena; original skinned model and separate motion clip, matching bone tracks, provisional two-hand sword alignment. No FBX redistribution or campaign changes. Test loading both files, replay, speed, cameras, procedural fallback and saved progress. Browser rendering and contact alignment not verified.
+
+
+## v0.7.5.1 paired block experiment
+Local FBX skin and attack plus optional Sword And Shield Block file; second reference rig scaled to 83%, provisional shield attachment, block starts at configurable percentage of attack (default 25%). No campaign or narration changes. Test both rigs, shield orientation, timing, repeat, half speed, close/reopen and campaign regression. Syntax checked; visual approval pending. No FBX distributed.

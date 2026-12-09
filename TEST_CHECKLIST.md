@@ -170,3 +170,7 @@ Right-hand melee, left-hand shield convention approved; mirroring and grip calib
 
 ## v0.7.6.2 — Calibration checkpoint
 Pack identity inferred from model presence and distinctive archive paths; wrong saved slots rejected, correct reimport repairs slot. Warrior starts in reference pose; upper-body-only default excludes pelvis and legs, optional full-body pelvis-locked mode. Weapons hidden pending grip calibration; duel disabled pending approval. Goblin native clips unchanged. No gameplay or narration changes. Syntax/archive validation only; visual calibration unverified. Test wrong-slot import, restore both, Warrior reference pose then idle upper-body and full-body separately, Goblin idle/attack/death, existing campaign.
+
+
+## v0.7.6.3
+Import updated Warrior pack; check textures, upright idle, natural limbs, feet grounded, reset/reference pose, restore after reload. Check Goblin idle/attack/hit/death and existing dungeon combat. All pending device testing.

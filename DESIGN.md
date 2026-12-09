@@ -391,3 +391,11 @@ User approved sword grip from exported JSON: [-0.04, -0.04553869698440093, -0.01
 
 ## v0.7.6.10
 Shield lateral nudges use model-local X converted to world direction then holder-parent local displacement at current pose. Existing grip storage retained.
+
+
+## v0.7.7.0 — Duel foundation
+- Approved Warrior sword and shield defaults imported at full precision from user JSON; saved local offsets reset to approved defaults on page load.
+- Local Warrior/Goblin duel enabled, selectable attacker and defender reaction, adjustable contact delay (45% provisional), pause-aware animation timing and experimental Warrior eye-level camera.
+- Alternate helmet/armour visibility filter broadened; clothing overlap not verified or resolved.
+- No automatic full-cycle collision scan, arm correction or dungeon integration. Existing single-pose bounding-box diagnostic is approximate.
+- Test both packs, approved grips, both attack directions, impact/block/death, pause/quarter speed, camera and dungeon regression. Visual tests pending.

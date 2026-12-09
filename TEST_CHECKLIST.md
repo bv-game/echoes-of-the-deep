@@ -137,3 +137,7 @@ Preserve existing storage key and schema. Accept manual filenames as fallback; v
 
 ## v0.7.5.5 — Shield alignment and approved timing baseline
 Ten timing presets seeded once without overwriting existing local edits. Nine from exported JSON plus original 50% baseline. Outcome and weapon tags provisional; no campaign changes. Shield uses world-space facing toward attacker and approximate torso clearance, not blade tracking or arm IK. Original sword motion unchanged. Test all three views, mirrored blocks, grip clearance, saved pairings/export, repeat attacks and campaign regression. Idle blending, single-handed grip, automatic outcome selection and full collision remain pending. Narration unchanged.
+
+
+## v0.7.5.6 — Quest skeletal bridge
+Local library reused for adjacent sword combat in both directions. Dice and HP unchanged. Approved compatible pairings preferred; uncalibrated fallback clips for gaps; unsupported weapons or unavailable assets retain legacy motion. Temporary external camera, reference models, provisional one-hand grip and shield alignment; no persistent skeletal corpse or offline engine caching. Test hero and enemy attacks, hit/block/miss/fatal, unsupported weapons, absent library, camera restoration, turn progression and saved campaign. Syntax checked; device testing pending.

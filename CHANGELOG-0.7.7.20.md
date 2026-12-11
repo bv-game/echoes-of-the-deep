@@ -1,0 +1,1 @@
+Wizard loads before shared retargeting; suppress legacy children on installed actors. Native Prayer casting for trap disarm, diagonal camera with conservative tile clearance and cardinal fallback. Live testing required; root cause of Wizard fallback not confirmed.

@@ -1,0 +1,2 @@
+# 0.7.7.17 — character integration smoke test
+Based on repository snapshot (UI version 0.7.7.16; old script cache query 0.7.6.0). Adds isolated runtime for seven models, preserves game rules and saves, retains placeholder fallback on load failure. Native Wizard and Warrior idle/walk attempted; shared retargeted animations, calibrated equipment and death corrections not integrated yet. Browser/device testing pending. No changes to campaign or V43 lab.

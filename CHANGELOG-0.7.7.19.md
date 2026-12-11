@@ -1,0 +1,1 @@
+Experimental integration: shared animation preload and world-delta retarget, live model battle camera, idle return, Elf clearance, menu reload. V43 special death corrections not yet ported. Narration re-record gameplay_05: remove elsewhere; existing audio retained. Reload from main menu only. Device validation pending.

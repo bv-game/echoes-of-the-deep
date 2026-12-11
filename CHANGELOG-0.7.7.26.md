@@ -1,0 +1,1 @@
+V0.7.7.26: Strict fatal/nonfatal clip separation; native Wizard Stun; random nonrepeating combat and trap cast variants; attack priority over chest; remove legacy corpse transform for runtime battles.

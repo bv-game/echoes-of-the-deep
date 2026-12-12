@@ -1,0 +1,1 @@
+V4: variable masonry courses, larger blocks, bump maps, clustered floor grime, glossy damp patches without reflection rendering, brighter independent lighting and irregular torch flicker. V3 retained. Browser performance not measured.

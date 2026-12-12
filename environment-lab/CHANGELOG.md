@@ -1,1 +1,1 @@
-V4: variable masonry courses, larger blocks, bump maps, clustered floor grime, glossy damp patches without reflection rendering, brighter independent lighting and irregular torch flicker. V3 retained. Browser performance not measured.
+V5: recalibrated FP exposure, fixed wall torch positions, optional remote photographic maps with procedural fallback. Remote assets not verified; no local photo assets bundled.

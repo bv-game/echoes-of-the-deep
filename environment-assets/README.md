@@ -1,0 +1,1 @@
+Environment assets V1. Source: Poly Haven (all except PavingStones149, ambientCG). CC0 source materials. Optimised to 1024 pixels. Original archives retained separately. AO maps included for future use.

@@ -1,0 +1,50 @@
+{
+  "medieval_blocks_03": {
+    "color": "walls/medieval_blocks_03/color.jpg",
+    "normal": "walls/medieval_blocks_03/normal.jpg",
+    "roughness": "walls/medieval_blocks_03/roughness.jpg",
+    "ao": "walls/medieval_blocks_03/ao.jpg"
+  },
+  "castle_wall_slates": {
+    "color": "walls/castle_wall_slates/color.jpg",
+    "normal": "walls/castle_wall_slates/normal.jpg",
+    "roughness": "walls/castle_wall_slates/roughness.jpg",
+    "ao": "walls/castle_wall_slates/ao.jpg"
+  },
+  "rock_wall_04": {
+    "color": "walls/rock_wall_04/color.jpg",
+    "normal": "walls/rock_wall_04/normal.jpg",
+    "roughness": "walls/rock_wall_04/roughness.jpg",
+    "ao": "walls/rock_wall_04/ao.jpg"
+  },
+  "mossy_stone_wall": {
+    "color": "walls/mossy_stone_wall/color.jpg",
+    "normal": "walls/mossy_stone_wall/normal.jpg",
+    "roughness": "walls/mossy_stone_wall/roughness.jpg",
+    "ao": "walls/mossy_stone_wall/ao.jpg"
+  },
+  "monastery_stone_floor": {
+    "color": "floors/monastery_stone_floor/color.jpg",
+    "normal": "floors/monastery_stone_floor/normal.jpg",
+    "roughness": "floors/monastery_stone_floor/roughness.jpg",
+    "ao": "floors/monastery_stone_floor/ao.jpg"
+  },
+  "paving_stones_149": {
+    "color": "floors/paving_stones_149/color.jpg",
+    "normal": "floors/paving_stones_149/normal.jpg",
+    "roughness": "floors/paving_stones_149/roughness.jpg",
+    "ao": "floors/paving_stones_149/ao.jpg"
+  },
+  "medieval_wood": {
+    "color": "wood/medieval_wood/color.jpg",
+    "normal": "wood/medieval_wood/normal.jpg",
+    "roughness": "wood/medieval_wood/roughness.jpg",
+    "ao": "wood/medieval_wood/ao.jpg"
+  },
+  "rusty_metal_04": {
+    "color": "metal/rusty_metal_04/color.jpg",
+    "normal": "metal/rusty_metal_04/normal.jpg",
+    "roughness": "metal/rusty_metal_04/roughness.jpg",
+    "ao": "metal/rusty_metal_04/ao.jpg"
+  }
+}

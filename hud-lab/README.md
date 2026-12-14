@@ -1,0 +1,1 @@
+HUD V4 — upload both index.html and hero-runtime-hud-v4.js to hud-lab/. Approved mock-up portrait crops embedded; live capture removed. Experimental hero heights Barbarian 1.95, Elf 1.68, Wizard 1.83, Dwarf unchanged. Depth of field is a future optional enhancement; Goblin loading optimisation remains pending. Main runtime unchanged. Device testing required.

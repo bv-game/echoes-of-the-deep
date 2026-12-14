@@ -1,1 +1,1 @@
-HUD V5: bottom safe padding 5px; Barbarian approach capped at 0.32 world units, return to origin; Wizard head mesh and foot bone based height correction with fallback to full bounds. Device validation required. V4 unchanged. Upload both files to hud-lab.
+HUD V6 — upload index.html and hero-runtime-hud-v6.js to hud-lab. Responsive edge margins; lower rails; continuous sampled retreat and conservative body clearance. V5 character sizes retained. Device testing required; clearance is approximate and does not guarantee no limb clipping.

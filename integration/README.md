@@ -1,2 +1,1 @@
-# 0.8.0.2i
-Upload index.html and hero-runtime-hud-v8.js to integration/. Existing dice-overlay.html unchanged. See RULE_AUDIT.md.
+0.8.0.2j: native Barbarian attack root motion, no added advance; combat dice pre-simulated with fixed face layout before playback. Device testing required. Replace index.html, hero-runtime-hud-v9.js and dice-overlay.html.

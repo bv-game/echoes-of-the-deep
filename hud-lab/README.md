@@ -1,1 +1,1 @@
-HUD V6 — upload index.html and hero-runtime-hud-v6.js to hud-lab. Responsive edge margins; lower rails; continuous sampled retreat and conservative body clearance. V5 character sizes retained. Device testing required; clearance is approximate and does not guarantee no limb clipping.
+HUD V7: responsive status region and session history. V6 runtime unchanged. Upload both files. History is session-only. Dice lab separate.

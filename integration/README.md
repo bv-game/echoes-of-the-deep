@@ -11,3 +11,15 @@ Zero damage (miss or full defence) uses a compatible native defensive animation,
 
 ### 0.8.0.2n.3
 Combat result notification after final dice resolution, before cinematic: critical hit, hit, blocked or miss; Lifeweave success before casting (no dice required). 950 ms total fade, no input or rule changes.
+
+
+## 0.8.0.2o — Dungeon Master phase
+Discovered living enemies act once per round, shortest known walkable route to adjacent hero, no occupied squares, frozen enemies cannot move but may attack adjacent heroes. Provisional balance: Goblin 4 movement/1 attack die, Orc 3/2, boss 3/3; enemy attack and hero defence 50% per die, two hero defence dice. Ties favour lowest current HP. All heroes dead ends quest. Existing player combat unchanged. Enemy movement camera and balance require device testing.
+
+
+## 0.8.0.2o.1
+Dungeon Master phase locked once per round; snapshot eligible enemies at phase start, each enemy instance may act and attack once. Distinct enemies may attack the same hero. Enemy turn messages include instance number for testing.
+
+
+## 0.8.0.2o.2
+Lifeweave now uses the same validated combat camera selector as offensive attacks, with first-person fallback. Self healing uses a fixed side axis for candidate selection. Device testing pending.

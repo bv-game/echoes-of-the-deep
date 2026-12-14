@@ -19,3 +19,8 @@ Source: integration 0.8.0.2h, repository HANDBOOK_RULES.md (through 0.7.7.16), c
 
 ## Test
 Barbarian vs Goblin: hit, block, miss, critical, fatal; inspect last attack frame and first retreat frame, home position and Dwarf regression. Start quest, end each hero turn, manually choose eligible hero before roll, attempt completed hero, round reset. Search corridor, occupied room, clear room. Check DICE button safe area and dice overlay. Static JS syntax passed; iPhone testing pending.
+
+
+# 0.8.0.2n — spellbook test build
+Replace index.html and hero-runtime-hud-v13.js in integration/. Existing dice-overlay.html unchanged.
+Starting spells: Runeblast unlimited, 1 die, range 3; Frostbind twice, 2 dice, range 2, damage freezes movement for next enemy phase (AI pending); Lifeweave twice, +3 HP capped, self or living ally, range 3. Straight-line centre distance, diagonal casting allowed; conservative corner blocking; discovered targets only. One action, existing movement rules. Owned spell list in session state; campaign save and acquisitions pending. Target selection uses a list with coordinates, not board outlines yet. Frostbind and Lifeweave use native clips and calibrated anchors/colors but adapted Runeblast particle renderer, not exact lab effects. Healing camera requires visual testing.

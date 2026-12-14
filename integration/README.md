@@ -1,0 +1,1 @@
+Diagnostic build 0.8.0.2c. Upload all three files to integration. Default runtime V57; ?v=0802c&runtime=54 uses original V54 as startup control only. Do not test combat with V54. Screenshot any loading failure. No gameplay or assets changed. Syntax checked only.

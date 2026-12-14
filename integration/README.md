@@ -1,1 +1,1 @@
-0.8.0.2l — upload index.html and hero-runtime-hud-v11.js to integration/. Existing dice-overlay.html unchanged. Elf attack grounding isolated from travel; route priority sidestep; settings footer; Runeblast V5 profile port. Other spell mechanics and trap casting remain pending. Device testing required.
+0.8.0.2m — preload deferred combat animations and compile Wizard particle shader before gameplay. Combat cinematic clock caps frame delta to avoid skipping on stalls. Replace index.html and hero-runtime-hud-v12.js. Startup may take longer. Device testing required.

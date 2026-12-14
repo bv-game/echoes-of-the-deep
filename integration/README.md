@@ -1,1 +1,2 @@
-0.8.0.2h — Explicit hero selection required at start and after End Turn. Completed heroes locked. DM phase remains timed placeholder; enemy AI not implemented in this build. HUD carved bronze styling using local SVG texture and system medieval-style serif. Replace index.html only. Device testing required.
+# 0.8.0.2i
+Upload index.html and hero-runtime-hud-v8.js to integration/. Existing dice-overlay.html unchanged. See RULE_AUDIT.md.

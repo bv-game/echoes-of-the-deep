@@ -1,1 +1,1 @@
-0.8.0.2e — upload index.html and hero-runtime-v59.js to integration/. Retains 0.8.0.2d assets. Changes: latched sidestep, immediate combat UI lock, delayed defender reaction and eased facing. Device testing required. No enemy AI changes.
+0.8.0.2f candidate: HUD V7 + Dice V8 overlay. Upload three files to integration/. Movement uses physical top faces; combat retains existing 58% / 33.33% weighted logic and maps symbols at settle (may visibly swap). Invisible shadow receiver. No wizard spell integration yet. Device testing required. Original builds untouched.

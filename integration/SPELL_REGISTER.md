@@ -7,3 +7,7 @@ Remaining approved effects: Infernal Breath, Stormweave, Purging Flame, Ward of 
 
 ## 0.8.0.2n.2 — Defensive reactions
 Zero damage (miss or full defence) uses a compatible native defensive animation, randomly varied without immediate repetition where possible. If none exists, use a procedural evasive reaction. Positive damage and fatal reactions unchanged. Shared battle runtime applies to heroes and enemies; future DM attacks must use it.
+
+
+### 0.8.0.2n.3
+Combat result notification after final dice resolution, before cinematic: critical hit, hit, blocked or miss; Lifeweave success before casting (no dice required). 950 ms total fade, no input or rule changes.

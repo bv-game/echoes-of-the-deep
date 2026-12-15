@@ -208,3 +208,7 @@ Replacement weapons must be aligned by handle and blade direction, not longest a
 
 ### r.21 Character illumination
 Actor and equipped gear materials receive a 1.20 linear outgoing-light multiplier before tone mapping; dungeon and inventory preview materials unchanged. Existing grips and equipment rules unchanged. Visual approval pending. No additional equipment models in this lighting-only patch.
+
+
+### r.22 equipment test batch
+Nightreaver, Dragonfire, Steel Sword, Exile Sword, Brotherhood’s Shield and Viking Shield added to developer test items. Existing rules unchanged; new stats and geometry-derived grip positions provisional until device testing. Remaining models and thumbnails deferred.

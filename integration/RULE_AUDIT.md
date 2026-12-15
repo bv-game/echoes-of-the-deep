@@ -109,3 +109,11 @@ Entrance cinematic test: native Wizard Runeblast casting and floor-target partic
 
 ### 0.8.0.2q
 Barracks fireplace discovery holds the camera through the opening before displaying the discovery popup; the revealed threshold is marked explored, not the room beyond. Holding Cells hatch has a short floor-level reveal. Search discoveries are presented sequentially. Door audio deferred to audio stage: commercially usable opening/closing, hinges, stone, portcullis and lock variations, positional and synchronized. Device testing pending.
+
+
+### 0.8.0.2q.1
+Restore original Goblin 1 HP and Orc 2 HP; boss unchanged pending confirmation. Temporarily remove two Barracks enemies for fireplace testing. Player history filters technical entries and opens at newest event; internal diagnostics retained in hudDiagnostics. Spells label and player-facing message. DM guards use model identity; repeated visual attack root cause remains unconfirmed.
+
+
+### 0.8.0.2q.2
+Startup validation now derives expected character count from the actual hero and enemy roster. Barracks test roster remains unchanged.

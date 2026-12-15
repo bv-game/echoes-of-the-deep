@@ -174,3 +174,7 @@ Actor and equipped gear materials receive a 1.20 linear outgoing-light multiplie
 
 ### r.22 equipment test batch
 Nightreaver, Dragonfire, Steel Sword, Exile Sword, Brotherhood’s Shield and Viking Shield added to developer test items. Existing rules unchanged; new stats and geometry-derived grip positions provisional until device testing. Remaining models and thumbnails deferred.
+
+
+## r.23 — Armour and equipment presentation
+Armour upgrades are purchased only at merchants or the Guild Hall, apply defence dice to the individual hero, and persist until lost under the agreed death/equipment-loss rules. No armour mesh attachment. Existing test armour is retained in saved inventories; new ornate chest loot excludes armour. Merchant purchasing and loss integration remain pending. Dwarf replacement swords use his original bone grip and a provisional size factor 1.4/1.95 about the handle anchor. Inventory preview uses 8-second yaw, gentle pitch and roll cycles of 19 and 27 seconds, and a 12-second zoom cycle. Preview and thumbnail sizing adjusted; device validation pending.

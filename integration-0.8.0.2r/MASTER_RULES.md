@@ -132,3 +132,7 @@ All capacity slots fit the landscape grid. Starting equipment is represented in 
 
 ### 0.8.0.2r.9 — Party health in inventory
 All four heroes show current/max HP, a colour-coded meter, missing HP or full health, and fallen status. The active hero is highlighted. Inventory refresh after potion use updates the display. Health display is informational; Lifeweave targeting and potion rules remain unchanged. Landscape fit requires device testing.
+
+
+### 0.8.0.2r.10 — visual equipment pilot
+Shadowfang and Ancient Roundshield use on-demand GLB visuals attached to existing hand grips; starter visuals restored when swapped back. Existing one-handed animation family retained. New asset-specific orientation and scale provisional until device testing. Wizard native staff/book unchanged. Missing asset falls back to existing procedural visual. Full catalogue thumbnails and other weapon families pending.

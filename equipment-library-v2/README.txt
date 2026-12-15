@@ -1,0 +1,1 @@
+Upload equipment-library-v2 beside equipment-library-v1. Keep V1 models in place. V2 carries all reviews forward. Repair candidates need visual retesting. Thumbnail export captures current view. No grip or licensing approval implied. Multi-weapon extraction and geometry reduction pending.

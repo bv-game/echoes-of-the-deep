@@ -1,0 +1,602 @@
+{
+  "15th_century_long_sword.glb": {
+    "name": "15Th Century Long Sword",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "absolute_shadow_sword.glb": {
+    "name": "Absolute Shadow Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "ancient_viking_shield.glb": {
+    "name": "Ancient Viking Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Needs work",
+    "notes": "Missing textures  | V2 material repair candidate; retest.",
+    "hidden": []
+  },
+  "arsenic_poison_bottle_-_lowpoly.glb": {
+    "name": "Arsenic Poison Bottle - Lowpoly",
+    "category": "Potion",
+    "rarity": "Unassigned",
+    "review": "Needs work",
+    "notes": "Missing textures  | V2 material repair candidate; retest.",
+    "hidden": []
+  },
+  "axe (1).glb": {
+    "name": "Axe (1)",
+    "category": "Axe",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "axe_-_game_ready_asset.glb": {
+    "name": "Axe - Game Ready Asset",
+    "category": "Axe",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "bone_swords.glb": {
+    "name": "Bone Swords",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "Two one-handed weapons in this model, choose only one",
+    "hidden": []
+  },
+  "boss_war_hammer.glb": {
+    "name": "Boss War Hammer",
+    "category": "Hammer / mace",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "bottle_with_a_floral_miniature_painting.glb": {
+    "name": "Bottle With A Floral Miniature Painting",
+    "category": "Potion",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "bow.glb": {
+    "name": "Bow",
+    "category": "Bow",
+    "rarity": "Unassigned",
+    "review": "Needs work",
+    "notes": "Missing textures | V2 material repair candidate; retest.",
+    "hidden": []
+  },
+  "bow_of_light.glb": {
+    "name": "Bow Of Light",
+    "category": "Bow",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "brs_psp_game_sword.glb": {
+    "name": "Brs Psp Game Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "Three swords in this model. The two blue swords could be good, ignore the plain black one",
+    "hidden": []
+  },
+  "coper_shield.glb": {
+    "name": "Coper Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "dark_great_sword_1.glb": {
+    "name": "Dark Great Sword 1",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "death_goddess_blade.glb": {
+    "name": "Death Goddess Blade",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "double_edged_ornamental_spear.glb": {
+    "name": "Double Edged Ornamental Spear",
+    "category": "Spear",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "dragon_spirit_sword.glb": {
+    "name": "Dragon Spirit Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "dwarf_warrior_battle_axe.glb": {
+    "name": "Dwarf Warrior Battle Axe",
+    "category": "Axe",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "emerald_sword.glb": {
+    "name": "Emerald Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "enochs_hammer.glb": {
+    "name": "Enochs Hammer",
+    "category": "Hammer / mace",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "exile_sword.glb": {
+    "name": "Exile Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "fantasy_shield (1).glb": {
+    "name": "Fantasy Shield (1)",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "fantasy_shield.glb": {
+    "name": "Fantasy Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "fantasy_staff.glb": {
+    "name": "Fantasy Staff",
+    "category": "Staff",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "gate_padlock.glb": {
+    "name": "Gate Padlock",
+    "category": "Lock",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "golden_ornate_key.glb": {
+    "name": "Golden Ornate Key",
+    "category": "Key",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "halcyon_arc_stylise.glb": {
+    "name": "Halcyon Arc Stylise",
+    "category": "Bow",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "indian_bhuj_knife.glb": {
+    "name": "Indian Bhuj Knife",
+    "category": "Dagger",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "kama_dagger.glb": {
+    "name": "Kama Dagger",
+    "category": "Dagger",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "key_01.glb": {
+    "name": "Key 01",
+    "category": "Key",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "kings_crown.glb": {
+    "name": "Kings Crown",
+    "category": "Crown",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "knight_shield.glb": {
+    "name": "Knight Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "knives_and_blades_low_poly_asset_pack_of_four.glb": {
+    "name": "Knives And Blades Low Poly Asset Pack Of Four",
+    "category": "Dagger",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "At least two dagger types could be used from this set. ",
+    "hidden": []
+  },
+  "legendary_dark_fantasy_bow.glb": {
+    "name": "Legendary Dark Fantasy Bow",
+    "category": "Bow",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "lizal_bow.glb": {
+    "name": "Lizal Bow",
+    "category": "Bow",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "low_poly_assassin_sword.glb": {
+    "name": "Low Poly Assassin Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "mace2.glb": {
+    "name": "Mace2",
+    "category": "Hammer / mace",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "magic_potion_vial.glb": {
+    "name": "Magic Potion Vial",
+    "category": "Potion",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "magma_sword.glb": {
+    "name": "Magma Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "medieval_shield (1).glb": {
+    "name": "Medieval Shield (1)",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "medieval_shield (2).glb": {
+    "name": "Medieval Shield (2)",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "medieval_shield (3).glb": {
+    "name": "Medieval Shield (3)",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "medieval_shield.glb": {
+    "name": "Medieval Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "metal_key.glb": {
+    "name": "Metal Key",
+    "category": "Key",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "muelhens_eau_de_cologne_bottle.glb": {
+    "name": "Muelhens Eau De Cologne Bottle",
+    "category": "Potion",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "old_key.glb": {
+    "name": "Old Key",
+    "category": "Key",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "pbr_warior_axe.glb": {
+    "name": "Pbr Warior Axe",
+    "category": "Axe",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "psx_-_old_notebook.glb": {
+    "name": "Psx - Old Notebook",
+    "category": "Book",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "radiant_emblem.glb": {
+    "name": "Radiant Emblem",
+    "category": "Relic",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "runeblade_of_baron_rivendare.glb": {
+    "name": "Runeblade Of Baron Rivendare",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "sai.glb": {
+    "name": "Sai",
+    "category": "Dagger",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "Two daggers in this model, only one needed",
+    "hidden": []
+  },
+  "sentai_sword.glb": {
+    "name": "Sentai Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "shield_3d_model.glb": {
+    "name": "Shield 3D Model",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "skull_key.glb": {
+    "name": "Skull Key",
+    "category": "Key",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "spear.glb": {
+    "name": "Spear",
+    "category": "Spear",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "staff_or_magic_lamp_fantasy_free_model.glb": {
+    "name": "Staff Or Magic Lamp Fantasy Free Model",
+    "category": "Staff",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "stater_uit_macedonia.glb": {
+    "name": "Stater Uit Macedonia",
+    "category": "Coin",
+    "rarity": "Unassigned",
+    "review": "Needs work",
+    "notes": "Missing textures | V2 material repair candidate; retest.",
+    "hidden": []
+  },
+  "stonebound_hammer.glb": {
+    "name": "Stonebound Hammer",
+    "category": "Hammer / mace",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "stylized_rune_sword.glb": {
+    "name": "Stylized Rune Sword",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "stylized_sword.glb": {
+    "name": "Stylized Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "sword (1).glb": {
+    "name": "Sword (1)",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "sword.glb": {
+    "name": "Sword",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "tetradrachme_uit_macedonia.glb": {
+    "name": "Tetradrachme Uit Macedonia",
+    "category": "Coin",
+    "rarity": "Unassigned",
+    "review": "Needs work",
+    "notes": "Missing textures | V2 material repair candidate; retest.",
+    "hidden": []
+  },
+  "tf2_hd_claidheamh_mor.glb": {
+    "name": "Tf2 Hd Claidheamh Mor",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "Two swords in this model ",
+    "hidden": []
+  },
+  "thunder_sword.glb": {
+    "name": "Thunder Sword",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "tidalripple_blade.glb": {
+    "name": "Tidalripple Blade",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "umbral_ff7rebirth.glb": {
+    "name": "Umbral Ff7Rebirth",
+    "category": "Two-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "viking-style_shield.glb": {
+    "name": "Viking-Style Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "viking_shield (1).glb": {
+    "name": "Viking Shield (1)",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "viking_shield.glb": {
+    "name": "Viking Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "vikings_shield_2017_old_version.glb": {
+    "name": "Vikings Shield 2017 Old Version",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "warhammer_kit.glb": {
+    "name": "Warhammer Kit",
+    "category": "Hammer / mace",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "Selection of hammers in this model",
+    "hidden": []
+  },
+  "weapon_-_sacred_treasure_-_lostvayne.glb": {
+    "name": "Weapon - Sacred Treasure - Lostvayne",
+    "category": "One-handed sword",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "wolf_shield.glb": {
+    "name": "Wolf Shield",
+    "category": "Shield",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  },
+  "wooden_bow.glb": {
+    "name": "Wooden Bow",
+    "category": "Bow",
+    "rarity": "Unassigned",
+    "review": "Approved visually",
+    "notes": "",
+    "hidden": []
+  }
+}

@@ -14,7 +14,7 @@
       "brightness": "0.65",
       "rarity": "0",
       "type": "Unassigned",
-      "approved": false,
+      "approved": true,
       "notes": ""
     },
     "cc0_chest_with_bat_decorations(1).glb": {
@@ -30,56 +30,56 @@
       "brightness": "0.65",
       "rarity": "0",
       "type": "Unassigned",
-      "approved": false,
-      "notes": "There is a sword model and a gold key within this file. They need removing. "
+      "approved": true,
+      "notes": ""
     },
     "chest (1)(1).glb": {
-      "duration": "3",
+      "duration": "2.2",
       "travel": "100",
-      "lid": "",
-      "hx": "0.26",
-      "hy": "0.64",
-      "hz": "-0.4",
+      "lid": "auto",
+      "hx": "0",
+      "hy": "1.05",
+      "hz": "-0.55",
       "axis": "x",
-      "angle": "-100",
+      "angle": "-90",
       "yaw": "0",
       "brightness": "0.65",
       "rarity": "0",
       "type": "Unassigned",
-      "approved": false,
-      "notes": "This doesn\u2019t open. "
+      "approved": true,
+      "notes": ""
     },
     "cursed_dungeon_chest(1).glb": {
       "duration": "3",
       "travel": "100",
-      "lid": "",
+      "lid": "auto",
       "hx": "0",
-      "hy": "0.6",
-      "hz": "-0.4",
+      "hy": "0.73",
+      "hz": "-0.57",
       "axis": "x",
-      "angle": "-83",
+      "angle": "-90",
       "yaw": "0",
       "brightness": "1",
       "rarity": "0",
       "type": "Unassigned",
       "approved": false,
-      "notes": "This doesn\u2019t open. "
+      "notes": "Experimental mesh split; check seam, interior and hinge."
     },
     "iron-banded_treasure_chest(1).glb": {
       "duration": "3",
       "travel": "100",
-      "lid": "",
+      "lid": "auto",
       "hx": "0",
-      "hy": "0.6",
-      "hz": "-0.4",
+      "hy": "0.84",
+      "hz": "-0.6",
       "axis": "x",
-      "angle": "-100",
+      "angle": "-90",
       "yaw": "0",
       "brightness": "0.65",
       "rarity": "0",
       "type": "Unassigned",
       "approved": false,
-      "notes": "This doesn\u2019t open. "
+      "notes": "Experimental mesh split; check seam, interior and hinge."
     },
     "ornate_sci-fi_chest(1).glb": {
       "duration": "3",
@@ -114,20 +114,20 @@
       "notes": "This doesn\u2019t open. "
     },
     "wooden_chest(1).glb": {
-      "duration": "3",
+      "duration": "1.8",
       "travel": "100",
-      "lid": "",
-      "hx": "0",
-      "hy": "0.6",
-      "hz": "-0.4",
-      "axis": "x",
-      "angle": "-100",
+      "lid": "auto",
+      "hx": "-0.51",
+      "hy": "0.98",
+      "hz": "0",
+      "axis": "z",
+      "angle": "90",
       "yaw": "-89",
       "brightness": "0.65",
       "rarity": "0",
       "type": "Unassigned",
-      "approved": false,
-      "notes": "This doesn\u2019t open. "
+      "approved": true,
+      "notes": "This opens ok but the model glitches during opening on underside of lid. "
     }
   }
 }

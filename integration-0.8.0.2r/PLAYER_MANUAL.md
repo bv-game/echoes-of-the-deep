@@ -130,3 +130,7 @@ Shadowfang and Ancient Roundshield use on-demand GLB visuals attached to existin
 
 ### 0.8.0.2r.11
 Inventory actions may execute while their own modal is open; other gameplay locks and combat action costs remain. Selected items use an isolated rotating 3D preview when an exact linked model is available (Shadowfang, Ancient Roundshield, potion). Other previews and remaining class-specific grip alignment are pending.
+
+
+### r.12
+Nearby chest/lever selector is compact and labelled Nearby interactions. Lever HUD label is Interact. Shield diffuse texture converted to core glTF base colour material; preview lighting increased. No gameplay rule changes. Visual verification pending.

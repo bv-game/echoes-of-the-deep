@@ -92,3 +92,11 @@ Restore original Goblin 1 HP and Orc 2 HP; boss unchanged pending confirmation. 
 
 ### 0.8.0.2q.2
 Startup validation now derives expected character count from the actual hero and enemy roster. Barracks test roster remains unchanged.
+
+
+### 0.8.0.2q.3 — Door discovery
+Opening a room door reveals the destination room and all living occupants during the opening animation; they are eligible for the next Dungeon Master phase. Recoil occurs only for living occupants, after the door opens. Hidden traps, secrets and adjacent rooms are not revealed by this operation. The boss and service doors use this rule; the temporary Entrance gate opens onto a corridor and is unchanged. Secret passage discovery and render-only doorway preview remain unchanged. Device testing pending.
+
+
+### 0.8.0.2q.4
+Murgath HP 8. Board labels and controls hidden during DM cinematics. Wizard zero-damage defence uses short casting clips and a provisional purple ward, without spell or action cost. Device visual validation pending.

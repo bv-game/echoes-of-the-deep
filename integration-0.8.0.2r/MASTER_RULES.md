@@ -100,3 +100,7 @@ The following decisions supersede older conflicting treasure rules. Approval is 
 
 ### Actual r test scope and limitations
 Five GLB models with approved profiles; deterministic test loot, shared gold, 12-slot bags, potion stacks, adjacent transfer, discard, test equip slots, ordinary key/Dwarf/Wizard test unlock, trap search/disarm, open/revisit and separate localStorage treasure state. Test shortcuts deliberately bypass normal movement and room access. Equipment stats displayed but NOT applied to combat or character models. No production thumbnails, random loot, rarity particles, full save, dropped equipment recovery, backpack upgrades, guild or campaign progression yet. Test key starts owned; Wizard unlock provisionally available for testing. Chest trap damage 1 HP provisional. Existing campaign rules remain unchanged outside test additions; device testing required.
+
+
+## 0.8.0.2r.1 test correction
+Inventory uses the existing top-right inventory icon. Chest interaction uses Interact when adjacent. Settings > Treasure testing opens the scrollable developer selector. Test visits may swap an occupying ally to the previous hero tile; this is not a campaign rule. Chest front is oriented to the approaching hero for the opening cinematic. Approved animation values are unchanged. Browser and device validation pending.

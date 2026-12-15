@@ -132,3 +132,7 @@ Five GLB models with approved profiles; deterministic test loot, shared gold, 12
 
 ## 0.8.0.2r.1 test correction
 Inventory uses the existing top-right inventory icon. Chest interaction uses Interact when adjacent. Settings > Treasure testing opens the scrollable developer selector. Test visits may swap an occupying ally to the previous hero tile; this is not a campaign rule. Chest front is oriented to the approaching hero for the opening cinematic. Approved animation values are unchanged. Browser and device validation pending.
+
+
+### 0.8.0.2r.2 test update
+Wooden and ornate chest scale 75%; wooden opening travel 85% of approved angle for clearance; ornate yaw +80° provisional. Bat animation unchanged. Reward panel displays remaining loot tiles with animated selection, catalogue names and compatibility. Gold and Shadowfang use exported thumbnails; other items use temporary symbols pending thumbnail exports. Existing clear-room rule remains. Test values are not final balance.

@@ -110,3 +110,7 @@ Chest interaction menu explains known traps, locks, enemies, exhausted actions a
 
 ## 0.8.0.2r.6 — Combat faces and trapped chest choices
 Combat dice have two skull, two hero shield and two enemy shield faces. Existing weighted success probabilities remain unchanged; displayed success faces match the attacking or defending side. Discovered trapped chests offer Open anyway and, for eligible Dwarf/Wizard, Disarm when action is available. Opening an armed trap costs one HP, ends the turn and leaves the chest closed and trapped under the existing rule. Undiscovered traps remain hidden. Live verification pending.
+
+
+## 0.8.0.2r.7 inventory grid
+Approved r.6 combat and chest rules retained. Select equipped or backpack tiles to inspect, compare and manage items. Capacity starts at 12 and persists at 16/20/24 after developer test upgrades; campaign acquisition pending. Existing class and action restrictions retained. Two exported thumbnails reused; remaining items use temporary symbols. Accessory effects and visual weapon swapping pending.

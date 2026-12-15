@@ -1,0 +1,1 @@
+V4 thumbnail studio. Keep V1–V3 folders. Preview is fixed; controls scroll independently. Export profiles and thumbnail ZIP. Visual approvals are separate from thumbnail approvals. No gameplay assets changed. Browser testing pending.

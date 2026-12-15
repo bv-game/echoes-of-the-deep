@@ -98,3 +98,7 @@ Inventory uses the existing top-right inventory icon. Chest interaction uses Int
 
 ### 0.8.0.2r.2 test update
 Wooden and ornate chest scale 75%; wooden opening travel 85% of approved angle for clearance; ornate yaw +80° provisional. Bat animation unchanged. Reward panel displays remaining loot tiles with animated selection, catalogue names and compatibility. Gold and Shadowfang use exported thumbnails; other items use temporary symbols pending thumbnail exports. Existing clear-room rule remains. Test values are not final balance.
+
+
+### 0.8.0.2r.3
+Quest reset clears treasure test state; ordinary reload retains it. Standard chest uses the opening segment of its native clip and holds the open pose. Ornate yaw correction is 180 degrees. Cursed chest retains trap rules; developer-only adjacent disarm shortcut isolates animation testing. Visual validation pending.

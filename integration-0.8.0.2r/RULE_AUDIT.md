@@ -156,3 +156,7 @@ Approved r.6 combat and chest rules retained. Select equipped or backpack tiles 
 
 ### r.8 inventory
 All capacity slots fit the landscape grid. Starting equipment is represented in inventory; original equipped combat totals preserved. Confirm use, equip, unequip, transfer and discard. Potion counts always visible; depleted indicator uses an otherwise empty display slot without consuming capacity. Visual model swapping remains pending.
+
+
+### 0.8.0.2r.9 — Party health in inventory
+All four heroes show current/max HP, a colour-coded meter, missing HP or full health, and fallen status. The active hero is highlighted. Inventory refresh after potion use updates the display. Health display is informational; Lifeweave targeting and potion rules remain unchanged. Landscape fit requires device testing.

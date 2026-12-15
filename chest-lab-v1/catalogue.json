@@ -1,0 +1,70 @@
+[
+  {
+    "file": "cc0_chest_with_bat_decorations(1).glb",
+    "triangles": 4487,
+    "mb": 2.92,
+    "animations": [
+      "Close"
+    ],
+    "reverse": true,
+    "resized": 2
+  },
+  {
+    "file": "chest (1)(1).glb",
+    "triangles": 21361,
+    "mb": 4.75,
+    "animations": [],
+    "reverse": false,
+    "resized": 3
+  },
+  {
+    "file": "chest(1).glb",
+    "triangles": 1026,
+    "mb": 5.31,
+    "animations": [
+      "top|topAction"
+    ],
+    "reverse": false,
+    "resized": 4
+  },
+  {
+    "file": "cursed_dungeon_chest(1).glb",
+    "triangles": 29727,
+    "mb": 7.23,
+    "animations": [],
+    "reverse": false,
+    "resized": 3
+  },
+  {
+    "file": "iron-banded_treasure_chest(1).glb",
+    "triangles": 29869,
+    "mb": 6.51,
+    "animations": [],
+    "reverse": false,
+    "resized": 3
+  },
+  {
+    "file": "ornate_sci-fi_chest(1).glb",
+    "triangles": 29926,
+    "mb": 6.13,
+    "animations": [],
+    "reverse": false,
+    "resized": 3
+  },
+  {
+    "file": "treasure_chest(1).glb",
+    "triangles": 242033,
+    "mb": 9.0,
+    "animations": [],
+    "reverse": false,
+    "resized": 1
+  },
+  {
+    "file": "wooden_chest(1).glb",
+    "triangles": 52922,
+    "mb": 4.06,
+    "animations": [],
+    "reverse": false,
+    "resized": 3
+  }
+]

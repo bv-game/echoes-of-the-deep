@@ -192,3 +192,7 @@ Equipment refresh is requested immediately after inventory changes and independe
 
 ### r.17 — Inventory confirmation transaction
 The inventory action guard remains active until the asynchronous confirmation and transaction finish. Duplicate inventory actions are rejected while pending. Cancellation leaves equipment unchanged. Existing turn, combat, compatibility and capacity restrictions remain. Device verification pending.
+
+
+### r.18 — Verdant Edge grip correction
+Rotate Verdant Edge end-over-end before measuring bounds and aligning the handle to the existing class grip. Other equipment, inventory transactions and rules unchanged. Visual verification pending.

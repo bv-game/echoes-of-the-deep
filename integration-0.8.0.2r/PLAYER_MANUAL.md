@@ -158,3 +158,7 @@ The inventory action guard remains active until the asynchronous confirmation an
 
 ### r.18 — Verdant Edge grip correction
 Rotate Verdant Edge end-over-end before measuring bounds and aligning the handle to the existing class grip. Other equipment, inventory transactions and rules unchanged. Visual verification pending.
+
+
+### r.19 — Replacement shield alignment
+Preserve each hero’s original shield grip and wrist rotation. Replacement shields must sit in front of the hand without clipping. Test implementation: rear bound clearance 0.045 world units, plus 0.025 for Dwarf; existing Elf grip offset retained. Individual rear handle alignment and animation clearance require visual approval. Starter shields and swords unchanged.

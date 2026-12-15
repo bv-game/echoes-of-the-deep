@@ -138,3 +138,7 @@ Nearby chest/lever selector is compact and labelled Nearby interactions. Lever H
 
 ### r.13 equipment test batch
 Developer treasure testing grants Iron Sword, Verdant Edge, Steel Broadsword, Coper Shield, Viking Shield (1). Existing class restrictions and one-handed sword/shield animation sets apply. New grip alignment and statistics provisional; no campaign loot changes. Thumbnail placeholders pending.
+
+
+## r.14 inventory presentation
+In-game confirmation dialogs replace browser confirmations for inventory actions and triple reset. Item previews auto-center, orient long weapons upright, and use bounding-sphere camera framing with independent zoom frequency 40% of rotation frequency. No equipment statistics or grip changes. Device visual validation pending.

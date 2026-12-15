@@ -112,3 +112,7 @@ Wooden and ornate chest scale 75%; wooden opening travel 85% of approved angle f
 
 ### 0.8.0.2r.3
 Quest reset clears treasure test state; ordinary reload retains it. Standard chest uses the opening segment of its native clip and holds the open pose. Ornate yaw correction is 180 degrees. Cursed chest retains trap rules; developer-only adjacent disarm shortcut isolates animation testing. Visual validation pending.
+
+
+## 0.8.0.2r.5 test update
+Chest interaction menu explains known traps, locks, enemies, exhausted actions and empty chests; hidden traps remain hidden until discovered or triggered. Test Shadowfang replaces base melee attack with 3 dice; Ancient Roundshield and Malachar’s Mantle add 1 defence die each. Wizard spell dice unchanged. Weapon changes in combat consume a primary action; other equipment changes require a clear room (conservative test restriction). Full catalogue activation, character mesh swaps, accessory effects and remaining thumbnails are pending. Ring of Fortune has no active bonus yet. Equipment-reference.json is metadata only. No chest model or animation changes.

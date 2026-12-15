@@ -1,0 +1,680 @@
+{
+  "status": "reference only; visual approval is not runtime approval",
+  "items": [
+    {
+      "file": "15th_century_long_sword.glb",
+      "name": "Iron Longsword",
+      "category": "Two-handed sword",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "absolute_shadow_sword.glb",
+      "name": "Shadowfang",
+      "category": "One-handed sword",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "ancient_viking_shield.glb",
+      "name": "Ancient Roundshield",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "arsenic_poison_bottle_-_lowpoly.glb",
+      "name": "Venom Vial",
+      "category": "Potion",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "Low detail but acceptable if small",
+      "hidden": []
+    },
+    {
+      "file": "axe (1).glb",
+      "name": "Iron Hatchet",
+      "category": "One-handed axe",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "axe_-_game_ready_asset.glb",
+      "name": "Woodcutter’s Axe",
+      "category": "One-handed axe",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "bone_swords.glb",
+      "name": "Bone Swords",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "Two one-handed weapons in this model, choose only one",
+      "hidden": []
+    },
+    {
+      "file": "boss_war_hammer.glb",
+      "name": "Earthsplitter",
+      "category": "Two-handed hammer",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "bottle_with_a_floral_miniature_painting.glb",
+      "name": "Bottle With A Floral Miniature Painting",
+      "category": "Potion",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "bow.glb",
+      "name": "Bow",
+      "category": "Bow",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "bow_of_light.glb",
+      "name": "Dawnstring",
+      "category": "Bow",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "brs_psp_game_sword.glb",
+      "name": "Brs Psp Game Sword",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Needs work",
+      "notes": "Three swords in this model. The centre one needs isolating",
+      "hidden": []
+    },
+    {
+      "file": "coper_shield.glb",
+      "name": "Coper Shield",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "dark_great_sword_1.glb",
+      "name": "Gravecleaver",
+      "category": "Two-handed axe",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "death_goddess_blade.glb",
+      "name": "Nightreaver",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "double_edged_ornamental_spear.glb",
+      "name": "Double Edged Ornamental Spear",
+      "category": "Spear",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "dragon_spirit_sword.glb",
+      "name": "Dragonfire",
+      "category": "One-handed sword",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "dwarf_warrior_battle_axe.glb",
+      "name": "Dwarf Warrior Battle Axe",
+      "category": "Two-handed axe",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "emerald_sword.glb",
+      "name": "Verdant Edge",
+      "category": "One-handed sword",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "enochs_hammer.glb",
+      "name": "Enochs Hammer",
+      "category": "Two-handed hammer",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "exile_sword.glb",
+      "name": "Exile Sword",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "fantasy_shield (1).glb",
+      "name": "Fantasy Shield (1)",
+      "category": "Shield",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "fantasy_shield.glb",
+      "name": "Shield of Ashenreach",
+      "category": "Shield",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "fantasy_staff.glb",
+      "name": "Soulweaver",
+      "category": "Staff",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "gate_padlock.glb",
+      "name": "Gate Padlock",
+      "category": "Lock",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "golden_ornate_key.glb",
+      "name": "Golden Ornate Key",
+      "category": "Key",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "halcyon_arc_stylise.glb",
+      "name": "Halcyon Arc Stylise",
+      "category": "Bow",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "indian_bhuj_knife.glb",
+      "name": "Indian Bhuj Knife",
+      "category": "Dagger",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "kama_dagger.glb",
+      "name": "Kama Dagger",
+      "category": "Dagger",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "key_01.glb",
+      "name": "Key 01",
+      "category": "Key",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "kings_crown.glb",
+      "name": "The Hollow Crown",
+      "category": "Crown",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "knight_shield.glb",
+      "name": "Brotherhood’s Shield",
+      "category": "Shield",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "dagger-wide.glb",
+      "name": "Broadfang",
+      "category": "Dagger",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "At least two dagger types could be used from this set. ",
+      "hidden": []
+    },
+    {
+      "file": "dagger-small.glb",
+      "name": "Quickfang",
+      "category": "Dagger",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "At least two dagger types could be used from this set. ",
+      "hidden": []
+    },
+    {
+      "file": "legendary_dark_fantasy_bow.glb",
+      "name": "Nightstring",
+      "category": "Bow",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "lizal_bow.glb",
+      "name": "Lizal Bow",
+      "category": "Bow",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "low_poly_assassin_sword.glb",
+      "name": "Low Poly Assassin Sword",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "mace2.glb",
+      "name": "Mace2",
+      "category": "One-handed hammer / mace",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "magic_potion_vial.glb",
+      "name": "Magic Potion Vial",
+      "category": "Potion",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "magma_sword.glb",
+      "name": "Emberblade",
+      "category": "One-handed sword",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "medieval_shield (1).glb",
+      "name": "Medieval Shield (1)",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "medieval_shield (2).glb",
+      "name": "Medieval Shield (2)",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "medieval_shield (3).glb",
+      "name": "Medieval Shield (3)",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "medieval_shield.glb",
+      "name": "Medieval Shield",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "metal_key.glb",
+      "name": "Metal Key",
+      "category": "Key",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "muelhens_eau_de_cologne_bottle.glb",
+      "name": "Muelhens Eau De Cologne Bottle",
+      "category": "Potion",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "old_key.glb",
+      "name": "Old Key",
+      "category": "Key",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "pbr_warior_axe.glb",
+      "name": "Pbr Warior Axe",
+      "category": "One-handed axe",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "psx_-_old_notebook.glb",
+      "name": "Blackfell’s Journal",
+      "category": "Book",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "radiant_emblem.glb",
+      "name": "Hollow Sigil",
+      "category": "Relic",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "runeblade_of_baron_rivendare.glb",
+      "name": "Oathbreaker",
+      "category": "Two-handed sword",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "sai-single.glb",
+      "name": "Twinpoint",
+      "category": "Dagger",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "Two daggers in this model, only one needed",
+      "hidden": []
+    },
+    {
+      "file": "sentai_sword.glb",
+      "name": "Sentai Sword",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "shield_3d_model.glb",
+      "name": "Shield 3D Model",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "skull_key.glb",
+      "name": "Skull Key",
+      "category": "Key",
+      "rarity": "Quest item",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "spear.glb",
+      "name": "Spear",
+      "category": "Spear",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "staff_or_magic_lamp_fantasy_free_model.glb",
+      "name": "Lantern Staff",
+      "category": "Staff",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "stater_uit_macedonia.glb",
+      "name": "Ancient Gold Coin",
+      "category": "Coin",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "stonebound_hammer.glb",
+      "name": "Stonebound Hammer",
+      "category": "Two-handed hammer",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "stylized_rune_sword.glb",
+      "name": "Silverbane",
+      "category": "Two-handed sword",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "stylized_sword.glb",
+      "name": "Steel Broadsword",
+      "category": "One-handed sword",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "sword (1).glb",
+      "name": "Steel Sword",
+      "category": "One-handed sword",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "sword.glb",
+      "name": "Iron Sword",
+      "category": "One-handed sword",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "tetradrachme_uit_macedonia.glb",
+      "name": "Ancient Silver Coin",
+      "category": "Coin",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "claymore-single.glb",
+      "name": "Highland Claymore",
+      "category": "Two-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "Two swords in this model ",
+      "hidden": []
+    },
+    {
+      "file": "thunder_sword.glb",
+      "name": "Stormcleaver",
+      "category": "Two-handed axe",
+      "rarity": "Rare",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "tidalripple_blade.glb",
+      "name": "Tideblade",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "umbral_ff7rebirth.glb",
+      "name": "Kingsbane",
+      "category": "Two-handed sword",
+      "rarity": "Legendary",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "viking-style_shield.glb",
+      "name": "Viking-Style Shield",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "viking_shield (1).glb",
+      "name": "Viking Shield (1)",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "viking_shield.glb",
+      "name": "Viking Shield",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "vikings_shield_2017_old_version.glb",
+      "name": "Vikings Shield 2017 Old Version",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "weapon_-_sacred_treasure_-_lostvayne.glb",
+      "name": "Weapon - Sacred Treasure - Lostvayne",
+      "category": "One-handed sword",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "wolf_shield.glb",
+      "name": "Wolf Shield",
+      "category": "Shield",
+      "rarity": "Uncommon",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    },
+    {
+      "file": "wooden_bow.glb",
+      "name": "Ashwood Bow",
+      "category": "Bow",
+      "rarity": "Common",
+      "review": "Approved visually",
+      "notes": "",
+      "hidden": []
+    }
+  ]
+}

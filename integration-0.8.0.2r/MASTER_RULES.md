@@ -152,3 +152,7 @@ Developer treasure testing grants Iron Sword, Verdant Edge, Steel Broadsword, Co
 
 ## r.14 inventory presentation
 In-game confirmation dialogs replace browser confirmations for inventory actions and triple reset. Item previews auto-center, orient long weapons upright, and use bounding-sphere camera framing with independent zoom frequency 40% of rotation frequency. No equipment statistics or grip changes. Device visual validation pending.
+
+
+### 0.8.0.2r.15
+Inventory preview rotation 8 seconds, zoom cycle 12 seconds. Equipment holder visibility explicitly restored and replacement model meshes kept visible; existing grip transforms unchanged. Visual regression requires device verification.

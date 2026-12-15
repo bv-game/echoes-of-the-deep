@@ -186,3 +186,7 @@ Dwarf-only Exile Sword grip correction: align diagonal source axis and anchor at
 
 ### r.25 two-handed equipment pilot
 Eleven two-handed models added as developer test items. Equipping a two-handed weapon stows the shield if capacity permits; shield equip blocked until two-handed weapon removed. Dwarf retains independent right-hand grip and scale. Preview near distance reduced 20% (approximately 25% magnification), same 12-second cycle. Geometry-inferred grips, attack values and two-handed animation compatibility provisional pending device testing. Hammer access Barbarian/Dwarf only.
+
+
+### r.26 equipment expansion
+13 additional sword/shield test items: Fantasy Shield (1), Shield of Ashenreach, Low Poly Assassin Sword, Emberblade, Medieval Shield (1), Medieval Shield (2), Medieval Shield (3), Medieval Shield, Sentai Sword, Shield 3D Model, Tideblade, Vikings Shield 2017 Old Version, Weapon - Sacred Treasure - Lostvayne. Existing class restrictions, independent Dwarf grip offsets, preview timings and armour purchase rules retained. Geometry-inferred orientation, materials, grip and provisional stats require device validation. All new model files below 25 MB.

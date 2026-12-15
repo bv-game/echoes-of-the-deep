@@ -188,3 +188,7 @@ Inventory preview rotation 8 seconds, zoom cycle 12 seconds. Equipment holder vi
 
 ### 0.8.0.2r.16 — equipment attachment diagnostics
 Equipment refresh is requested immediately after inventory changes and independently of hero visibility. Basic equipment remains visible until a replacement mesh is attached. Developer Treasure testing includes an Equipment attachment report showing requested IDs, attachment status and mesh counts. No grip, combat or inventory rule changes. Device verification pending.
+
+
+### r.17 — Inventory confirmation transaction
+The inventory action guard remains active until the asynchronous confirmation and transaction finish. Duplicate inventory actions are rejected while pending. Cancellation leaves equipment unchanged. Existing turn, combat, compatibility and capacity restrictions remain. Device verification pending.

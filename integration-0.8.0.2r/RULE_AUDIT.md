@@ -184,3 +184,7 @@ In-game confirmation dialogs replace browser confirmations for inventory actions
 
 ### 0.8.0.2r.15
 Inventory preview rotation 8 seconds, zoom cycle 12 seconds. Equipment holder visibility explicitly restored and replacement model meshes kept visible; existing grip transforms unchanged. Visual regression requires device verification.
+
+
+### 0.8.0.2r.16 — equipment attachment diagnostics
+Equipment refresh is requested immediately after inventory changes and independently of hero visibility. Basic equipment remains visible until a replacement mesh is attached. Developer Treasure testing includes an Equipment attachment report showing requested IDs, attachment status and mesh counts. No grip, combat or inventory rule changes. Device verification pending.

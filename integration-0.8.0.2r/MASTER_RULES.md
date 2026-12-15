@@ -116,3 +116,7 @@ Quest reset clears treasure test state; ordinary reload retains it. Standard che
 
 ## 0.8.0.2r.5 test update
 Chest interaction menu explains known traps, locks, enemies, exhausted actions and empty chests; hidden traps remain hidden until discovered or triggered. Test Shadowfang replaces base melee attack with 3 dice; Ancient Roundshield and Malachar’s Mantle add 1 defence die each. Wizard spell dice unchanged. Weapon changes in combat consume a primary action; other equipment changes require a clear room (conservative test restriction). Full catalogue activation, character mesh swaps, accessory effects and remaining thumbnails are pending. Ring of Fortune has no active bonus yet. Equipment-reference.json is metadata only. No chest model or animation changes.
+
+
+## 0.8.0.2r.6 — Combat faces and trapped chest choices
+Combat dice have two skull, two hero shield and two enemy shield faces. Existing weighted success probabilities remain unchanged; displayed success faces match the attacking or defending side. Discovered trapped chests offer Open anyway and, for eligible Dwarf/Wizard, Disarm when action is available. Opening an armed trap costs one HP, ends the turn and leaves the chest closed and trapped under the existing rule. Undiscovered traps remain hidden. Live verification pending.

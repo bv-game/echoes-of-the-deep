@@ -172,3 +172,7 @@ Inventory actions may execute while their own modal is open; other gameplay lock
 
 ### r.12
 Nearby chest/lever selector is compact and labelled Nearby interactions. Lever HUD label is Interact. Shield diffuse texture converted to core glTF base colour material; preview lighting increased. No gameplay rule changes. Visual verification pending.
+
+
+### r.13 equipment test batch
+Developer treasure testing grants Iron Sword, Verdant Edge, Steel Broadsword, Coper Shield, Viking Shield (1). Existing class restrictions and one-handed sword/shield animation sets apply. New grip alignment and statistics provisional; no campaign loot changes. Thumbnail placeholders pending.

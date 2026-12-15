@@ -192,3 +192,7 @@ Armour upgrades are purchased only at merchants or the Guild Hall, apply defence
 
 ### r.24 — Dwarf Exile Sword
 Dwarf-only Exile Sword grip correction: align diagonal source axis and anchor at handle centre (22% of length). Existing Dwarf scale and all other equipment unchanged. Visual approval pending.
+
+
+### r.25 two-handed equipment pilot
+Eleven two-handed models added as developer test items. Equipping a two-handed weapon stows the shield if capacity permits; shield equip blocked until two-handed weapon removed. Dwarf retains independent right-hand grip and scale. Preview near distance reduced 20% (approximately 25% magnification), same 12-second cycle. Geometry-inferred grips, attack values and two-handed animation compatibility provisional pending device testing. Hammer access Barbarian/Dwarf only.

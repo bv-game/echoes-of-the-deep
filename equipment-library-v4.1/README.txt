@@ -1,0 +1,1 @@
+Upload folder beside V1–V4. Original model unchanged. Single hammer (504 triangles), 73 approved profiles preserved. BRS and Wolf Shield pending. Review hammer and approve thumbnail. Browser testing pending.

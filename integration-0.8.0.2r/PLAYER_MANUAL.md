@@ -114,3 +114,7 @@ Combat dice have two skull, two hero shield and two enemy shield faces. Existing
 
 ## 0.8.0.2r.7 inventory grid
 Approved r.6 combat and chest rules retained. Select equipped or backpack tiles to inspect, compare and manage items. Capacity starts at 12 and persists at 16/20/24 after developer test upgrades; campaign acquisition pending. Existing class and action restrictions retained. Two exported thumbnails reused; remaining items use temporary symbols. Accessory effects and visual weapon swapping pending.
+
+
+### r.8 inventory
+All capacity slots fit the landscape grid. Starting equipment is represented in inventory; original equipped combat totals preserved. Confirm use, equip, unequip, transfer and discard. Potion counts always visible; depleted indicator uses an otherwise empty display slot without consuming capacity. Visual model swapping remains pending.

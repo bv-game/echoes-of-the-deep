@@ -164,3 +164,7 @@ All four heroes show current/max HP, a colour-coded meter, missing HP or full he
 
 ### 0.8.0.2r.10 — visual equipment pilot
 Shadowfang and Ancient Roundshield use on-demand GLB visuals attached to existing hand grips; starter visuals restored when swapped back. Existing one-handed animation family retained. New asset-specific orientation and scale provisional until device testing. Wizard native staff/book unchanged. Missing asset falls back to existing procedural visual. Full catalogue thumbnails and other weapon families pending.
+
+
+### 0.8.0.2r.11
+Inventory actions may execute while their own modal is open; other gameplay locks and combat action costs remain. Selected items use an isolated rotating 3D preview when an exact linked model is available (Shadowfang, Ancient Roundshield, potion). Other previews and remaining class-specific grip alignment are pending.

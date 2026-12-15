@@ -1,0 +1,1 @@
+V3 patch. Keep V1 and V2 on GitHub. All names, rarity, animation and quest assignments provisional. Four isolated branches retain unused binary. Three complex packs require selection. No geometry reduction in this build. Batch thumbnails generated on device; test first. Licence and grips pending.

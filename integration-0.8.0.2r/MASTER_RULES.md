@@ -172,3 +172,11 @@ Rotate Verdant Edge end-over-end before measuring bounds and aligning the handle
 
 ### r.19 — Replacement shield alignment
 Preserve each hero’s original shield grip and wrist rotation. Replacement shields must sit in front of the hand without clipping. Test implementation: rear bound clearance 0.045 world units, plus 0.025 for Dwarf; existing Elf grip offset retained. Individual rear handle alignment and animation clearance require visual approval. Starter shields and swords unchanged.
+
+
+### r.20 weapon alignment
+Replacement weapons must be aligned by handle and blade direction, not longest axis alone. Steel Broadsword corrected end-over-end; Iron Sword geometry checked (handle at low Y), Verdant Edge and Shadowfang retain approved orientation. Visual checks on all compatible heroes remain required. Future catalogue items require individual grip validation.
+
+
+### r.21 Character illumination
+Actor and equipped gear materials receive a 1.20 linear outgoing-light multiplier before tone mapping; dungeon and inventory preview materials unchanged. Existing grips and equipment rules unchanged. Visual approval pending. No additional equipment models in this lighting-only patch.

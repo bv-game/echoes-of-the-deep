@@ -233,3 +233,7 @@ Attack and defence now use base statistics plus equipment bonuses, capped at eig
 
 ## r.37 correction
 Use Interact to choose a nearby mechanism. Inspecting a safe pressure plate is free; step onto it to activate it. Pulling a lever uses a primary action. Tap the backpack heading to expand or collapse it.
+
+
+## r.38 corrections
+Starter equipment uses basic non-magical runtime geometry and generated 3D inventory previews. Armour/robe and staff previews are representative, not extracted from the hero mesh. No starting shields; equipped shields remain visible. Lever interaction includes its own square and adjacent entrance squares. Entrance pressure-plate gate uses two opposing inward-opening leaves. Imported enchanted gateways have no native animations; their mesh separation and hinge profiles require validation before campaign placement. Live device validation pending.

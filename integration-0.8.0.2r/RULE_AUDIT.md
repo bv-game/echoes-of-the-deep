@@ -271,3 +271,7 @@ Implemented additive base stats, starter armour, protected staff unequip/swap, 1
 
 ## r.37 correction
 r.37: starter gear migration for pristine test inventories, explicit starter visual IDs, post-install gear refresh, scrollable inventory and collapsible backpack, explicit mechanism choices. Runtime grip and live browser validation pending. Existing non-pristine inventory retained except legacy Dwarf starter sword converted to axe.
+
+
+## r.38 corrections
+Starter equipment uses basic non-magical runtime geometry and generated 3D inventory previews. Armour/robe and staff previews are representative, not extracted from the hero mesh. No starting shields; equipped shields remain visible. Lever interaction includes its own square and adjacent entrance squares. Entrance pressure-plate gate uses two opposing inward-opening leaves. Imported enchanted gateways have no native animations; their mesh separation and hinge profiles require validation before campaign placement. Live device validation pending.

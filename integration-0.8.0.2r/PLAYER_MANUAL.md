@@ -194,3 +194,7 @@ Eleven two-handed models added as developer test items. Equipping a two-handed w
 
 ## r.27 melee test batch
 Eleven new models in developer treasure testing. Provisional stats and geometry-derived grips; existing one-handed sword animation fallback for axes, mace, daggers and spears pending category-specific validation. Wizard dagger compatibility remains pending native rig support; test restricted to other heroes. Mace restricted to Barbarian/Dwarf. Existing Dwarf scaling and preview settings retained.
+
+
+## r.28 equipment refinement
+Inventory dots: Barbarian gold, Dwarf blue, Elf green, Wizard purple; reflect current implemented compatibility checks. Wizard dagger support remains pending. Visible numeric filename suffixes removed. Dwarf Stonebound Hammer reduced a further 28%; other Dwarf two-handed weapons reduced 10%, Elf two-handed weapons scaled by height ratio. Grip and scale changes require visual approval. Fantasy Shield asset reissued; preview errors logged. Individual palm/secondary-hand audit remains outstanding.

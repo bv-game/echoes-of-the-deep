@@ -261,3 +261,7 @@ Starter equipment uses basic non-magical runtime geometry and generated 3D inven
 
 ## r.39 — Starter equipment visual consistency
 Starter swords, axe and shield use existing textured catalogue assets (ironSword, steelSword, batch27ironAxe, vikingShield2 respectively). Inventory thumbnails and inspection use the same files as live attachments. No procedural starter previews. Native Wizard staff and character armour/robes lack verified standalone assets and show an explicit unavailable preview until resolved. Live grip and asset availability require testing. No changes to starting statistics or shield policy.
+
+
+## r.40 — Starter equipment and catalogue correction (supersedes earlier starter rules)
+Fresh Barbarian, Dwarf and Elf start with Iron Short Sword, Militia Roundshield and Basic Armour. Shield adds one defence die. Wizard retains protected staff and robes. Existing upgrades are not replaced. Future quest entry fallback for missing equipment is required but not yet implemented. Existing active non-pristine inventories are preserved except legacy Dwarf starter axe conversion. Catalogue display names and rarity overrides are applied centrally; weapon bonuses are provisional rarity-based values with a listed two-handed premium. Starter sword uses the existing historical longsword asset scaled for one-handed use, not a verified original lab sword. Starter shield uses existing medieval shield asset. Native armour/robes/staff standalone previews remain unresolved. Live grips, asset availability and complete campaign economy require testing.

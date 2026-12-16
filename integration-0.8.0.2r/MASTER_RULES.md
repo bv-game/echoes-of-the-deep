@@ -220,3 +220,7 @@ Shield equipment is left-hand only; preserve approved Dwarf Stonebound Hammer sc
 
 ### r.31 — Wizard inventory and equipment refinement
 Learned spells appear in dedicated selectable inventory tiles, separate from backpack capacity, with remaining uses and exhausted state. Selecting a tile inspects its temporary magical preview; casting remains through the gameplay Spells control. Barbarian Stonebound Hammer scale reduced 34%; Dwarf hammer unchanged. Kama dagger length and grip fraction adjusted provisionally; visual validation pending.
+
+
+### r.32 equipment visuals
+Inventory slots request actual model-rendered stills, cached per session. Shield assets reissued under safe filenames. Earthsplitter reduced for Barbarian and Dwarf; Stonebound unchanged. Visual verification pending.

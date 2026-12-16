@@ -190,3 +190,7 @@ Eleven two-handed models added as developer test items. Equipping a two-handed w
 
 ### r.26 equipment expansion
 13 additional sword/shield test items: Fantasy Shield (1), Shield of Ashenreach, Low Poly Assassin Sword, Emberblade, Medieval Shield (1), Medieval Shield (2), Medieval Shield (3), Medieval Shield, Sentai Sword, Shield 3D Model, Tideblade, Vikings Shield 2017 Old Version, Weapon - Sacred Treasure - Lostvayne. Existing class restrictions, independent Dwarf grip offsets, preview timings and armour purchase rules retained. Geometry-inferred orientation, materials, grip and provisional stats require device validation. All new model files below 25 MB.
+
+
+## r.27 melee test batch
+Eleven new models in developer treasure testing. Provisional stats and geometry-derived grips; existing one-handed sword animation fallback for axes, mace, daggers and spears pending category-specific validation. Wizard dagger compatibility remains pending native rig support; test restricted to other heroes. Mace restricted to Barbarian/Dwarf. Existing Dwarf scaling and preview settings retained.

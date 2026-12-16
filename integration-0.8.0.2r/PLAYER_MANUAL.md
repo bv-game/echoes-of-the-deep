@@ -257,3 +257,7 @@ Static thumbnails use transparent backgrounds, diagonal framing for elongated it
 
 ## r.43 visual corrections
 Pointed shield static preview uses native upright orientation, independently of live grip. Apprentice Staff preview isolates weapon-bone weighted geometry from the native Wizard rig. Frostbind uses the previously unused cyan animated ring for inventory presentation; combat retains existing ice-blue particles pending visual integration. Device verification pending.
+
+
+## r.44
+82 shuffled loading phrases, four-second interval, no artificial delay. Approved artwork reference: aged gold, dark medieval fantasy, warm torchlight and purple magic. Spear targeting permits two orthogonal squares with clear line of sight. Friendly heroes do not block spells. Exact combat success probabilities used. Bow animation and catalogue integration, spear animation reach, and live testing outstanding.

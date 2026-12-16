@@ -252,3 +252,7 @@ Learned spells appear in dedicated selectable inventory tiles, separate from bac
 
 ### r.32 equipment visuals
 Inventory slots request actual model-rendered stills, cached per session. Shield assets reissued under safe filenames. Earthsplitter reduced for Barbarian and Dwarf; Stonebound unchanged. Visual verification pending.
+
+
+### r.33 asset review
+Runeblast, Frostbind and Lifeweave use new model previews and generated inventory stills. Future spell models staged only; no spell mechanics changed. Loading shows actual dungeon-job percentage, not total startup percentage. New equipment and environment models await grip, placement and licence approval.

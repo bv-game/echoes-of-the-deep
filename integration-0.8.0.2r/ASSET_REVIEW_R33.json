@@ -1,0 +1,114 @@
+[
+  {
+    "source": "model (1).glb",
+    "file": "r33-searing-bolt.glb",
+    "assignment": "Infernal Breath",
+    "original_bytes": 56408,
+    "bytes": 56408,
+    "animations": 0
+  },
+  {
+    "source": "model (2).glb",
+    "file": "r33-crystal-impact.glb",
+    "assignment": "Frostbind",
+    "original_bytes": 42984,
+    "bytes": 42984,
+    "animations": 0
+  },
+  {
+    "source": "model (4).glb",
+    "file": "r33-ground-rune.glb",
+    "assignment": "Ward of Light",
+    "original_bytes": 57104,
+    "bytes": 57104,
+    "animations": 0
+  },
+  {
+    "source": "model (6).glb",
+    "file": "r33-recall-helix.glb",
+    "assignment": "Lifeweave",
+    "original_bytes": 76168,
+    "bytes": 76168,
+    "animations": 0
+  },
+  {
+    "source": "model (8).glb",
+    "file": "r33-rift-tear.glb",
+    "assignment": "Shadowstep",
+    "original_bytes": 54972,
+    "bytes": 54972,
+    "animations": 0
+  },
+  {
+    "source": "Windeffect.glb",
+    "file": "r33-wind-effect.glb",
+    "assignment": "Stormweave candidate",
+    "original_bytes": 91624,
+    "bytes": 91624,
+    "animations": 1
+  },
+  {
+    "source": "mystical_magical_energy_entity.glb",
+    "file": "r33-arcane-entity.glb",
+    "assignment": "Runeblast",
+    "original_bytes": 34696280,
+    "bytes": 20342200,
+    "animations": 0
+  },
+  {
+    "source": "enchanted_gateway.glb",
+    "file": "r33-enchanted-gateway.glb",
+    "assignment": "Environment candidate",
+    "original_bytes": 10678336,
+    "bytes": 8667660,
+    "animations": 0
+  },
+  {
+    "source": "door_key.glb",
+    "file": "r33-door-key.glb",
+    "assignment": "Quest key candidate",
+    "original_bytes": 2253364,
+    "bytes": 885832,
+    "animations": 0
+  },
+  {
+    "source": "old_metal_bronze_key.glb",
+    "file": "r33-bronze-key.glb",
+    "assignment": "Ordinary key candidate",
+    "original_bytes": 9050268,
+    "bytes": 441940,
+    "animations": 0
+  },
+  {
+    "source": "lion_statue_-_optimized (1).glb",
+    "file": "r33-lion-statue.glb",
+    "assignment": "Environment candidate",
+    "original_bytes": 7288472,
+    "bytes": 1840064,
+    "animations": 0
+  },
+  {
+    "source": "Sun_staff.glb",
+    "file": "r33-sun-staff.glb",
+    "assignment": "Staff candidate",
+    "original_bytes": 2491556,
+    "bytes": 1616952,
+    "animations": 0
+  },
+  {
+    "source": "Spellbook.glb",
+    "file": "r33-spellbook.glb",
+    "assignment": "Inventory candidate",
+    "original_bytes": 1838968,
+    "bytes": 246984,
+    "animations": 0
+  },
+  {
+    "source": "stylised_spear.glb",
+    "file": "r33-stylised-spear.glb",
+    "assignment": "Weapon candidate",
+    "original_bytes": 1466236,
+    "bytes": 86500,
+    "animations": 0
+  }
+]

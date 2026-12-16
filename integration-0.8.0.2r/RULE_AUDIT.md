@@ -275,3 +275,7 @@ r.37: starter gear migration for pristine test inventories, explicit starter vis
 
 ## r.38 corrections
 Starter equipment uses basic non-magical runtime geometry and generated 3D inventory previews. Armour/robe and staff previews are representative, not extracted from the hero mesh. No starting shields; equipped shields remain visible. Lever interaction includes its own square and adjacent entrance squares. Entrance pressure-plate gate uses two opposing inward-opening leaves. Imported enchanted gateways have no native animations; their mesh separation and hinge profiles require validation before campaign placement. Live device validation pending.
+
+
+## r.39 — Starter equipment visual consistency
+Starter swords, axe and shield use existing textured catalogue assets (ironSword, steelSword, batch27ironAxe, vikingShield2 respectively). Inventory thumbnails and inspection use the same files as live attachments. No procedural starter previews. Native Wizard staff and character armour/robes lack verified standalone assets and show an explicit unavailable preview until resolved. Live grip and asset availability require testing. No changes to starting statistics or shield policy.

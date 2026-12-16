@@ -256,3 +256,7 @@ Inventory slots request actual model-rendered stills, cached per session. Shield
 
 ### r.33 asset review
 Runeblast, Frostbind and Lifeweave use new model previews and generated inventory stills. Future spell models staged only; no spell mechanics changed. Loading shows actual dungeon-job percentage, not total startup percentage. New equipment and environment models await grip, placement and licence approval.
+
+
+## r.34 inventory statistics
+Inventory opening queues unique carried/equipped party items and learned spells, prioritising visible tiles. Successful stills cached for session; failed loads retry on subsequent opening. Items without model mappings retain icons. Item details show handedness and attack/defence values. Party cards show actual attack and defence dice; Wizard attack range reflects available offensive spells. Weapon defence bonuses apply to combat; provisional +1 defence for Oathbreaker, Silverbane, Kingsbane, Earthsplitter and Gravecleaver. Other existing values retained. Comparisons include displaced shield. No campaign balance sign-off.

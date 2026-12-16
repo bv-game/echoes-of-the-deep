@@ -240,3 +240,7 @@ Inventory dots: Barbarian gold, Dwarf blue, Elf green, Wizard purple; reflect cu
 
 ## r.29 correction
 Fresh treasure state assigns all starter equipment; malformed equipment arrays repaired without filling intentionally empty saved slots. Wizard inventory opens existing spellbook with learned spells and remaining uses. Future staffs, scrolls and spell acquisition remain pending. Rarity borders distinct from compatibility dots. Hollowfang replaces raw Lostvayne display name. Warrior Axe grip fraction 0.34 and Fantasy Shield upright correction are provisional visual tests, not universal grip approval.
+
+
+### r.30 equipment corrections
+Shield equipment is left-hand only; preserve approved Dwarf Stonebound Hammer scale. Inventory test entries use story names. Spell previews are temporary animated effects; unavailable item assets use clearly labelled temporary geometry. Starter reset assigns all three melee heroes a shield. Legacy empty Dwarf loadout repair is limited to starter sword and empty backpack; intentional empty legacy loadout may need manual correction. Visual verification pending.

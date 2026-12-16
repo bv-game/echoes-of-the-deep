@@ -260,3 +260,7 @@ Runeblast, Frostbind and Lifeweave use new model previews and generated inventor
 
 ## r.34 inventory statistics
 Inventory opening queues unique carried/equipped party items and learned spells, prioritising visible tiles. Successful stills cached for session; failed loads retry on subsequent opening. Items without model mappings retain icons. Item details show handedness and attack/defence values. Party cards show actual attack and defence dice; Wizard attack range reflects available offensive spells. Weapon defence bonuses apply to combat; provisional +1 defence for Oathbreaker, Silverbane, Kingsbane, Earthsplitter and Gravecleaver. Other existing values retained. Comparisons include displaced shield. No campaign balance sign-off.
+
+
+### r.35 startup and inventory
+Fixed Set iteration in inventory attack display and thumbnail queue. Startup splash uses existing artwork, 32 rotating phrases at four-second intervals and stage-weighted progress (not byte-exact). Four additional spell models are preview-only; proposed stats are not combat rules.

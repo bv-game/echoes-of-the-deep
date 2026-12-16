@@ -216,3 +216,7 @@ Fresh treasure state assigns all starter equipment; malformed equipment arrays r
 
 ### r.30 equipment corrections
 Shield equipment is left-hand only; preserve approved Dwarf Stonebound Hammer scale. Inventory test entries use story names. Spell previews are temporary animated effects; unavailable item assets use clearly labelled temporary geometry. Starter reset assigns all three melee heroes a shield. Legacy empty Dwarf loadout repair is limited to starter sword and empty backpack; intentional empty legacy loadout may need manual correction. Visual verification pending.
+
+
+### r.31 — Wizard inventory and equipment refinement
+Learned spells appear in dedicated selectable inventory tiles, separate from backpack capacity, with remaining uses and exhausted state. Selecting a tile inspects its temporary magical preview; casting remains through the gameplay Spells control. Barbarian Stonebound Hammer scale reduced 34%; Dwarf hammer unchanged. Kama dagger length and grip fraction adjusted provisionally; visual validation pending.

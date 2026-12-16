@@ -264,3 +264,6 @@ Inventory opening queues unique carried/equipped party items and learned spells,
 
 ### r.35 startup and inventory
 Fixed Set iteration in inventory attack display and thumbnail queue. Startup splash uses existing artwork, 32 rotating phrases at four-second intervals and stage-weighted progress (not byte-exact). Four additional spell models are preview-only; proposed stats are not combat rules.
+
+## r.36 implementation audit
+Implemented additive base stats, starter armour, protected staff unequip/swap, 10% critical +1, permanent caps, Wizard spell-first layout and opaque transitional loading screen. Existing saved shields preserved; fresh starters no shields. Legacy attack ratings converted provisionally to bonuses (rating minus 2, minimum zero). Remaining frozen rules in MASTER_RULES.md are pending code audit/implementation. Dedicated splash art, bow/spear targeting and animation, full save/campaign, merchant and enemy AI remain outstanding. Static syntax validation only.

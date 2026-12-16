@@ -226,3 +226,6 @@ Inventory opening queues unique carried/equipped party items and learned spells,
 
 ### r.35 startup and inventory
 Fixed Set iteration in inventory attack display and thumbnail queue. Startup splash uses existing artwork, 32 rotating phrases at four-second intervals and stage-weighted progress (not byte-exact). Four additional spell models are preview-only; proposed stats are not combat rules.
+
+## r.36 changes
+Attack and defence now use base statistics plus equipment bonuses, capped at eight permanent dice. Armour provides two base defence dice; without it one. Unarmed attack is one die. Wizard keeps his basic staff and spellbook; spells appear first in his inventory. A damaging hero attack has a 10% chance of one extra critical damage. Fresh test inventory starts without shields. Existing test saves are preserved. Other campaign rules remain in development.

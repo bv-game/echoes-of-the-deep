@@ -253,3 +253,7 @@ Landscape only; portrait overlay blocks touch. Equipment previews use neutral li
 
 ## r.42 — Inventory thumbnails and shield orientation
 Static thumbnails use transparent backgrounds, diagonal framing for elongated items and independent key/fill/rim lighting. Inspection previews are unchanged. Pointed starter and medieval shield model rotations are corrected independently of hand grip offsets. Other shield shapes retain existing profiles. Live validation of each shield and thumbnail remains outstanding; lighting is selected by geometry category, not individually hand-tuned.
+
+
+## r.43 visual corrections
+Pointed shield static preview uses native upright orientation, independently of live grip. Apprentice Staff preview isolates weapon-bone weighted geometry from the native Wizard rig. Frostbind uses the previously unused cyan animated ring for inventory presentation; combat retains existing ice-blue particles pending visual integration. Device verification pending.

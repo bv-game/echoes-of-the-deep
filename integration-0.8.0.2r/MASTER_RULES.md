@@ -249,3 +249,7 @@ The 92-question review supersedes conflicting earlier rules. Implementation rema
 - Twelve individual modular boards (supersedes master board), linear unlock, no replay, all mandatory objectives and alerted enemies defeated, discovered exit adjacent deliberate confirmation, all survivors escape together. Guild accessible after finale. Bosses one special ability reusing mechanics, fixed encounter stats, no adaptive scaling. Narrator 3D menu/intros/closings/finale, voice-only dungeon lines, final scene auto once with replay.
 - Shared quest rewards, specialist resale 50% rounded down, buyback until quest entry, refresh only successful completion, discovery OR progression unlock, no durability. Atomic capacity-checked purchase/equip. All learned spells available, limited uses spent on commit, replenish between successful quests, duration completed DM phases, distinct effects stack identical refresh.
 - Full visual scope retained; four-day target not guaranteed. Individual prices/stats/loot/boss abilities delegated for balancing.
+
+
+## r.37 correction
+Starter gear: Barbarian and Elf basic swords, Dwarf basic axe, no starter shields. Safe pressure plate inspection is free; lever activation is a primary action. Splash artwork deferred to final visual styling.

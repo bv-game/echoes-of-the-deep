@@ -267,3 +267,7 @@ Fixed Set iteration in inventory attack display and thumbnail queue. Startup spl
 
 ## r.36 implementation audit
 Implemented additive base stats, starter armour, protected staff unequip/swap, 10% critical +1, permanent caps, Wizard spell-first layout and opaque transitional loading screen. Existing saved shields preserved; fresh starters no shields. Legacy attack ratings converted provisionally to bonuses (rating minus 2, minimum zero). Remaining frozen rules in MASTER_RULES.md are pending code audit/implementation. Dedicated splash art, bow/spear targeting and animation, full save/campaign, merchant and enemy AI remain outstanding. Static syntax validation only.
+
+
+## r.37 correction
+r.37: starter gear migration for pristine test inventories, explicit starter visual IDs, post-install gear refresh, scrollable inventory and collapsible backpack, explicit mechanism choices. Runtime grip and live browser validation pending. Existing non-pristine inventory retained except legacy Dwarf starter sword converted to axe.

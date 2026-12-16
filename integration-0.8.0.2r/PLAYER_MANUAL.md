@@ -229,3 +229,7 @@ Fixed Set iteration in inventory attack display and thumbnail queue. Startup spl
 
 ## r.36 changes
 Attack and defence now use base statistics plus equipment bonuses, capped at eight permanent dice. Armour provides two base defence dice; without it one. Unarmed attack is one die. Wizard keeps his basic staff and spellbook; spells appear first in his inventory. A damaging hero attack has a 10% chance of one extra critical damage. Fresh test inventory starts without shields. Existing test saves are preserved. Other campaign rules remain in development.
+
+
+## r.37 correction
+Use Interact to choose a nearby mechanism. Inspecting a safe pressure plate is free; step onto it to activate it. Pulling a lever uses a primary action. Tap the backpack heading to expand or collapse it.

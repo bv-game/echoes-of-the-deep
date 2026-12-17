@@ -1,3 +1,7 @@
+# r.46 controlling revision
+
+Spears and bows are excluded from V1.0 entirely; earlier references are historical and superseded. Wizard starter spells remain Runeblast, Frostbind and Lifeweave. Later spells require campaign acquisition; developer testing can enable implemented spells. Ward of Light provisional self +1 defence until end of enemy phase. Unlock ordinary locked chest, two uses, learned only.
+
 # Echoes of the Deep — consolidated rules supplement
 Baseline 0.8.0.2o.3, 14 December 2026. Read with preserved HANDBOOK_RULES.md and DESIGN.md. Later approved decisions supersede conflicting historical entries. Static source review of current integration HTML, runtime battle and character update, and prior audit; not exhaustive device verification or a full review of every historical laboratory.
 
@@ -281,3 +285,9 @@ Pointed shield static preview uses native upright orientation, independently of 
 
 ## r.44
 82 shuffled loading phrases, four-second interval, no artificial delay. Approved artwork reference: aged gold, dark medieval fantasy, warm torchlight and purple magic. Spear targeting permits two orthogonal squares with clear line of sight. Friendly heroes do not block spells. Exact combat success probabilities used. Bow animation and catalogue integration, spear animation reach, and live testing outstanding.
+
+
+## r.45 — release weapon scope (supersedes earlier weapon rules)
+- Barbarian alone may equip spears in the release; standard upward thrust and critical slash approved in native Mixamo lab. Range 1–2 orthogonal squares, clear path, no throw or preliminary advance. Other heroes may carry and transfer spears.
+- Bows deferred; no active acquisition or equipping. Retain assets for future development.
+- Integration checkpoint: spear equipping/attacking temporarily gated until native clips can be bound to the original textured game rig. Do not treat the spear feature as implemented. Approved lab assets archived alongside this patch, not loaded by the game.

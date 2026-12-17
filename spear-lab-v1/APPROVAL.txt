@@ -1,0 +1,1 @@
+Barbarian upward thrust approved by user in V11. Preserve profile and playback. V12: selected clip drives idle and return after replay; sample slash frame zero explicitly for hand-local basis. Slash pending visual approval. Main game unchanged.

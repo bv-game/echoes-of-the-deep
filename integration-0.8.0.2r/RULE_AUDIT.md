@@ -313,3 +313,7 @@ Pointed shield static preview uses native upright orientation, independently of 
 
 ## r.52 — Permanent basic armour (superseding earlier unarmoured rules)
 Basic Armour and Basic Robes are permanent default protection, not transferable, discardable or backpack items. Equipping an upgrade does not stow the default; unequipping an upgrade returns it to the backpack and restores the default. Base defence is always two dice, plus applicable equipment and temporary bonuses under existing caps. Existing empty armour slots are restored and legacy default armour backpack copies removed on load. Character skins remain unchanged. Future merchant and death/recovery systems must preserve this rule. Device validation pending.
+
+
+## r.53 — Combat dice (supersedes earlier weighted probabilities)
+Uniform six-sided combat dice: three skulls (attack for either side), two ivory HERO shields (hero defence only), one gold ENEMY shield (enemy defence only). Each sampled face is displayed using the existing pre-simulated physics animation; no independent success roll. Damage = max(0, hits minus blocks). Hero-only 10% critical chance after positive damage, +1 damage. Goblins roll two attack dice. History records individual faces, successes and damage. Visual device testing pending.

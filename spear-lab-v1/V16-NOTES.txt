@@ -1,0 +1,1 @@
+Seven Dwarf thrust keyframes; monotone cubic grip offsets and eased quaternion slerp. Original start, reach and end retained; 0.69 replaced. Other attacks unchanged. Visual validation pending.

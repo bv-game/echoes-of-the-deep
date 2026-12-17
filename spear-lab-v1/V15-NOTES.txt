@@ -1,0 +1,1 @@
+Dwarf thrust: four user-calibrated weapon keyframes, linear interpolation, replay/idle re-enable automatic calibration. Manual sliders pause playback and override. Other attacks unchanged. Visual validation pending.

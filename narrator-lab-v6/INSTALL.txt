@@ -1,0 +1,1 @@
+Upload this entire folder to repository root. Open narrator-lab-v6/index.html. All FBX files bundled. Internet required for Three.js CDN. Audio uses existing voice library. Review animations and export JSON. No main game changes. Browser rendering and FBX compatibility not tested.

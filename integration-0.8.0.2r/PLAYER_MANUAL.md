@@ -271,3 +271,7 @@ Pointed shield static preview uses native upright orientation, independently of 
 - Barbarian alone may equip spears in the release; standard upward thrust and critical slash approved in native Mixamo lab. Range 1–2 orthogonal squares, clear path, no throw or preliminary advance. Other heroes may carry and transfer spears.
 - Bows deferred; no active acquisition or equipping. Retain assets for future development.
 - Integration checkpoint: spear equipping/attacking temporarily gated until native clips can be bound to the original textured game rig. Do not treat the spear feature as implemented. Approved lab assets archived alongside this patch, not loaded by the game.
+
+
+## r.52 — Permanent basic armour (superseding earlier unarmoured rules)
+Basic Armour and Basic Robes are permanent default protection, not transferable, discardable or backpack items. Equipping an upgrade does not stow the default; unequipping an upgrade returns it to the backpack and restores the default. Base defence is always two dice, plus applicable equipment and temporary bonuses under existing caps. Existing empty armour slots are restored and legacy default armour backpack copies removed on load. Character skins remain unchanged. Future merchant and death/recovery systems must preserve this rule. Device validation pending.

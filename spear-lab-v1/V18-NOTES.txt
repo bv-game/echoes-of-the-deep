@@ -1,0 +1,1 @@
+Elf standard: eight supplied timestamps, later duplicate at 0.574s selected. Quaternion SLERP with linear time and monotone cubic grip offsets. Existing hand-relative anchor retained. Dwarf unchanged, slash not approved. Barbarian unchanged. No main game changes. Visual testing required.

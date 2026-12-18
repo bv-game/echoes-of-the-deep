@@ -1,0 +1,1 @@
+Upload this folder to GitHub root. Assets are unchanged and included. Six approved camera presets embedded.

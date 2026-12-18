@@ -1,0 +1,255 @@
+{
+  "license_note": "All new sources are user-supplied Freesound recordings; individual licensing remains unverified. Prior three recordings retain existing register status. Confirm permitted reuse before distribution.",
+  "sources": [
+    {
+      "file": "661935.mp3",
+      "source_id": "661935",
+      "author": "crovic",
+      "source": "661935__crovic__rolling-plastic-20-sided-die-single.wav",
+      "source_url": "https://freesound.org/people/crovic/sounds/661935/",
+      "license": "unverified",
+      "original_seconds": 1.039,
+      "trim_start": 0.01,
+      "trim_end": 1.03,
+      "seconds": 1.02,
+      "bytes": 13209
+    },
+    {
+      "file": "353975.mp3",
+      "source_id": "353975",
+      "author": "nettimato",
+      "source": "353975__nettimato__rolling-dice-1.wav",
+      "source_url": "https://freesound.org/people/nettimato/sounds/353975/",
+      "license": "unverified",
+      "original_seconds": 0.952,
+      "trim_start": 0.0,
+      "trim_end": 0.76,
+      "seconds": 0.76,
+      "bytes": 10075
+    },
+    {
+      "file": "869925.mp3",
+      "source_id": "869925",
+      "author": "cat-fox_alex",
+      "source": "869925__cat-fox_alex__dice-9.wav",
+      "source_url": "https://freesound.org/people/cat-fox_alex/sounds/869925/",
+      "license": "unverified",
+      "original_seconds": 0.896,
+      "trim_start": 0.0,
+      "trim_end": 0.53,
+      "seconds": 0.53,
+      "bytes": 7253
+    },
+    {
+      "file": "574081.mp3",
+      "source_id": "574081",
+      "author": "viniciusvpenna",
+      "source": "574081__viniciusvpenna__2d6-rolling-dice-v4.wav",
+      "source_url": "https://freesound.org/people/viniciusvpenna/sounds/574081/",
+      "license": "unverified",
+      "original_seconds": 3.048,
+      "trim_start": 0.33,
+      "trim_end": 3.048,
+      "seconds": 2.718,
+      "bytes": 33585
+    },
+    {
+      "file": "808134.mp3",
+      "source_id": "808134",
+      "author": "designerschoice",
+      "source": "808134__designerschoice__gamemisc-blue-snowball-microphone-cu_dice-rolls-on-wooden-surface_nicholas-judy_tdc.wav",
+      "source_url": "https://freesound.org/people/designerschoice/sounds/808134/",
+      "license": "unverified",
+      "original_seconds": 1.683,
+      "trim_start": 0.01,
+      "trim_end": 1.5,
+      "seconds": 1.49,
+      "bytes": 18852
+    },
+    {
+      "file": "572660.mp3",
+      "source_id": "572660",
+      "author": "patrigrief",
+      "source": "572660__patrigrief__dice1.wav",
+      "source_url": "https://freesound.org/people/patrigrief/sounds/572660/",
+      "license": "unverified",
+      "original_seconds": 2.0,
+      "trim_start": 0.49,
+      "trim_end": 1.68,
+      "seconds": 1.19,
+      "bytes": 15090
+    },
+    {
+      "file": "506914.mp3",
+      "source_id": "506914",
+      "author": "schoman3",
+      "source": "506914__schoman3__dice_roll.mp3",
+      "source_url": "https://freesound.org/people/schoman3/sounds/506914/",
+      "license": "unverified",
+      "original_seconds": 1.521,
+      "trim_start": 0.04,
+      "trim_end": 1.37,
+      "seconds": 1.33,
+      "bytes": 16657
+    }
+  ],
+  "existing_source_ids": [
+    "519419",
+    "558119",
+    "736744"
+  ],
+  "roll_mixes": [
+    {
+      "dice_count": 1,
+      "file": "dice-roll-01.mp3",
+      "source_ids": [
+        "519419"
+      ],
+      "offset_seconds": [
+        0.0
+      ],
+      "seconds": 0.7,
+      "bytes": 9134
+    },
+    {
+      "dice_count": 2,
+      "file": "dice-roll-02.mp3",
+      "source_ids": [
+        "572660",
+        "353975"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12
+      ],
+      "seconds": 1.19,
+      "bytes": 15090
+    },
+    {
+      "dice_count": 3,
+      "file": "dice-roll-03.mp3",
+      "source_ids": [
+        "558119",
+        "661935",
+        "353975"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12,
+        0.24
+      ],
+      "seconds": 1.14,
+      "bytes": 14463
+    },
+    {
+      "dice_count": 4,
+      "file": "dice-roll-04.mp3",
+      "source_ids": [
+        "869925",
+        "736744",
+        "572660",
+        "519419"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12,
+        0.24,
+        0.36
+      ],
+      "seconds": 1.43,
+      "bytes": 17911
+    },
+    {
+      "dice_count": 5,
+      "file": "dice-roll-05.mp3",
+      "source_ids": [
+        "736744",
+        "661935",
+        "869925",
+        "353975",
+        "558119"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12,
+        0.24,
+        0.36,
+        0.48
+      ],
+      "seconds": 1.208,
+      "bytes": 15404
+    },
+    {
+      "dice_count": 6,
+      "file": "dice-roll-06.mp3",
+      "source_ids": [
+        "869925",
+        "736744",
+        "506914",
+        "353975",
+        "661935",
+        "519419"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12,
+        0.24,
+        0.36,
+        0.48,
+        0.6
+      ],
+      "seconds": 1.57,
+      "bytes": 19792
+    },
+    {
+      "dice_count": 7,
+      "file": "dice-roll-07.mp3",
+      "source_ids": [
+        "572660",
+        "558119",
+        "506914",
+        "869925",
+        "353975",
+        "736744",
+        "519419"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12,
+        0.24,
+        0.36,
+        0.48,
+        0.6,
+        0.72
+      ],
+      "seconds": 1.57,
+      "bytes": 19792
+    },
+    {
+      "dice_count": 8,
+      "file": "dice-roll-08.mp3",
+      "source_ids": [
+        "558119",
+        "506914",
+        "736744",
+        "661935",
+        "519419",
+        "869925",
+        "572660",
+        "353975"
+      ],
+      "offset_seconds": [
+        0.0,
+        0.12,
+        0.24,
+        0.36,
+        0.48,
+        0.6,
+        0.72,
+        0.84
+      ],
+      "seconds": 1.91,
+      "bytes": 23867
+    }
+  ]
+}

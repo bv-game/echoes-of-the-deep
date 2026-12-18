@@ -1,0 +1,7 @@
+Echoes of the Deep — Malachar Cinematic Lab V8
+Upload the entire narrator-lab-v8 folder to the root of the existing GitHub repository, alongside integration-0.8.0.2r and environment-assets. Do not overwrite V7.
+Open /narrator-lab-v8/ in GitHub Pages.
+The six camera, fog, lighting and movement presets from malachar-cinematic-v7.json are embedded. Restore six approved V7 setups resets to that exact export. The original ten FBX assets are unchanged.
+V8 loads the r55 game's wall, floor and metal maps directly from ../environment-assets. The status line reports loaded maps; unavailable files use plain fallback materials. Texture files need not be re-uploaded.
+The character animation review remains pending; random approved animation playback requires marking clips approved. Camera preview tests the selected preset; Play cinematic can randomly select a saved angle.
+The flame shader and lighting are provisional pending iPhone/GitHub visual testing. No changes to the main game.

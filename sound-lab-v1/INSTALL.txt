@@ -1,0 +1,7 @@
+Echoes of the Deep — Sound Effects Lab V1
+Upload the entire sound-lab-v1 folder to GitHub repository root.
+Open /sound-lab-v1/ in GitHub Pages.
+All sounds are original procedural drafts generated for this project, no third-party recordings.
+38 sound cues / 82 variations, 32 kHz mono WAV. Select category and sound. Choose a fixed variation to compare, or Random for no immediate repeat. Sound sliders apply to the next playback; save the mix per variation. Approve/reject and leave notes on individual variations. Export your review JSON and send it back. Use scene buttons to audition layered sequences. The local file option lets you audition recordings from your own device without uploading them anywhere.
+Game integration unchanged (r56.1). Device listening and production-quality review pending. No third-party licensing claims made.
+The source/generate_sfx.py file is retained for future sound revisions (requires Python, NumPy and SciPy); not used by browser.

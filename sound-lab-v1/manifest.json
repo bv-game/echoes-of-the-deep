@@ -1,0 +1,634 @@
+[
+  {
+    "id": "wood_open",
+    "category": "doors",
+    "label": "Wooden door \u2014 opening",
+    "loop": false,
+    "variants": [
+      {
+        "file": "wood_open_1.wav",
+        "seconds": 1.65
+      },
+      {
+        "file": "wood_open_2.wav",
+        "seconds": 1.65
+      }
+    ]
+  },
+  {
+    "id": "wood_close",
+    "category": "doors",
+    "label": "Wooden door \u2014 closing",
+    "loop": false,
+    "variants": [
+      {
+        "file": "wood_close_1.wav",
+        "seconds": 1.45
+      },
+      {
+        "file": "wood_close_2.wav",
+        "seconds": 1.45
+      }
+    ]
+  },
+  {
+    "id": "gate_stone",
+    "category": "doors",
+    "label": "Stone slab \u2014 grinding open",
+    "loop": false,
+    "variants": [
+      {
+        "file": "gate_stone_1.wav",
+        "seconds": 2.5
+      },
+      {
+        "file": "gate_stone_2.wav",
+        "seconds": 2.5
+      }
+    ]
+  },
+  {
+    "id": "gate_iron",
+    "category": "doors",
+    "label": "Portcullis \u2014 iron movement",
+    "loop": false,
+    "variants": [
+      {
+        "file": "gate_iron_1.wav",
+        "seconds": 2.2
+      },
+      {
+        "file": "gate_iron_2.wav",
+        "seconds": 2.2
+      }
+    ]
+  },
+  {
+    "id": "lock",
+    "category": "doors",
+    "label": "Key / iron lock",
+    "loop": false,
+    "variants": [
+      {
+        "file": "lock_1.wav",
+        "seconds": 0.85
+      },
+      {
+        "file": "lock_2.wav",
+        "seconds": 0.85
+      }
+    ]
+  },
+  {
+    "id": "hinge",
+    "category": "doors",
+    "label": "Old hinge creak",
+    "loop": false,
+    "variants": [
+      {
+        "file": "hinge_1.wav",
+        "seconds": 1.3
+      },
+      {
+        "file": "hinge_2.wav",
+        "seconds": 1.3
+      }
+    ]
+  },
+  {
+    "id": "lever",
+    "category": "doors",
+    "label": "Lever mechanism",
+    "loop": false,
+    "variants": [
+      {
+        "file": "lever_1.wav",
+        "seconds": 0.95
+      },
+      {
+        "file": "lever_2.wav",
+        "seconds": 0.95
+      }
+    ]
+  },
+  {
+    "id": "step_heavy",
+    "category": "steps",
+    "label": "Heavy armoured step",
+    "loop": false,
+    "variants": [
+      {
+        "file": "step_heavy_1.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_heavy_2.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_heavy_3.wav",
+        "seconds": 0.48
+      }
+    ]
+  },
+  {
+    "id": "step_medium",
+    "category": "steps",
+    "label": "Boot on stone",
+    "loop": false,
+    "variants": [
+      {
+        "file": "step_medium_1.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_medium_2.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_medium_3.wav",
+        "seconds": 0.48
+      }
+    ]
+  },
+  {
+    "id": "step_light",
+    "category": "steps",
+    "label": "Light leather step",
+    "loop": false,
+    "variants": [
+      {
+        "file": "step_light_1.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_light_2.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_light_3.wav",
+        "seconds": 0.48
+      }
+    ]
+  },
+  {
+    "id": "step_wood",
+    "category": "steps",
+    "label": "Footstep on old wood",
+    "loop": false,
+    "variants": [
+      {
+        "file": "step_wood_1.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_wood_2.wav",
+        "seconds": 0.48
+      },
+      {
+        "file": "step_wood_3.wav",
+        "seconds": 0.48
+      }
+    ]
+  },
+  {
+    "id": "step_water",
+    "category": "steps",
+    "label": "Footstep through water",
+    "loop": false,
+    "variants": [
+      {
+        "file": "step_water_1.wav",
+        "seconds": 0.55
+      },
+      {
+        "file": "step_water_2.wav",
+        "seconds": 0.55
+      },
+      {
+        "file": "step_water_3.wav",
+        "seconds": 0.55
+      }
+    ]
+  },
+  {
+    "id": "cloth",
+    "category": "steps",
+    "label": "Cloth / leather movement",
+    "loop": false,
+    "variants": [
+      {
+        "file": "cloth_1.wav",
+        "seconds": 0.42
+      },
+      {
+        "file": "cloth_2.wav",
+        "seconds": 0.42
+      },
+      {
+        "file": "cloth_3.wav",
+        "seconds": 0.42
+      }
+    ]
+  },
+  {
+    "id": "blade_swing",
+    "category": "combat",
+    "label": "Sword swing",
+    "loop": false,
+    "variants": [
+      {
+        "file": "blade_swing_1.wav",
+        "seconds": 0.38
+      },
+      {
+        "file": "blade_swing_2.wav",
+        "seconds": 0.38
+      }
+    ]
+  },
+  {
+    "id": "heavy_swing",
+    "category": "combat",
+    "label": "Heavy weapon swing",
+    "loop": false,
+    "variants": [
+      {
+        "file": "heavy_swing_1.wav",
+        "seconds": 0.52
+      },
+      {
+        "file": "heavy_swing_2.wav",
+        "seconds": 0.52
+      }
+    ]
+  },
+  {
+    "id": "blade_hit",
+    "category": "combat",
+    "label": "Blade impact",
+    "loop": false,
+    "variants": [
+      {
+        "file": "blade_hit_1.wav",
+        "seconds": 0.62
+      },
+      {
+        "file": "blade_hit_2.wav",
+        "seconds": 0.62
+      }
+    ]
+  },
+  {
+    "id": "blunt_hit",
+    "category": "combat",
+    "label": "Blunt weapon impact",
+    "loop": false,
+    "variants": [
+      {
+        "file": "blunt_hit_1.wav",
+        "seconds": 0.58
+      },
+      {
+        "file": "blunt_hit_2.wav",
+        "seconds": 0.58
+      }
+    ]
+  },
+  {
+    "id": "shield",
+    "category": "combat",
+    "label": "Shield block",
+    "loop": false,
+    "variants": [
+      {
+        "file": "shield_1.wav",
+        "seconds": 0.85
+      },
+      {
+        "file": "shield_2.wav",
+        "seconds": 0.85
+      }
+    ]
+  },
+  {
+    "id": "critical",
+    "category": "combat",
+    "label": "Critical strike",
+    "loop": false,
+    "variants": [
+      {
+        "file": "critical_1.wav",
+        "seconds": 0.9
+      },
+      {
+        "file": "critical_2.wav",
+        "seconds": 0.9
+      }
+    ]
+  },
+  {
+    "id": "body_fall",
+    "category": "combat",
+    "label": "Body / armour fall",
+    "loop": false,
+    "variants": [
+      {
+        "file": "body_fall_1.wav",
+        "seconds": 0.95
+      },
+      {
+        "file": "body_fall_2.wav",
+        "seconds": 0.95
+      }
+    ]
+  },
+  {
+    "id": "runeblast",
+    "category": "magic",
+    "label": "Runeblast \u2014 arcane impact",
+    "loop": false,
+    "variants": [
+      {
+        "file": "runeblast_1.wav",
+        "seconds": 1.42
+      },
+      {
+        "file": "runeblast_2.wav",
+        "seconds": 1.42
+      }
+    ]
+  },
+  {
+    "id": "frostbind",
+    "category": "magic",
+    "label": "Frostbind \u2014 ice",
+    "loop": false,
+    "variants": [
+      {
+        "file": "frostbind_1.wav",
+        "seconds": 1.37
+      },
+      {
+        "file": "frostbind_2.wav",
+        "seconds": 1.37
+      }
+    ]
+  },
+  {
+    "id": "lifeweave",
+    "category": "magic",
+    "label": "Lifeweave \u2014 healing",
+    "loop": false,
+    "variants": [
+      {
+        "file": "lifeweave_1.wav",
+        "seconds": 1.75
+      },
+      {
+        "file": "lifeweave_2.wav",
+        "seconds": 1.75
+      }
+    ]
+  },
+  {
+    "id": "infernal",
+    "category": "magic",
+    "label": "Infernal Breath \u2014 fire",
+    "loop": false,
+    "variants": [
+      {
+        "file": "infernal_1.wav",
+        "seconds": 1.7
+      },
+      {
+        "file": "infernal_2.wav",
+        "seconds": 1.7
+      }
+    ]
+  },
+  {
+    "id": "stormweave",
+    "category": "magic",
+    "label": "Stormweave \u2014 lightning",
+    "loop": false,
+    "variants": [
+      {
+        "file": "stormweave_1.wav",
+        "seconds": 1.45
+      },
+      {
+        "file": "stormweave_2.wav",
+        "seconds": 1.45
+      }
+    ]
+  },
+  {
+    "id": "ward",
+    "category": "magic",
+    "label": "Ward of Light \u2014 protection",
+    "loop": false,
+    "variants": [
+      {
+        "file": "ward_1.wav",
+        "seconds": 1.35
+      },
+      {
+        "file": "ward_2.wav",
+        "seconds": 1.35
+      }
+    ]
+  },
+  {
+    "id": "plate",
+    "category": "traps",
+    "label": "Pressure plate click",
+    "loop": false,
+    "variants": [
+      {
+        "file": "plate_1.wav",
+        "seconds": 0.52
+      },
+      {
+        "file": "plate_2.wav",
+        "seconds": 0.52
+      }
+    ]
+  },
+  {
+    "id": "spikes",
+    "category": "traps",
+    "label": "Spike trap release",
+    "loop": false,
+    "variants": [
+      {
+        "file": "spikes_1.wav",
+        "seconds": 0.78
+      },
+      {
+        "file": "spikes_2.wav",
+        "seconds": 0.78
+      }
+    ]
+  },
+  {
+    "id": "dart",
+    "category": "traps",
+    "label": "Dart trap",
+    "loop": false,
+    "variants": [
+      {
+        "file": "dart_1.wav",
+        "seconds": 0.55
+      },
+      {
+        "file": "dart_2.wav",
+        "seconds": 0.55
+      }
+    ]
+  },
+  {
+    "id": "disarm",
+    "category": "traps",
+    "label": "Trap disarmed",
+    "loop": false,
+    "variants": [
+      {
+        "file": "disarm_1.wav",
+        "seconds": 0.88
+      },
+      {
+        "file": "disarm_2.wav",
+        "seconds": 0.88
+      }
+    ]
+  },
+  {
+    "id": "chest",
+    "category": "treasure",
+    "label": "Treasure chest opening",
+    "loop": false,
+    "variants": [
+      {
+        "file": "chest_1.wav",
+        "seconds": 1.55
+      },
+      {
+        "file": "chest_2.wav",
+        "seconds": 1.55
+      }
+    ]
+  },
+  {
+    "id": "coins",
+    "category": "treasure",
+    "label": "Coins / metal treasure",
+    "loop": false,
+    "variants": [
+      {
+        "file": "coins_1.wav",
+        "seconds": 1.15
+      },
+      {
+        "file": "coins_2.wav",
+        "seconds": 1.15
+      }
+    ]
+  },
+  {
+    "id": "secret",
+    "category": "treasure",
+    "label": "Secret chamber reveal",
+    "loop": false,
+    "variants": [
+      {
+        "file": "secret_1.wav",
+        "seconds": 1.75
+      },
+      {
+        "file": "secret_2.wav",
+        "seconds": 1.75
+      }
+    ]
+  },
+  {
+    "id": "torch",
+    "category": "ambience",
+    "label": "Torch fire loop",
+    "loop": true,
+    "variants": [
+      {
+        "file": "torch_1.wav",
+        "seconds": 8.0
+      },
+      {
+        "file": "torch_2.wav",
+        "seconds": 8.0
+      }
+    ]
+  },
+  {
+    "id": "dungeon",
+    "category": "ambience",
+    "label": "Dungeon room tone loop",
+    "loop": true,
+    "variants": [
+      {
+        "file": "dungeon_1.wav",
+        "seconds": 8.0
+      },
+      {
+        "file": "dungeon_2.wav",
+        "seconds": 8.0
+      }
+    ]
+  },
+  {
+    "id": "drip",
+    "category": "ambience",
+    "label": "Distant water drip",
+    "loop": false,
+    "variants": [
+      {
+        "file": "drip_1.wav",
+        "seconds": 0.65
+      },
+      {
+        "file": "drip_2.wav",
+        "seconds": 0.65
+      }
+    ]
+  },
+  {
+    "id": "chain",
+    "category": "ambience",
+    "label": "Distant chain rattle",
+    "loop": false,
+    "variants": [
+      {
+        "file": "chain_1.wav",
+        "seconds": 1.6
+      },
+      {
+        "file": "chain_2.wav",
+        "seconds": 1.6
+      }
+    ]
+  },
+  {
+    "id": "rat",
+    "category": "ambience",
+    "label": "Rat scurry / squeak",
+    "loop": false,
+    "variants": [
+      {
+        "file": "rat_1.wav",
+        "seconds": 1.05
+      },
+      {
+        "file": "rat_2.wav",
+        "seconds": 1.05
+      }
+    ]
+  }
+]

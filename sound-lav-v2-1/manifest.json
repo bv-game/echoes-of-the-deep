@@ -2624,12 +2624,591 @@
     ]
   },
   {
+    "category": "combat",
+    "id": "swing",
+    "label": "Weapon swing / cable whoosh",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "420668.mp3",
+        "seconds": 0.177,
+        "source_id": "420668",
+        "author": "sypherzent",
+        "source_name": "420668__sypherzent__basic-melee-swing-miss-whoosh.wav",
+        "source_url": "https://freesound.org/people/sypherzent/sounds/420668/",
+        "license": "unverified",
+        "original_seconds": 0.177,
+        "gain_db": 4.41,
+        "channels": 1,
+        "source_bytes": 17072,
+        "bytes": 2865
+      },
+      {
+        "file": "110615.mp3",
+        "seconds": 0.154,
+        "source_id": "110615",
+        "author": "soundscalpelcom",
+        "source_name": "110615__soundscalpelcom__foley_cable_whoosh_air_001.wav",
+        "source_url": "https://freesound.org/people/soundscalpelcom/sounds/110615/",
+        "license": "unverified",
+        "original_seconds": 0.154,
+        "gain_db": -3.58,
+        "channels": 1,
+        "source_bytes": 67054,
+        "bytes": 2551
+      },
+      {
+        "file": "110616.mp3",
+        "seconds": 0.139,
+        "source_id": "110616",
+        "author": "soundscalpelcom",
+        "source_name": "110616__soundscalpelcom__foley_cable_whoosh_air_002.wav",
+        "source_url": "https://freesound.org/people/soundscalpelcom/sounds/110616/",
+        "license": "unverified",
+        "original_seconds": 0.139,
+        "gain_db": -6.13,
+        "channels": 1,
+        "source_bytes": 62770,
+        "bytes": 2551
+      }
+    ]
+  },
+  {
+    "category": "combat",
+    "id": "clash",
+    "label": "Sword clashes",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "334169.mp3",
+        "seconds": 0.517,
+        "source_id": "334169",
+        "author": "loudernoises",
+        "source_name": "334169__loudernoises__sword-clash.wav",
+        "source_url": "https://freesound.org/people/loudernoises/sounds/334169/",
+        "license": "unverified",
+        "original_seconds": 0.517,
+        "gain_db": -1.69,
+        "channels": 1,
+        "source_bytes": 91244,
+        "bytes": 6940
+      },
+      {
+        "file": "275159.mp3",
+        "seconds": 0.553,
+        "source_id": "275159",
+        "author": "bird_man",
+        "source_name": "275159__bird_man__sword-clash.wav",
+        "source_url": "https://freesound.org/people/bird_man/sounds/275159/",
+        "license": "unverified",
+        "original_seconds": 0.553,
+        "gain_db": -10.35,
+        "channels": 1,
+        "source_bytes": 97668,
+        "bytes": 7567
+      },
+      {
+        "file": "729183.mp3",
+        "seconds": 1.29,
+        "source_id": "729183",
+        "author": "department64",
+        "source_name": "729183__department64__swordclash-12.flac",
+        "source_url": "https://freesound.org/people/department64/sounds/729183/",
+        "license": "unverified",
+        "original_seconds": 1.431,
+        "gain_db": -1.18,
+        "channels": 1,
+        "source_bytes": 223435,
+        "bytes": 16344
+      },
+      {
+        "file": "326868.mp3",
+        "seconds": 0.46,
+        "source_id": "326868",
+        "author": "johnbuhr",
+        "source_name": "326868__johnbuhr__sword_clash-7.wav",
+        "source_url": "https://freesound.org/people/johnbuhr/sounds/326868/",
+        "license": "unverified",
+        "original_seconds": 1.17,
+        "gain_db": -2.02,
+        "channels": 1,
+        "source_bytes": 103244,
+        "bytes": 6313
+      },
+      {
+        "file": "223632.mp3",
+        "seconds": 0.729,
+        "source_id": "223632",
+        "author": "ctcollab",
+        "source_name": "223632__ctcollab__sword-clash-2.wav",
+        "source_url": "https://freesound.org/people/ctcollab/sounds/223632/",
+        "license": "unverified",
+        "original_seconds": 0.729,
+        "gain_db": -2.86,
+        "channels": 1,
+        "source_bytes": 128664,
+        "bytes": 9448
+      }
+    ]
+  },
+  {
+    "category": "combat",
+    "id": "shield",
+    "label": "Shield strike / metallic clang",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "761503.mp3",
+        "seconds": 0.298,
+        "source_id": "761503",
+        "author": "valhallaproject",
+        "source_name": "761503__valhallaproject__shield-hit.wav",
+        "source_url": "https://freesound.org/people/valhallaproject/sounds/761503/",
+        "license": "unverified",
+        "original_seconds": 0.298,
+        "gain_db": -6.18,
+        "channels": 1,
+        "source_bytes": 52642,
+        "bytes": 4432
+      },
+      {
+        "file": "184343.mp3",
+        "seconds": 0.37,
+        "source_id": "184343",
+        "author": "jashstudios",
+        "source_name": "184343__jashstudios__metal-clang.wav",
+        "source_url": "https://freesound.org/people/jashstudios/sounds/184343/",
+        "license": "unverified",
+        "original_seconds": 0.37,
+        "gain_db": -2.29,
+        "channels": 1,
+        "source_bytes": 32652,
+        "bytes": 5373
+      },
+      {
+        "file": "170959.mp3",
+        "seconds": 0.336,
+        "source_id": "170959",
+        "author": "timgormly",
+        "source_name": "170959__timgormly__metal-clang.aiff",
+        "source_url": "https://freesound.org/people/timgormly/sounds/170959/",
+        "license": "unverified",
+        "original_seconds": 0.336,
+        "gain_db": -1.8,
+        "channels": 1,
+        "source_bytes": 59826,
+        "bytes": 4746
+      },
+      {
+        "file": "168822.mp3",
+        "seconds": 0.39,
+        "source_id": "168822",
+        "author": "debsound",
+        "source_name": "168822__debsound__metal-06.wav",
+        "source_url": "https://freesound.org/people/debsound/sounds/168822/",
+        "license": "unverified",
+        "original_seconds": 0.39,
+        "gain_db": -2.77,
+        "channels": 1,
+        "source_bytes": 68884,
+        "bytes": 5373
+      }
+    ]
+  },
+  {
+    "category": "combat",
+    "id": "anvil",
+    "label": "Forge hammer / anvil",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "260626.mp3",
+        "seconds": 0.679,
+        "source_id": "260626",
+        "author": "soundeffectspodcast_com",
+        "source_name": "260626__soundeffectspodcast_com__hammer-anvil-hit-1.mp3",
+        "source_url": "https://freesound.org/people/soundeffectspodcast_com/sounds/260626/",
+        "license": "unverified",
+        "original_seconds": 0.679,
+        "gain_db": -5.89,
+        "channels": 1,
+        "source_bytes": 8150,
+        "bytes": 8821
+      },
+      {
+        "file": "333608.mp3",
+        "seconds": 0.664,
+        "source_id": "333608",
+        "author": "blevesque4",
+        "source_name": "333608__blevesque4__anvil.aiff",
+        "source_url": "https://freesound.org/people/blevesque4/sounds/333608/",
+        "license": "unverified",
+        "original_seconds": 0.664,
+        "gain_db": -1.4,
+        "channels": 1,
+        "source_bytes": 117972,
+        "bytes": 8821
+      }
+    ]
+  },
+  {
+    "category": "traps",
+    "id": "spike",
+    "label": "Spike trap / sharp release",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "766480.mp3",
+        "seconds": 0.56,
+        "source_id": "766480",
+        "author": "rtyrtyrtyrtyrtyrtyrtyrty",
+        "source_name": "766480__rtyrtyrtyrtyrtyrtyrtyrty__knife-slash-spike-trap-sharp-sound-4.mp3",
+        "source_url": "https://freesound.org/people/rtyrtyrtyrtyrtyrtyrtyrty/sounds/766480/",
+        "license": "unverified",
+        "original_seconds": 0.862,
+        "gain_db": -4.62,
+        "channels": 1,
+        "source_bytes": 34481,
+        "bytes": 7567
+      }
+    ]
+  },
+  {
+    "category": "treasure",
+    "id": "chest",
+    "label": "Treasure chest opening",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "629534.mp3",
+        "seconds": 3.01,
+        "source_id": "629534",
+        "author": "metkir",
+        "source_name": "629534__metkir__open-treasure-sound.wav",
+        "source_url": "https://freesound.org/people/metkir/sounds/629534/",
+        "license": "unverified",
+        "original_seconds": 3.01,
+        "gain_db": 9.16,
+        "channels": 1,
+        "source_bytes": 1062092,
+        "bytes": 37033
+      },
+      {
+        "file": "202092.mp3",
+        "seconds": 4.8,
+        "source_id": "202092",
+        "author": "spookymodem",
+        "source_name": "202092__spookymodem__chest-opening.wav",
+        "source_url": "https://freesound.org/people/spookymodem/sounds/202092/",
+        "license": "unverified",
+        "original_seconds": 4.936,
+        "gain_db": 3.01,
+        "channels": 1,
+        "source_bytes": 870846,
+        "bytes": 58349
+      }
+    ]
+  },
+  {
+    "category": "treasure",
+    "id": "coins",
+    "label": "Coins / small gold reward",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "497937.mp3",
+        "seconds": 1.17,
+        "source_id": "497937",
+        "author": "16fpanskalipovska_katerina",
+        "source_name": "497937__16fpanskalipovska_katerina__3-coins-in-glass.wav",
+        "source_url": "https://freesound.org/people/16fpanskalipovska_katerina/sounds/497937/",
+        "license": "unverified",
+        "original_seconds": 4.385,
+        "gain_db": 3.64,
+        "channels": 1,
+        "source_bytes": 1302812,
+        "bytes": 14777
+      },
+      {
+        "file": "637080.mp3",
+        "seconds": 1.03,
+        "source_id": "637080",
+        "author": "sshmaker",
+        "source_name": "637080__sshmaker__coin_on_glass.wav",
+        "source_url": "https://freesound.org/people/sshmaker/sounds/637080/",
+        "license": "unverified",
+        "original_seconds": 1.086,
+        "gain_db": -5.05,
+        "channels": 1,
+        "source_bytes": 191576,
+        "bytes": 13209
+      },
+      {
+        "file": "869884.mp3",
+        "seconds": 1.575,
+        "source_id": "869884",
+        "author": "xkeril",
+        "source_name": "869884__xkeril__sfx-medium-gain-small-amount-of-gold.wav",
+        "source_url": "https://freesound.org/people/xkeril/sounds/869884/",
+        "license": "unverified",
+        "original_seconds": 1.575,
+        "gain_db": -2.0,
+        "channels": 1,
+        "source_bytes": 151228,
+        "bytes": 19792
+      }
+    ]
+  },
+  {
+    "category": "treasure",
+    "id": "rare",
+    "label": "Rare item / gems",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "849035.mp3",
+        "seconds": 3.97,
+        "source_id": "849035",
+        "author": "sergequadrado",
+        "source_name": "849035__sergequadrado__diamonds.wav",
+        "source_url": "https://freesound.org/people/sergequadrado/sounds/849035/",
+        "license": "unverified",
+        "original_seconds": 5.0,
+        "gain_db": 9.6,
+        "channels": 1,
+        "source_bytes": 884158,
+        "bytes": 48318
+      },
+      {
+        "file": "878617.mp3",
+        "seconds": 3.9,
+        "source_id": "878617",
+        "author": "qvantor",
+        "source_name": "878617__qvantor__rare-item-found.wav",
+        "source_url": "https://freesound.org/people/qvantor/sounds/878617/",
+        "license": "unverified",
+        "original_seconds": 4.597,
+        "gain_db": 2.45,
+        "channels": 1,
+        "source_bytes": 1324044,
+        "bytes": 47691
+      },
+      {
+        "file": "849032.mp3",
+        "seconds": 4.0,
+        "source_id": "849032",
+        "author": "sergequadrado",
+        "source_name": "849032__sergequadrado__crystals.wav",
+        "source_url": "https://freesound.org/people/sergequadrado/sounds/849032/",
+        "license": "unverified",
+        "original_seconds": 4.0,
+        "gain_db": 11.49,
+        "channels": 1,
+        "source_bytes": 707758,
+        "bytes": 48945
+      }
+    ]
+  },
+  {
+    "category": "magic",
+    "id": "heal_reward",
+    "label": "Healing / restoration",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "878621.mp3",
+        "seconds": 2.72,
+        "source_id": "878621",
+        "author": "qvantor",
+        "source_name": "878621__qvantor__heal-restore.wav",
+        "source_url": "https://freesound.org/people/qvantor/sounds/878621/",
+        "license": "unverified",
+        "original_seconds": 3.239,
+        "gain_db": 3.17,
+        "channels": 1,
+        "source_bytes": 932952,
+        "bytes": 33585
+      }
+    ]
+  },
+  {
+    "category": "magic",
+    "id": "bottle",
+    "label": "Bottle drip",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "792924.mp3",
+        "seconds": 0.434,
+        "source_id": "792924",
+        "author": "qubodup",
+        "source_name": "792924__qubodup__bottle-drip.wav",
+        "source_url": "https://freesound.org/people/qubodup/sounds/792924/",
+        "license": "unverified",
+        "original_seconds": 0.434,
+        "gain_db": -2.15,
+        "channels": 1,
+        "source_bytes": 41720,
+        "bytes": 5999
+      }
+    ]
+  },
+  {
+    "category": "treasure",
+    "id": "book",
+    "label": "Book page turning",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "179007.mp3",
+        "seconds": 0.546,
+        "source_id": "179007",
+        "author": "codygudmundsen",
+        "source_name": "179007__codygudmundsen__book-page-turning.wav",
+        "source_url": "https://freesound.org/people/codygudmundsen/sounds/179007/",
+        "license": "unverified",
+        "original_seconds": 0.546,
+        "gain_db": 10.92,
+        "channels": 1,
+        "source_bytes": 104812,
+        "bytes": 7253
+      }
+    ]
+  },
+  {
+    "category": "ambience",
+    "id": "chains",
+    "label": "Distant chains",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "167912.mp3",
+        "seconds": 1.75,
+        "source_id": "167912",
+        "author": "ani_music",
+        "source_name": "167912__ani_music__steel-chain-dragged-hard-reverb.wav",
+        "source_url": "https://freesound.org/people/ani_music/sounds/167912/",
+        "license": "unverified",
+        "original_seconds": 1.843,
+        "gain_db": -3.43,
+        "channels": 1,
+        "source_bytes": 656644,
+        "bytes": 21673
+      }
+    ]
+  },
+  {
+    "category": "ambience",
+    "id": "haunted",
+    "label": "Haunted cavern / distant cries",
+    "loop": false,
+    "description": "",
+    "variants": [
+      {
+        "file": "789680.mp3",
+        "seconds": 1.48,
+        "source_id": "789680",
+        "author": "davidkronberg",
+        "source_name": "789680__davidkronberg__haunted-1.wav",
+        "source_url": "https://freesound.org/people/davidkronberg/sounds/789680/",
+        "license": "unverified",
+        "original_seconds": 1.52,
+        "gain_db": -5.28,
+        "channels": 1,
+        "source_bytes": 268248,
+        "bytes": 18538
+      },
+      {
+        "file": "696330.mp3",
+        "seconds": 3.47,
+        "source_id": "696330",
+        "author": "juanto9889",
+        "source_name": "696330__juanto9889__monster_cavern.wav",
+        "source_url": "https://freesound.org/people/juanto9889/sounds/696330/",
+        "license": "unverified",
+        "original_seconds": 4.215,
+        "gain_db": 2.96,
+        "channels": 1,
+        "source_bytes": 749502,
+        "bytes": 42362
+      },
+      {
+        "file": "132738.mp3",
+        "seconds": 5.79,
+        "source_id": "132738",
+        "author": "nanakisan",
+        "source_name": "132738__nanakisan__scream-evil-laugh.wav",
+        "source_url": "https://freesound.org/people/nanakisan/sounds/132738/",
+        "license": "unverified",
+        "original_seconds": 7.586,
+        "gain_db": 3.81,
+        "channels": 1,
+        "source_bytes": 1338244,
+        "bytes": 70261
+      },
+      {
+        "file": "580320.mp3",
+        "seconds": 5.51,
+        "source_id": "580320",
+        "author": "samsterbirdies",
+        "source_name": "580320__samsterbirdies__scary-horror-terror-shriek.wav",
+        "source_url": "https://freesound.org/people/samsterbirdies/sounds/580320/",
+        "license": "unverified",
+        "original_seconds": 7.895,
+        "gain_db": 1.09,
+        "channels": 1,
+        "source_bytes": 1392776,
+        "bytes": 66813
+      },
+      {
+        "file": "485009.mp3",
+        "seconds": 1.24,
+        "source_id": "485009",
+        "author": "inspectorj",
+        "source_name": "485009__inspectorj__fox-vocal-cry-distant-01.wav",
+        "source_url": "https://freesound.org/people/inspectorj/sounds/485009/",
+        "license": "unverified",
+        "original_seconds": 2.129,
+        "gain_db": -7.57,
+        "channels": 1,
+        "source_bytes": 563536,
+        "bytes": 15717
+      }
+    ]
+  },
+  {
     "category": "reserve",
     "id": "reserve",
     "label": "Unassigned / off-theme candidates",
     "loop": false,
     "description": "",
     "variants": [
+      {
+        "file": "130105.mp3",
+        "seconds": 1.149,
+        "source_id": "130105",
+        "author": "iut_paris8",
+        "source_name": "130105__iut_paris8__simonlenestour_2012_01.wav",
+        "source_url": "https://freesound.org/people/iut_paris8/sounds/130105/",
+        "license": "unverified",
+        "original_seconds": 1.149,
+        "gain_db": 0.62,
+        "channels": 1,
+        "source_bytes": 101420,
+        "bytes": 14463
+      },
       {
         "file": "351811.mp3",
         "seconds": 1.5,
@@ -2643,6 +3222,20 @@
         "channels": 1,
         "source_bytes": 22610,
         "bytes": 18852
+      },
+      {
+        "file": "445256.mp3",
+        "seconds": 0.554,
+        "source_id": "445256",
+        "author": "danielajq",
+        "source_name": "445256__danielajq__3-sol.wav",
+        "source_url": "https://freesound.org/people/danielajq/sounds/445256/",
+        "license": "unverified",
+        "original_seconds": 0.554,
+        "gain_db": -4.23,
+        "channels": 1,
+        "source_bytes": 106466,
+        "bytes": 7567
       },
       {
         "file": "517065.mp3",

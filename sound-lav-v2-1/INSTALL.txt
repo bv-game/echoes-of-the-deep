@@ -1,0 +1,5 @@
+Echoes of the Deep — Sound Effects Lab V2.1 (hosted edition)
+The same 171 optimised MP3 candidates and 39 cue groups from V2, now as regular hosted assets.
+Upload the entire sound-lab-v2-1 folder to the repository root AFTER confirming that the selected recordings may be publicly redistributed. Open https://bv-game.github.io/echoes-of-the-deep/sound-lab-v2-1/
+The library loads automatically, no manual JSON selection needed. V2 private pack remains supported for any unverified sounds. V2 reviews are retained in browser storage for the same GitHub origin, and V2 review JSON imports remain compatible. The source register records each original and its licence status; only two individually confirmed CC0, remainder unverified. User believes all were sourced with CC0 filter. For private review without public distribution, use V2 or import a local pack.
+No game runtime modification.

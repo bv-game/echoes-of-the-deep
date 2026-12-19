@@ -1,0 +1,30 @@
+ECHOES OF THE DEEP — Merchant Lab V3 (r60 development)
+======================================================
+Independent merchant prototype. The main game stays at r59.6.
+Extract BOTH V3 ZIPs and merge the merchant-lab-v3 folder into the root
+of the same GitHub Pages repository. Part 1 contains the page and Silas
+and Hadrik. Part 2 adds Nysera and Nameless into the same models directory.
+
+Open:
+  https://bv-game.github.io/echoes-of-the-deep/merchant-lab-v3/
+
+Existing texture, equipment and voice directories are reused:
+  environment-assets/
+  integration-0.8.0.2r/equipment-test-models/
+  Echoes_Voice_Library_V1/
+
+Four head-relative camera profiles are fixed to the user-exported values.
+No local camera edits override them. The four animated GLBs automatically
+load when their shop is visited; no local files or extra FBX uploads are
+needed. Hadrik V3 and Nysera V2 have the revised relaxed arm poses.
+Gilded Stranger is still pending and retains model and camera setup.
+Manual model loading remains available as a recovery path if needed.
+All shop cinematics start with an available idle, then choose a random
+different clip with a short cross-fade. The same clip is not chosen twice
+in succession when there are multiple valid clips.
+
+Same isolated test economy, stock, prices and voice mapping as V2.
+No campaign integration or changes to the main game.
+JavaScript syntax, exact camera settings, model clip registers, head
+relative camera math and test economy verified. iPhone visual and audio
+testing remains required after deployment.

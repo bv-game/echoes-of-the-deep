@@ -1,0 +1,60 @@
+ECHOES OF THE DEEP — Merchant Lab V2 (r60 development)
+======================================================
+Independent prototype. Do NOT replace integration-0.8.0.2r/index.html
+or any existing gameplay file. r59.6 remains the gameplay baseline.
+
+Upload the entire merchant-lab-v2 folder into the repository root.
+Open the GitHub Pages URL:
+  https://bv-game.github.io/echoes-of-the-deep/merchant-lab-v2/
+
+Existing repository dependencies (do not upload again):
+  environment-assets/walls/medieval_blocks_03/color.jpg
+  environment-assets/wood/weathered_brown_planks/color.jpg
+  environment-assets/floors/large_grey_tiles/color.jpg
+  integration-0.8.0.2r/equipment-test-models/
+  Echoes_Voice_Library_V1/{silas,hadrik,nysera,gilded,nameless}/
+The voice paths are from the previously delivered V1.4 archive and
+existing folder convention. Voice/register mapping uses the original
+recorded subtitles. The page uses the same pinned Three.js CDN as the game.
+
+Test:
+1. Enter each shop from the guild hall. Observe stock and hear its voice.
+2. Pick a hero. Buy a potion, buy a weapon, then sell it to the same shop.
+   Try buying something unaffordable, using a full bag, or buying a spell
+   for a non-Wizard. Spell purchase is permanent in the lab only.
+3. Return to the hall. Gold and bags are shared across shops. Reload and
+   check persistence. Reset test stock & gold restores the test economy.
+4. Enter a hidden shop using the lab-only hidden encounter selector.
+   There is no path to a different shop without leaving that encounter.
+   The return to the hall is a test harness; a future live encounter
+   returns to the dungeon.
+5. Model setup: select one self-contained GLB or FBX with skin from
+   Models & motions. No additional FBX is required when GLB has embedded
+   clips. The original matching skeleton rule still applies.
+   Once loaded, the camera panel opens beside the live portrait.
+   Reset to head finds the head bone (or upper model bounds if absent).
+   Portrait, Upper body and Full body presets are starting points.
+   Adjust target height, horizontal and depth position independently
+   of camera elevation, orbit angle, distance, lens angle and model facing.
+   Camera settings persist locally per merchant; export settings to send
+   back for integration. Model files still need reloading after refresh.
+   No models are included; reuse the four previously delivered GLBs.
+   The camera starts at the head rather than a fixed world height.
+   Test the full range on iPhone and export approved settings.
+
+
+All stock, prices, gold, merchant availability and item sellback rules are
+test proposals. 400 test gold and small starting bags intentionally differ
+from the campaign. No quest items are in stock. No campaign data is read
+or written. No acquired spell is cast in this lab. The existing game is
+unchanged. Current selling is limited to items in the merchant's catalogue.
+Native animation name matching is checked, but retargeting between unrelated
+skeletons is not supported. Embedded textures required for local GLB/FBX.
+JavaScript syntax, page control references, asset/voice catalogues and
+transaction logic tested. WebGL appearance, asset requests, audio and mobile
+layout require GitHub/iPhone testing.
+
+V2: no stock, voice mapping or game logic changes. Economy storage key is
+unchanged; this standalone camera update retains existing lab test gold.
+Camera math/control references and JavaScript syntax checked; physical
+iPhone/WebGL framing not yet device-verified.

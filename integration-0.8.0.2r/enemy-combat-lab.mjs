@@ -5,7 +5,7 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
-import {key,family,required,clipCategory} from './enemy-combat-mapping.mjs';
+import {key,family,required,clipCategory,drawShuffled} from './enemy-combat-mapping.mjs';
 const $=id=>document.getElementById(id),el=$('stage'), status=$('status'), phase=$('phase'),fill=$('fill'),events=$('events'),buttons=[...document.querySelectorAll('[data-motion]')];
 const root='../universal-equipment/models/';
 const roster={
@@ -14,9 +14,7 @@ const roster={
  sentinel:{label:'Arcane Sentinel · Q4',url:'enemy-models/arcane-sentinel-candidate.glb',h:2.05,rig:'reversedMixamo',fixed:true},
  guardian:{label:'Stone Guardian · Q9',url:'enemy-models/stone-guardian.glb',h:1.90,rig:'reversedMixamo'},
  firstborn:{label:'Firstborn of Stone · Q9',url:'enemy-models/firstborn-of-stone.glb',h:2.45,rig:'reversedMixamo'},
- skeleton:{label:'Skeleton · approved existing',url:root+'skeleton-mobile.glb',h:1.8,rig:'skeleton',yaw:Math.PI},
- magus:{label:'Bone Magus · skeleton variant',url:root+'skeleton-mobile.glb',h:1.80,rig:'skeleton',yaw:Math.PI,variant:'corrupted'},
- wraith:{label:'Blackwater Wraith · skeleton variant',url:root+'skeleton-mobile.glb',h:1.85,rig:'skeleton',yaw:Math.PI,variant:'spectral'}
+ skeleton:{label:'Skeleton · approved existing',url:root+'skeleton-mobile.glb',h:1.8,rig:'skeleton',yaw:0},
 };
 for(const id of ['fighter','victim'])for(const [k,r] of Object.entries(roster))$(id).add(new Option(r.label,k));
 $('fighter').value='aldric';$('victim').value='guardian';
@@ -46,7 +44,7 @@ async function importPack(bytes){
  if(!files.some(e=>clipCategory(e.label)==='attack')||!files.some(e=>clipCategory(e.label)==='death'))throw Error('Animation folder lacks attack or death clips');
  const model=new FBXLoader().parse(await modelFile.async('arraybuffer'),'');model.updateMatrixWorld(true);const m=mapBones(model,'auto');const missing=required.filter(k=>!m.has(k));if(missing.length)throw Error('Reference rig missing '+missing.join(', '));
  reference=model;refRest=new Map([...m].map(([k,b])=>[k,wq(b)]));refYaw=orientation(m);entries=files;pack=zip;packEpoch++;$('sourceStatus').textContent=files.length+' recognised approved clips • reference mapped '+m.size+' joints. Combat clips are retargeted on demand.';
- $('clip').innerHTML='<option value="">Random matching clip</option>';for(const e of entries)$('clip').add(new Option(e.label,e.label));return true
+ $('clip').innerHTML='<option value="">Shuffled matching clips</option>';for(const e of entries)$('clip').add(new Option(e.label,e.label));return true
 }
 async function ensurePack(file=null){
  if(pack&&!file)return true;if(packPromise)return packPromise;
@@ -63,6 +61,8 @@ function contactProfile(a){
  const profile={body:[],left:[],right:[]};
  a.model.traverse(m=>{
   if(!m.isSkinnedMesh)return;
+  // Aldric's long cape and helmet plume are clothing, not load-bearing anatomy.
+  if(a.r.rig==='aldric'&&(/^(Object_10|Object_12)$/.test(m.name)||/cloth|cape|plume/i.test([m.name,...(Array.isArray(m.material)?m.material:[m.material]).map(v=>v?.name||'')].join(' '))))return;
   const {position,skinIndex,skinWeight}=m.geometry.attributes;if(!position||!skinIndex||!skinWeight)return;
   const classes=m.skeleton.bones.map(nearest);
   const indices={body:[],left:[],right:[]};
@@ -210,16 +210,15 @@ async function retarget(a,entry){
 }
 function nativeClip(a,cat){return a.clips.get(cat)||[...a.clips.values()].find(c=>clipCategory(c.name)===cat)}
 async function obtain(a,cat,{specific=true}={}){
- const nc=nativeClip(a,cat);if(nc&&(!specific||!$('clip').value||clipCategory($('clip').value)!==cat))return nc;
+ const nc=nativeClip(a,cat);if(nc&&!['attack','death','block'].includes(cat)&&(!specific||!$('clip').value||clipCategory($('clip').value)!==cat))return nc;
  await ensurePack();
  let pool=entries.filter(e=>clipCategory(e.label)===cat);
  if(cat==='walk'||cat==='run'){const forward=pool.filter(e=>!/backwards|backward/.test(e.label));if(forward.length)pool=forward;}
  if(specific&&$('clip').value){const e=pool.find(e=>e.label===$('clip').value);if(e){a.last[cat]=e.label;return retarget(a,e)}}
  if(a.id==='aldric'&&cat==='death'){const safe=pool.filter(e=>e.label==='warrior-sword-and-shield-death');if(safe.length)pool=safe;}
- if(['idle','attack','death','block'].includes(cat)){const preferred=pool.filter(e=>$('two').checked?/two.hand/i.test(e.label):/shield|one.hand/i.test(e.label));if(preferred.length)pool=preferred}
+ if(cat==='attack'&&$('attackStyle').value!=='all'){const preferred=pool.filter(e=>$('attackStyle').value==='two'?/two.hand/i.test(e.label):/shield|one.hand/i.test(e.label));if(preferred.length)pool=preferred}
  if(!pool.length)throw Error('No approved '+cat+' clip in source pack');
- const alt=pool.filter(e=>e.label!==a.last[cat]);if(alt.length)pool=alt;
- const e=pool[Math.floor(Math.random()*pool.length)];a.last[cat]=e.label;return retarget(a,e)
+ const e=drawShuffled(pool,a.last[cat],a.bags??=new Map(),cat);a.last[cat]=e.label;return retarget(a,e)
 }
 function syncButtons(){for(const b of buttons)b.disabled=locked||!slots.fighter;$('cycle').disabled=locked||!slots.fighter||!slots.victim}
 function log(s){events.textContent=(events.textContent+'\n'+s).trim().split('\n').slice(-5).join('\n')}
@@ -274,7 +273,7 @@ async function equip(){
 function updateGear(){const a=slots.fighter;if(!a||!gear)return;const b=a.bones.get('hand_r');if(!b)return;const q=wq(b);gear.position.copy(wp(b)).add(new T.Vector3(...grip.slice(0,3)).applyQuaternion(q));gear.quaternion.copy(q).multiply(new T.Quaternion().setFromEuler(new T.Euler(...grip.slice(3).map(T.MathUtils.degToRad))));}
 const names=['X','Y','Z','Pitch','Yaw','Roll'];for(let i=0;i<6;i++){const label=document.createElement('label'),v=document.createElement('span'),slider=document.createElement('input');label.append(names[i]+' ',v);slider.type='range';slider.min=i<3?-.4:-180;slider.max=i<3?.4:180;slider.step=i<3?.005:1;slider.value=0;v.textContent='0';slider.id='grip'+i;slider.oninput=()=>{grip[i]=+slider.value;v.textContent=slider.value;updateGear()};$('gripSliders').append(label,slider)}
 $('gripReset').onclick=()=>{for(let i=0;i<6;i++){const s=$('grip'+i);s.value=0;s.oninput()}};
-$('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V2',model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+$('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V3',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
 $('fighter').onchange=$('victim').onchange=loadBoth;$('variant').onchange=()=>slots.fighter&&applyVariant(slots.fighter,$('variant').value);
 $('height').oninput=()=>{const a=slots.fighter;if(!a)return;a.groundSettled=false;a.targetH=+$('height').value;a.orient.scale.setScalar(a.targetH/a.baseH);$('heightLabel').textContent=a.targetH.toFixed(2)+' m';floorActor(a,true)};
 $('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';$('contactTime').oninput=()=>$('contactLabel').textContent=(+$('contactTime').value).toFixed(2)+'s';

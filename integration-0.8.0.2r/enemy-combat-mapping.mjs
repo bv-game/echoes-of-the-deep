@@ -64,3 +64,22 @@ export function clipCategory(n){
  if(/idle|battle.stand/.test(n))return 'idle';
  return null;
 }
+
+// Draw every compatible clip before reshuffling, including across bag boundaries.
+export function drawShuffled(pool,last,bags,group){
+ const key=group+':'+pool.map(e=>e.label).join('|');
+ let bag=bags.get(key);
+ if(!bag?.length){
+  bag=pool.slice();
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
+  bags.set(key,bag);
+ }
+ if(bag.length>1&&bag[0].label===last){
+  const i=bag.findIndex(e=>e.label!==last);if(i>0)[bag[0],bag[i]]=[bag[i],bag[0]];
+ }
+ if(bag.length===1&&bag[0].label===last&&pool.length>1){
+  // Manual selection can leave the last remaining bag entry identical to last.
+  const alternative=pool.find(e=>e.label!==last);return alternative;
+ }
+ return bag.shift();
+}

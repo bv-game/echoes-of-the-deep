@@ -1,0 +1,191 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {clone} from 'three/addons/utils/SkeletonUtils.js';
+import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+import {key,family,required,clipCategory} from './enemy-combat-mapping.mjs';
+const $=id=>document.getElementById(id),el=$('stage'), status=$('status'), phase=$('phase'),fill=$('fill'),events=$('events'),buttons=[...document.querySelectorAll('[data-motion]')];
+const root='../universal-equipment/models/';
+const roster={
+ aldric:{label:'Aldric the Hollow · Q12',url:'enemy-models/aldric-the-hollow.glb',h:2.35,rig:'aldric',yaw:Math.PI},
+ malrik:{label:'Malrik the Restless · Q3',url:'enemy-models/malrik-candidate.glb',h:2.10,rig:'malrik'},
+ sentinel:{label:'Arcane Sentinel · Q4',url:'enemy-models/arcane-sentinel-candidate.glb',h:2.05,rig:'reversedMixamo',fixed:true},
+ guardian:{label:'Stone Guardian · Q9',url:'enemy-models/stone-guardian.glb',h:1.90,rig:'reversedMixamo'},
+ firstborn:{label:'Firstborn of Stone · Q9',url:'enemy-models/firstborn-of-stone.glb',h:2.45,rig:'reversedMixamo'},
+ skeleton:{label:'Skeleton · approved existing',url:root+'skeleton-mobile.glb',h:1.8,rig:'skeleton',yaw:Math.PI},
+ magus:{label:'Bone Magus · skeleton variant',url:root+'skeleton-mobile.glb',h:1.80,rig:'skeleton',yaw:Math.PI,variant:'corrupted'},
+ wraith:{label:'Blackwater Wraith · skeleton variant',url:root+'skeleton-mobile.glb',h:1.85,rig:'skeleton',yaw:Math.PI,variant:'spectral'}
+};
+for(const id of ['fighter','victim'])for(const [k,r] of Object.entries(roster))$(id).add(new Option(r.label,k));
+$('fighter').value='aldric';$('victim').value='guardian';
+const scene=new T.Scene();scene.background=new T.Color(0x211b17);scene.fog=new T.Fog(0x211b17,8,20);
+const cam=new T.PerspectiveCamera(38,1,.05,50),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;el.prepend(renderer.domElement);
+const controls=new OrbitControls(cam,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1.05,0);
+scene.add(new T.HemisphereLight(0xffe1b9,0x8a749d,2.0));for(const [pos,c,i]of [[[3,4,4],0xffd3a0,3],[[-3,2,2],0xbbc5ff,2],[[0,4,-4],0xffeed6,2.7]]){const l=new T.DirectionalLight(c,i);l.position.set(...pos);scene.add(l)}
+const floor=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshStandardMaterial({color:0x42352a,roughness:.93}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;scene.add(floor);
+const grid=new T.GridHelper(20,20,0xb7915b,0x67543c);grid.position.y=0;scene.add(grid);
+for(const x of [-1.6,1.6]){const ring=new T.Mesh(new T.RingGeometry(.53,.55,48),new T.MeshBasicMaterial({color:x<0?0xc39a60:0x9c77cf,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.003,0);scene.add(ring)}
+let side=false;function camera(){cam.position.set(side?5.8:0,2.65,side?4.0:6.9);controls.target.set(0,1.05,0);controls.update()}camera();
+new ResizeObserver(()=>{if(!el.clientWidth||!el.clientHeight)return;renderer.setSize(el.clientWidth,el.clientHeight,false);cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix()}).observe(el);
+const loader=new GLTFLoader();loader.setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/draco/gltf/').setWorkerLimit(1));
+const cache=new Map();
+function get(url){if(!cache.has(url))cache.set(url,loader.loadAsync(url).catch(e=>{cache.delete(url);throw Error(url+' — '+e.message)}));return cache.get(url)}
+const wq=o=>o.getWorldQuaternion(new T.Quaternion()),wp=o=>o.getWorldPosition(new T.Vector3());
+function mapBones(model,rig){const m=new Map(),bones=[];model.traverse(o=>{if(o.isBone)bones.push(o)});const f=rig==='auto'?family(bones.map(b=>b.name)):rig;for(const b of bones){const k=key(b.name,f);if(k&&!m.has(k))m.set(k,b)}return m}
+function depth(o){let n=0;while(o.parent){o=o.parent;n++}return n}
+function orientation(map){const a=map.get('upperarm_l'),b=map.get('upperarm_r');if(!a||!b)throw Error('No shoulder calibration');const v=wp(a).sub(wp(b));if(Math.hypot(v.x,v.z)<.00001)throw Error('Invalid shoulder axis');return Math.atan2(v.z,v.x)}
+function poseSnapshot(model){const nodes=[];model.traverse(n=>nodes.push([n,n.position.clone(),n.quaternion.clone(),n.scale.clone()]));return ()=>{for(const [n,p,q,s]of nodes){n.position.copy(p);n.quaternion.copy(q);n.scale.copy(s)}model.updateMatrixWorld(true)}}
+let pack=null,packPromise=null,reference=null,refRest=null,refYaw=0,entries=[],packEpoch=0;
+async function importPack(bytes){
+ const zip=await JSZip.loadAsync(bytes);
+ const modelFile=zip.file('model.fbx')||Object.values(zip.files).find(f=>/(^|\/)model\.fbx$/i.test(f.name));
+ if(!modelFile)throw Error('No model.fbx found in the approved pack');
+ const files=Object.values(zip.files).filter(f=>!f.dir&&/(^|\/)animations\/.*\.fbx$/i.test(f.name)).map(f=>({f,label:f.name.split('/').pop().replace(/\.fbx$/i,'').toLowerCase()})).filter(e=>clipCategory(e.label));
+ if(!files.some(e=>clipCategory(e.label)==='attack')||!files.some(e=>clipCategory(e.label)==='death'))throw Error('Animation folder lacks attack or death clips');
+ const model=new FBXLoader().parse(await modelFile.async('arraybuffer'),'');model.updateMatrixWorld(true);const m=mapBones(model,'auto');const missing=required.filter(k=>!m.has(k));if(missing.length)throw Error('Reference rig missing '+missing.join(', '));
+ reference=model;refRest=new Map([...m].map(([k,b])=>[k,wq(b)]));refYaw=orientation(m);entries=files;pack=zip;packEpoch++;$('sourceStatus').textContent=files.length+' recognised approved clips • reference mapped '+m.size+' joints. Combat clips are retargeted on demand.';
+ $('clip').innerHTML='<option value="">Random matching clip</option>';for(const e of entries)$('clip').add(new Option(e.label,e.label));return true
+}
+async function ensurePack(file=null){
+ if(pack&&!file)return true;if(packPromise)return packPromise;
+ $('sourceStatus').textContent='Loading warrior-pack.zip and reference rig…';
+ const task=(async()=>{try{const bytes=file?await file.arrayBuffer():await (async()=>{const r=await fetch(root+'warrior-pack.zip');if(!r.ok)throw Error('HTTP '+r.status+' from '+root+'warrior-pack.zip');return r.arrayBuffer()})();return await importPack(bytes)}catch(e){$('sourceStatus').textContent='Source unavailable: '+e.message+'. Select the existing warrior-pack.zip manually.';throw e}finally{packPromise=null}})();packPromise=task;return task
+}
+async function fileClip(entry){if(!entry.promise)entry.promise=(async()=>{const obj=new FBXLoader().parse(await entry.f.async('arraybuffer'),'');const clip=obj.animations[0];if(!clip||clip.duration<=0)throw Error('No usable clip: '+entry.label);return {obj,clip}})().catch(e=>{entry.promise=null;throw e});return entry.promise}
+const point=new T.Vector3();
+function bounds(actor,exact=false){
+ actor.parent.updateMatrixWorld(true);const b=new T.Box3();
+ actor.model.traverse(m=>{if(!m.isMesh||!m.visible||!m.geometry?.attributes.position)return;const n=m.geometry.attributes.position.count,step=exact?1:Math.max(1,Math.floor(n/1800));for(let i=0;i<n;i+=step){m.getVertexPosition(i,point);point.applyMatrix4(m.matrixWorld);if(Number.isFinite(point.x+point.y+point.z))b.expandByPoint(point)}});
+ return b
+}
+function floorActor(a,force=false){if(!a)return; if(!force&&!$('ground').checked)return;const b=bounds(a); if(Number.isFinite(b.min.y)){const dy=-b.min.y;a.ground.position.y+=dy;a.parent.updateMatrixWorld(true);a.residual=dy;}}
+const slots={fighter:null,victim:null};let serial=0,playing=false,token=0,mode='idle',elapsed=0,cycle=null,locked=false,gearToken=0,gear=null,variantMats=[],clock=new T.Clock(),fps=0,frames=0,clockFrames=0;
+function setStatus(v){status.textContent=v}
+function disposeActor(a){if(!a)return;a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);a.parent.removeFromParent();for(const m of a.mats)m.dispose()}
+function stop(){token++;playing=false;cycle=null;locked=false;elapsed=0;phase.textContent='Stopped';fill.style.width='0%';syncButtons()}
+function applyVariant(a,v){for(const {m,original} of a.matPairs){m.color?.copy(original.color);m.emissive?.copy(original.emissive);m.emissiveIntensity=original.ei;m.opacity=original.opacity;m.transparent=original.transparent;m.depthWrite=original.depthWrite;
+ if(v==='ash'){m.color?.multiplyScalar(.52);m.emissive?.setHex(0x69351b);m.emissiveIntensity=.19}
+ if(v==='royal'){m.color?.multiply(new T.Color(0x766c79));m.emissive?.setHex(0x2d1835);m.emissiveIntensity=.2}
+ if(v==='spectral'){m.color?.setHex(0x8fe9e9);m.emissive?.setHex(0x208f99);m.emissiveIntensity=.55;m.opacity=.45;m.transparent=true;m.depthWrite=false}
+ if(v==='corrupted'){m.color?.multiply(new T.Color(0x9284ba));m.emissive?.setHex(0x6a20d5);m.emissiveIntensity=.48}
+ m.needsUpdate=true;
+}}
+async function actorFor(id,side){
+ const r=roster[id],g=await get(r.url),model=clone(g.scene),parent=new T.Group(),ground=new T.Group(),orient=new T.Group();
+ parent.add(ground);ground.add(orient);orient.add(model);parent.position.x=side==='fighter'?-1.6:1.6;
+ const mats=[],matPairs=[];model.traverse(m=>{if(!m.isMesh)return;m.frustumCulled=false;const adjust=old=>{const c=old.clone();mats.push(c);matPairs.push({m:c,original:{color:c.color?.clone()??new T.Color(1,1,1),emissive:c.emissive?.clone()??new T.Color(0),ei:c.emissiveIntensity??0,opacity:c.opacity,transparent:c.transparent,depthWrite:c.depthWrite}});return c};m.material=Array.isArray(m.material)?m.material.map(adjust):adjust(m.material)});
+ const a={id,r,side,parent,ground,orient,model,mats,matPairs,mixer:new T.AnimationMixer(model),clips:new Map(g.animations.map(c=>[c.name.toLowerCase(),c])),derived:new Map(),rest:poseSnapshot(model),bones:mapBones(model,r.rig),last:{},action:null,state:'rest',residual:0};
+ // Calibrate visual facing from known source orientation; actor turns to opponent.
+ orient.rotation.y=(r.yaw??0)+(side==='fighter'?Math.PI/2:-Math.PI/2);
+ scene.add(parent);
+ if(a.clips.has('idle')){play(a,a.clips.get('idle'),true)}
+ const b=bounds(a,true),h=b.max.y-b.min.y;if(!Number.isFinite(h)||h<.01){disposeActor(a);throw Error('Invalid visible model bounds')}
+ a.baseH=h;a.targetH=r.h;orient.scale.setScalar(r.h/h);floorActor(a,true);applyVariant(a,r.variant||'original');
+ return a
+}
+async function loadBoth(){
+ stop();gearToken++;const s=++serial;setStatus('Loading selected models…');for(const k of ['fighter','victim']){disposeActor(slots[k]);slots[k]=null}removeGear();syncButtons();
+ try{
+  const a=await actorFor($('fighter').value,'fighter');if(s!==serial){disposeActor(a);return}slots.fighter=a;const b=await actorFor($('victim').value,'victim');if(s!==serial){disposeActor(b);return}slots.victim=b;
+  $('height').value=a.targetH;$('heightLabel').textContent=a.targetH.toFixed(2)+' m';$('variant').value=a.r.variant||'original';$('weapon').value='none';$('gripStatus').textContent=a.r.fixed?'Integrated sword — no external weapon added.':'Select a weapon to adjust the grip.';
+  setStatus(a.r.label+'\n'+a.bones.size+' mapped joints · '+a.clips.size+' native clips');phase.textContent='Ready • choose motion or load approved pack';syncButtons()
+ }catch(e){if(s===serial)setStatus('Model load failed: '+e.message)}
+}
+function play(a,clip,loop=false){if(!clip)throw Error('No animation clip');a.mixer.stopAllAction();a.rest();a.action=a.mixer.clipAction(clip).reset();a.action.setLoop(loop?T.LoopRepeat:T.LoopOnce,loop?Infinity:1);a.action.clampWhenFinished=!loop;a.action.play();a.mixer.update(0);a.state=clip.name;return a.action}
+function resetActor(a){if(!a)return;a.mixer.stopAllAction();a.rest();a.action=null;a.state='rest';a.parent.position.x=a.side==='fighter'?-1.6:1.6;const native=a.clips.get('idle')||[...a.derived.values()].find(c=>clipCategory(c.name)==='idle');if(native)play(a,native,true);floorActor(a,true)}
+async function retarget(a,entry){
+ const ck=packEpoch+':'+entry.label;if(a.derived.has(ck))return a.derived.get(ck);
+ const {obj,clip}=await fileClip(entry);const src=mapBones(obj,'auto'),target=a.bones,missing=required.filter(k=>!src.has(k)||!refRest.has(k)||!target.has(k));if(missing.length)throw Error('Rig mapping incomplete: '+missing.join(', '));
+ // Use the same world-rest delta method as the original runtime (V59), but account for differing facing axes.
+ const saved=poseSnapshot(a.model);const qOrient=a.orient.quaternion.clone(),sOrient=a.orient.scale.clone();
+ a.mixer.stopAllAction();a.rest();a.orient.quaternion.identity();a.orient.scale.setScalar(1);a.model.updateWorldMatrix(true,true);
+ try{
+ const targetYaw=orientation(target);const align=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),refYaw-targetYaw),inv=align.clone().invert();
+ const pairs=[...target].filter(([k])=>src.has(k)&&refRest.has(k)).map(([k,n])=>({n,b:src.get(k),sr:refRest.get(k).clone(),tr:wq(n),values:[]})).sort((a,b)=>depth(a.n)-depth(b.n));
+ obj.updateMatrixWorld(true);const sm=new T.AnimationMixer(obj),sa=sm.clipAction(clip).setLoop(T.LoopOnce,1);sa.clampWhenFinished=true;sa.play();const ts=[],count=Math.max(1,Math.ceil(clip.duration*24));
+ for(let i=0;i<=count;i++){
+  const t=i*clip.duration/count;ts.push(t);sm.setTime(Math.min(t,clip.duration-.00001));obj.updateMatrixWorld(true);
+  for(const p of pairs){const delta=wq(p.b).multiply(p.sr.clone().invert());const q=align.clone().multiply(delta).multiply(inv).multiply(p.tr);if(p.n.parent)q.premultiply(wq(p.n.parent).invert());q.normalize();if(!Number.isFinite(q.x+q.y+q.z+q.w))throw Error('Invalid quaternion');p.n.quaternion.copy(q);p.n.updateWorldMatrix(false,true);p.values.push(...q.toArray())}
+ }
+ sm.stopAllAction();sm.uncacheRoot(obj);
+ const result=new T.AnimationClip(entry.label,clip.duration,pairs.map(p=>new T.QuaternionKeyframeTrack(p.n.name+'.quaternion',ts,p.values)));a.derived.set(ck,result);return result
+ }finally{a.orient.quaternion.copy(qOrient);a.orient.scale.copy(sOrient);saved();a.orient.updateWorldMatrix(true,true);}
+}
+function nativeClip(a,cat){return a.clips.get(cat)||[...a.clips.values()].find(c=>clipCategory(c.name)===cat)}
+async function obtain(a,cat,{specific=true}={}){
+ const nc=nativeClip(a,cat);if(nc&&(!specific||!$('clip').value||clipCategory($('clip').value)!==cat))return nc;
+ await ensurePack();
+ let pool=entries.filter(e=>clipCategory(e.label)===cat);
+ if(cat==='walk'||cat==='run'){const forward=pool.filter(e=>!/backwards|backward/.test(e.label));if(forward.length)pool=forward;}
+ if(specific&&$('clip').value){const e=pool.find(e=>e.label===$('clip').value);if(e){a.last[cat]=e.label;return retarget(a,e)}}
+ if(['idle','attack','death','block'].includes(cat)){const preferred=pool.filter(e=>$('two').checked?/two.hand/i.test(e.label):/shield|one.hand/i.test(e.label));if(preferred.length)pool=preferred}
+ if(!pool.length)throw Error('No approved '+cat+' clip in source pack');
+ const alt=pool.filter(e=>e.label!==a.last[cat]);if(alt.length)pool=alt;
+ const e=pool[Math.floor(Math.random()*pool.length)];a.last[cat]=e.label;return retarget(a,e)
+}
+function syncButtons(){for(const b of buttons)b.disabled=locked||!slots.fighter;$('cycle').disabled=locked||!slots.fighter||!slots.victim}
+function log(s){events.textContent=(events.textContent+'\n'+s).trim().split('\n').slice(-5).join('\n')}
+const audioFiles={step:['754784.mp3','754785.mp3','754786.mp3','754787.mp3'],clash:['334169.mp3','275159.mp3','729183.mp3'],hit:['209401.mp3','536258.mp3'],death:['607202.mp3','318321.mp3']};
+let context=null,decoded=new Map(),audioPromise=null,lastAudio={};
+async function preloadAudio(){
+ if(!$('sound').checked)return;try{context??=new (window.AudioContext||window.webkitAudioContext)();await context.resume()}catch(e){$('audioStatus').textContent='Audio unlock failed: '+e.message;return}
+ if(audioPromise)return audioPromise;if(decoded.size===Object.values(audioFiles).flat().length)return;
+ $('audioStatus').textContent='Decoding sounds…';
+ audioPromise=Promise.allSettled(Object.values(audioFiles).flat().filter(f=>!decoded.has(f)).map(async f=>{let error;for(const path of ['../sound-lav-v2-1/assets/','../sound-lab-v2-1/assets/'])try{const r=await fetch(path+f);if(!r.ok)throw Error('HTTP '+r.status);decoded.set(f,await context.decodeAudioData(await r.arrayBuffer()));return}catch(e){error=e}throw error})).then(()=>{$('audioStatus').textContent=decoded.size+'/'+Object.values(audioFiles).flat().length+' sounds decoded; '+(decoded.size===0?'check asset folder':'ready; unavailable cues stay silent')}).finally(()=>audioPromise=null);return audioPromise
+}
+function cue(kind,t){log(t.toFixed(2)+'s · '+kind);if(!$('sound').checked||!context||context.state!=='running')return;const files=(audioFiles[kind]||[]).filter(f=>decoded.has(f));const alt=files.filter(f=>f!==lastAudio[kind]);const pool=alt.length?alt:files;if(!pool.length)return;const f=pool[Math.floor(Math.random()*pool.length)];lastAudio[kind]=f;const source=context.createBufferSource(),gain=context.createGain();source.buffer=decoded.get(f);gain.gain.value=.65;source.connect(gain);gain.connect(context.destination);source.start()}
+function simpleTick(dt){const a=slots.fighter;if(!a||!playing)return;elapsed+=dt;if(a.action){const d=a.action.getClip().duration;fill.style.width=100*Math.min(1,elapsed/d)+'%';if(!['idle','walk','run'].includes(mode)&&elapsed>=d){playing=false;phase.textContent='Finished • '+a.state}}
+ if(mode==='attack'&&elapsed>=.4&&!a.cued){a.cued=true;cue('clash',.4)}
+ if(mode==='death'&&elapsed>=.2&&!a.cued){a.cued=true;cue('death',.2)}
+}
+async function single(cat){
+ stop();const my=token,a=slots.fighter;if(!a)return;locked=true;syncButtons();events.textContent='';phase.textContent='Preparing '+cat+'…';
+ try{if(['attack','hit','death'].includes(cat))await preloadAudio();const c=await obtain(a,cat);if(my!==token)return;resetActor(a);play(a,c,['idle','walk','run'].includes(cat));a.cued=false;mode=cat;elapsed=0;playing=true;phase.textContent='Playing '+c.name;setStatus(a.r.label+'\n'+(a.clips.has(c.name.toLowerCase())?'Native clip':'Approved-source retarget candidate')+' · '+c.duration.toFixed(2)+'s');}
+ catch(e){if(my===token){resetActor(a);phase.textContent='Motion unavailable';setStatus(e.message)}}finally{if(my===token){locked=false;syncButtons()}}
+}
+async function battle(){
+ stop();const my=token,a=slots.fighter,b=slots.victim;if(!a||!b)return;locked=true;syncButtons();events.textContent='';phase.textContent='Preparing battle clips & audio…';
+ try{await preloadAudio();const walk=await obtain(a,'walk',{specific:false}),attack=await obtain(a,'attack'),reaction=await obtain(b,$('fatal').checked?'death':'hit',{specific:false});if(my!==token)return;
+ resetActor(a);resetActor(b);play(a,walk,true);const stepTime=.75,hitTime=Math.min(.4,attack.duration),reactionTime=hitTime,attackEnd=Math.max(attack.duration,reactionTime+reaction.duration,reactionTime+.2,.4);
+ cycle={a,b,walk,attack,reaction,stepTime,hitTime,reactionTime,attackEnd,fatal:$('fatal').checked,stage:'approach',t:0,fired:new Set()};
+ phase.textContent='Approach';setStatus('Battle cycle · '+attack.name+'\nReaction · '+reaction.name);playing=true;
+ }catch(e){if(my===token){resetActor(a);resetActor(b);setStatus(e.message);phase.textContent='Battle unavailable — missing compatible clips'}}finally{if(my===token){locked=false;syncButtons()}}
+}
+function cycleTick(dt){const c=cycle;if(!c)return;c.t+=dt;const fire=(key,at,kind)=>{if(c.t>=at&&!c.fired.has(key)){c.fired.add(key);cue(kind,at)}};
+ if(c.stage==='approach'){c.a.parent.position.x=-1.6+Math.min(1,c.t/c.stepTime)*1.0;fire('step1',.14,'step');fire('step2',.52,'step');fill.style.width=(Math.min(1,c.t/c.stepTime)*22)+'%';if(c.t>=c.stepTime){c.stage='attack';c.t=0;c.fired.clear();play(c.a,c.attack);phase.textContent='Attack phase';}}
+ else if(c.stage==='attack'){
+  fire('clang',.4,'clash');
+  if(c.t>=c.reactionTime&&!c.fired.has('reaction')){c.fired.add('reaction');play(c.b,c.reaction);phase.textContent=c.fatal?'Defender death':'Defender hit';if(!c.fatal)cue('hit',c.reactionTime)}
+  if(c.fatal)fire('death',c.reactionTime+.2,'death');
+  fill.style.width=(22+Math.min(1,c.t/c.attackEnd)*60)+'%';if(c.t>=c.attackEnd){c.stage='return';c.t=0;c.fired.clear();play(c.a,c.walk,true);phase.textContent='Return';}}
+ else if(c.stage==='return'){c.a.parent.position.x=-.6-Math.min(1,c.t/c.stepTime);fire('step3',.14,'step');fire('step4',.52,'step');fill.style.width=(82+Math.min(1,c.t/c.stepTime)*18)+'%';if(c.t>=c.stepTime){resetActor(c.a);if(!c.fatal)resetActor(c.b);cycle=null;playing=false;phase.textContent='Battle complete'+(c.fatal?' · defender remains down':'');fill.style.width='100%'}}
+}
+const weaponFiles={sword:['15th_century_long_sword.glb',1.15,.18],axe:['axe_-_game_ready_asset.glb',1.15,.25],hammer:['boss_war_hammer.glb',1.28,.25],staff:['staff-pack-twisted-root-staff.glb',1.6,.47]};
+let grip=[0,0,0,0,0,0];
+function removeGear(){if(gear){gear.removeFromParent();gear=null}}
+async function equip(){
+ const a=slots.fighter,id=$('weapon').value,seq=++gearToken;removeGear();if(!a||id==='none')return;
+ if(a.r.fixed){$('weapon').value='none';$('gripStatus').textContent='This model has a fused sword; no extra weapon permitted.';return}
+ if(!a.bones.has('hand_r')){$('gripStatus').textContent='Right-hand bone missing';return}
+ try{const [file,len,anchor]=weaponFiles[id],g=await get('equipment-test-models/'+file);if(seq!==gearToken||a!==slots.fighter)return;
+  const mesh=clone(g.scene),b=new T.Box3().setFromObject(mesh),s=b.getSize(new T.Vector3()),long=s.x>=s.y&&s.x>=s.z?'x':s.z>s.y?'z':'y',pivot=new T.Group();pivot.add(mesh);
+  if(long==='x')mesh.rotation.z=Math.PI/2;if(long==='z')mesh.rotation.x=-Math.PI/2;
+  pivot.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(pivot),c=bb.getCenter(new T.Vector3()),h=bb.max.y-bb.min.y;if(h<.0001)throw Error('Invalid weapon geometry');mesh.position.sub(c);mesh.position.y+=h/2-h*anchor; pivot.scale.setScalar(len/h);gear=new T.Group();gear.add(pivot);scene.add(gear);$('gripStatus').textContent='Provisional grip: '+a.bones.get('hand_r').name+' · '+file+'. Use sliders to align.';updateGear()
+ }catch(e){$('gripStatus').textContent='Weapon unavailable: '+e.message}
+}
+function updateGear(){const a=slots.fighter;if(!a||!gear)return;const b=a.bones.get('hand_r');if(!b)return;const q=wq(b);gear.position.copy(wp(b)).add(new T.Vector3(...grip.slice(0,3)).applyQuaternion(q));gear.quaternion.copy(q).multiply(new T.Quaternion().setFromEuler(new T.Euler(...grip.slice(3).map(T.MathUtils.degToRad))));}
+const names=['X','Y','Z','Pitch','Yaw','Roll'];for(let i=0;i<6;i++){const label=document.createElement('label'),v=document.createElement('span'),slider=document.createElement('input');label.append(names[i]+' ',v);slider.type='range';slider.min=i<3?-.4:-180;slider.max=i<3?.4:180;slider.step=i<3?.005:1;slider.value=0;v.textContent='0';slider.id='grip'+i;slider.oninput=()=>{grip[i]=+slider.value;v.textContent=slider.value;updateGear()};$('gripSliders').append(label,slider)}
+$('gripReset').onclick=()=>{for(let i=0;i<6;i++){const s=$('grip'+i);s.value=0;s.oninput()}};
+$('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V1',model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,clip:a?.state,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+$('fighter').onchange=$('victim').onchange=loadBoth;$('variant').onchange=()=>slots.fighter&&applyVariant(slots.fighter,$('variant').value);
+$('height').oninput=()=>{const a=slots.fighter;if(!a)return;a.targetH=+$('height').value;a.orient.scale.setScalar(a.targetH/a.baseH);$('heightLabel').textContent=a.targetH.toFixed(2)+' m';floorActor(a,true)};
+$('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';
+$('reset').onclick=()=>{stop();for(const a of Object.values(slots))resetActor(a);phase.textContent='Reset';events.textContent=''};$('stop').onclick=()=>{stop();for(const a of Object.values(slots))resetActor(a)};$('camera').onclick=()=>{side=!side;camera()};$('cycle').onclick=battle;
+for(const b of buttons)b.onclick=()=>single(b.dataset.motion);
+$('loadSource').onclick=()=>ensurePack().catch(e=>setStatus(e.message));$('sourceFile').onchange=()=>{const f=$('sourceFile').files[0];if(f)ensurePack(f).catch(e=>setStatus(e.message))};
+$('weapon').onchange=equip;$('audio').onclick=preloadAudio;$('ground').onchange=()=>{for(const a of Object.values(slots))floorActor(a,true)};
+let sample=0;
+renderer.setAnimationLoop(()=>{const real=clock.getDelta(),raw=Math.min(real,.06),dt=raw*(+$('speed').value);frames++;clockFrames+=real;if(clockFrames>=1){fps=Math.round(frames/clockFrames);frames=0;clockFrames=0}if(!locked){for(const a of Object.values(slots))if(a?.action)a.mixer.update(dt);if(cycle)cycleTick(dt);else simpleTick(dt);sample+=raw;if(sample>=.065){sample=0;for(const a of Object.values(slots))if(a)floorActor(a);$('stats').textContent=fps+' FPS · '+(slots.fighter?slots.fighter.bones.size+' mapped joints':'loading');}}updateGear();controls.update();renderer.render(scene,cam)});
+syncButtons();loadBoth();

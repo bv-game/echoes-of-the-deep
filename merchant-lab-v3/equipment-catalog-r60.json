@@ -1,0 +1,595 @@
+{
+  "starterBarb": {
+    "name": "Iron Short Sword",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 3,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "15th_century_long_sword.glb"
+  },
+  "starterSword": {
+    "name": "Iron Short Sword",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "15th_century_long_sword.glb"
+  },
+  "starterShield": {
+    "name": "Militia Shield",
+    "rarity": "Common",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26medievalshield.glb"
+  },
+  "starterStaff": {
+    "name": "Apprentice Staff",
+    "rarity": "Common",
+    "kind": "weapon",
+    "wizard": true,
+    "attack": 1,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": null
+  },
+  "potion": {
+    "name": "Health potion",
+    "rarity": "Common",
+    "kind": "potion",
+    "all": true,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "magic_potion_vial.glb",
+    "effect": "Restores 3 HP · stacks up to three per backpack slot."
+  },
+  "sword": {
+    "name": "Blackfell’s Sword",
+    "rarity": "Rare",
+    "kind": "weapon",
+    "attack": 3,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "absolute_shadow_sword.glb"
+  },
+  "shield": {
+    "name": "Ancient Roundshield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "ancient_viking_shield.glb"
+  },
+  "robe": {
+    "name": "Malachar’s Mantle",
+    "rarity": "Epic",
+    "kind": "armour",
+    "wizard": true,
+    "defence": 1,
+    "attackBonus": 0,
+    "file": null
+  },
+  "ring": {
+    "name": "Ring of Fortune",
+    "rarity": "Legendary",
+    "kind": "accessory",
+    "all": true,
+    "effect": "Uncovers an extra 25 gold in every gold-bearing treasure cache collected by its living wearer. Does not reveal mandatory secrets or keys.",
+    "lore": "A sun-emblazoned ring kept by Captain Blackfell. Its warmth draws the wearer towards coin concealed beneath ordinary spoils.",
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "ring-fortune.glb"
+  },
+  "key": {
+    "name": "Golden Ornate Key",
+    "kind": "key",
+    "all": true,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "golden_ornate_key.glb"
+  },
+  "ironSword": {
+    "name": "Froststeel",
+    "rarity": "Rare",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "sword.glb"
+  },
+  "verdantEdge": {
+    "name": "Verdant Edge",
+    "rarity": "Rare",
+    "kind": "weapon",
+    "attack": 3,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "emerald_sword.glb"
+  },
+  "steelBroadsword": {
+    "name": "Runeforged Broadsword",
+    "rarity": "Rare",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "stylized_sword.glb"
+  },
+  "copperShield": {
+    "name": "Copper Shield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-coppershield.glb"
+  },
+  "vikingShield": {
+    "name": "Northland Roundshield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-vikingshield.glb"
+  },
+  "nightreaver": {
+    "name": "Nightreaver",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "death_goddess_blade.glb"
+  },
+  "dragonfire": {
+    "name": "Dragonfire",
+    "rarity": "Epic",
+    "kind": "weapon",
+    "attack": 3,
+    "attackBonus": 3,
+    "defence": 0,
+    "file": "dragon_spirit_sword.glb"
+  },
+  "steelSword": {
+    "name": "Azurebrand",
+    "rarity": "Epic",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 3,
+    "defence": 0,
+    "file": "sword (1).glb"
+  },
+  "exileSword": {
+    "name": "Exile Sword",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "exile_sword.glb"
+  },
+  "brotherhoodShield": {
+    "name": "Brotherhood’s Shield",
+    "rarity": "Legendary",
+    "kind": "shield",
+    "defence": 2,
+    "attackBonus": 0,
+    "file": "shield-brotherhoodshield.glb"
+  },
+  "vikingShield2": {
+    "name": "Raider’s Roundshield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-vikingshield2.glb"
+  },
+  "twoIronLongsword": {
+    "name": "Iron Longsword",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 3,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "15th_century_long_sword.glb"
+  },
+  "twoEarthsplitter": {
+    "name": "Earthsplitter",
+    "rarity": "Legendary",
+    "kind": "weapon",
+    "attack": 4,
+    "two": true,
+    "heavy": true,
+    "attackBonus": 5,
+    "defence": 1,
+    "file": "boss_war_hammer.glb"
+  },
+  "twoGravecleaver": {
+    "name": "Gravecleaver",
+    "rarity": "Legendary",
+    "kind": "weapon",
+    "attack": 4,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 5,
+    "defence": 1,
+    "file": "dark_great_sword_1.glb"
+  },
+  "twoDwarfWarriorBattleAxe": {
+    "name": "Flintbeard Battle Axe",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 3,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "dwarf_warrior_battle_axe.glb"
+  },
+  "twoEnochsHammer": {
+    "name": "Enoch’s Hammer",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 3,
+    "two": true,
+    "heavy": true,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "enochs_hammer.glb"
+  },
+  "twoOathbreaker": {
+    "name": "Oathbreaker",
+    "rarity": "Legendary",
+    "kind": "weapon",
+    "attack": 4,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 5,
+    "defence": 1,
+    "file": "runeblade_of_baron_rivendare.glb"
+  },
+  "twoStoneboundHammer": {
+    "name": "Stonebound Hammer",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 3,
+    "two": true,
+    "heavy": true,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "stonebound_hammer.glb"
+  },
+  "twoSilverbane": {
+    "name": "Silverbane",
+    "rarity": "Legendary",
+    "kind": "weapon",
+    "attack": 4,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 5,
+    "defence": 1,
+    "file": "stylized_rune_sword.glb"
+  },
+  "twoHighlandClaymore": {
+    "name": "Highland Claymore",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 3,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "claymore-single.glb"
+  },
+  "twoStormcleaver": {
+    "name": "Stormcleaver",
+    "rarity": "Epic",
+    "kind": "weapon",
+    "attack": 3,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 4,
+    "defence": 0,
+    "file": "thunder_sword.glb"
+  },
+  "twoKingsbane": {
+    "name": "Kingsbane",
+    "rarity": "Legendary",
+    "kind": "weapon",
+    "attack": 4,
+    "two": true,
+    "heavy": false,
+    "attackBonus": 5,
+    "defence": 1,
+    "file": "umbral_ff7rebirth.glb"
+  },
+  "batch26FantasyShield1": {
+    "name": "Runeward Shield",
+    "rarity": "Rare",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26fantasyshield1.glb"
+  },
+  "batch26ShieldofAshenreach": {
+    "name": "Shield of Ashenreach",
+    "rarity": "Legendary",
+    "kind": "shield",
+    "defence": 2,
+    "attackBonus": 0,
+    "file": "shield-batch26shieldofashenreach.glb"
+  },
+  "batch26LowPolyAssassinSword": {
+    "name": "Silent Edge",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "low_poly_assassin_sword.glb"
+  },
+  "batch26Emberblade": {
+    "name": "Emberblade",
+    "rarity": "Epic",
+    "kind": "weapon",
+    "attack": 3,
+    "attackBonus": 3,
+    "defence": 0,
+    "file": "magma_sword.glb"
+  },
+  "batch26MedievalShield1": {
+    "name": "Medieval Roundshield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26medievalshield1.glb"
+  },
+  "batch26MedievalShield2": {
+    "name": "Medieval Guard Shield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26medievalshield2.glb"
+  },
+  "batch26MedievalShield3": {
+    "name": "Medieval Knight Shield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26medievalshield3.glb"
+  },
+  "batch26MedievalShield": {
+    "name": "Militia Guard Shield",
+    "rarity": "Common",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26medievalshield.glb"
+  },
+  "batch26SentaiSword": {
+    "name": "Crimson Edge",
+    "rarity": "Rare",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 2,
+    "defence": 0,
+    "file": "sentai_sword.glb"
+  },
+  "batch26Shield3DModel": {
+    "name": "Ironbound Shield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26shield3dmodel.glb"
+  },
+  "batch26Tideblade": {
+    "name": "Tideblade",
+    "rarity": "Epic",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 3,
+    "defence": 0,
+    "file": "tidalripple_blade.glb"
+  },
+  "batch26VikingsShield2017OldVersion": {
+    "name": "Northwatch Shield",
+    "rarity": "Uncommon",
+    "kind": "shield",
+    "defence": 1,
+    "attackBonus": 0,
+    "file": "shield-batch26vikingsshield2017oldversion.glb"
+  },
+  "batch26WeaponSacredTreasureLostvayne": {
+    "name": "Hollowfang",
+    "rarity": "Epic",
+    "kind": "weapon",
+    "attack": 2,
+    "attackBonus": 3,
+    "defence": 0,
+    "file": "weapon_-_sacred_treasure_-_lostvayne.glb"
+  },
+  "batch27ironAxe": {
+    "name": "Iron Axe",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "heavy": false,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "axe (1).glb"
+  },
+  "batch27woodAxe": {
+    "name": "Woodcutter’s Axe",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "heavy": false,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "axe_-_game_ready_asset.glb"
+  },
+  "batch27warriorAxe": {
+    "name": "Warrior Axe",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "heavy": false,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "pbr_warior_axe.glb"
+  },
+  "batch27ironMace": {
+    "name": "Iron Mace",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "heavy": true,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "mace2.glb"
+  },
+  "batch27bhuj": {
+    "name": "Hookfang",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 1,
+    "heavy": false,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "indian_bhuj_knife.glb"
+  },
+  "batch27kama": {
+    "name": "Crescent Fang",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 1,
+    "heavy": false,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "kama_dagger.glb"
+  },
+  "batch27twinpoint": {
+    "name": "Twinpoint",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 1,
+    "heavy": false,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "sai-single.glb"
+  },
+  "batch27quickfang": {
+    "name": "Quickfang",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 1,
+    "heavy": false,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "dagger-small.glb"
+  },
+  "batch27broadfang": {
+    "name": "Broadfang",
+    "rarity": "Common",
+    "kind": "weapon",
+    "attack": 1,
+    "heavy": false,
+    "attackBonus": 0,
+    "defence": 0,
+    "file": "dagger-wide.glb"
+  },
+  "batch27ironSpear": {
+    "name": "Iron Spear",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "heavy": false,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "spear.glb",
+    "excluded": true
+  },
+  "batch27ornateSpear": {
+    "name": "Gilded Spear",
+    "rarity": "Uncommon",
+    "kind": "weapon",
+    "attack": 2,
+    "heavy": false,
+    "attackBonus": 1,
+    "defence": 0,
+    "file": "double_edged_ornamental_spear.glb",
+    "excluded": true
+  },
+  "spell:Runeblast": {
+    "name": "Runeblast",
+    "file": "r33-arcane-entity.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Common"
+  },
+  "spell:Frostbind": {
+    "name": "Frostbind",
+    "file": "r43-frost-ring.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Common"
+  },
+  "spell:Lifeweave": {
+    "name": "Lifeweave",
+    "file": "r33-recall-helix.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Common"
+  },
+  "spell:Ward of Light": {
+    "name": "Ward of Light",
+    "file": "r33-ground-rune.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Rare",
+    "effect": "+1 defence ward · 2 uses per quest"
+  },
+  "spell:Infernal Breath": {
+    "name": "Infernal Breath",
+    "file": "r33-searing-bolt.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Rare",
+    "effect": "3 attack dice · range 3 · 2 uses per quest"
+  },
+  "spell:Stormweave": {
+    "name": "Stormweave",
+    "file": "r33-wind-effect.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Rare",
+    "effect": "3 attack dice · range 3 · 2 uses per quest"
+  },
+  "spell:Shadowstep": {
+    "name": "Shadowstep",
+    "file": "r33-rift-tear.glb",
+    "kind": "spell",
+    "wizard": true,
+    "rarity": "Rare"
+  },
+  "starterArmour": {
+    "name": "Basic Armour",
+    "kind": "armour",
+    "rarity": "Common",
+    "defence": 0
+  },
+  "starterRobes": {
+    "name": "Basic Robes",
+    "kind": "armour",
+    "rarity": "Common",
+    "wizard": true,
+    "defence": 0
+  }
+}

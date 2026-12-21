@@ -13,8 +13,8 @@ const roster={
  malrik:{label:'Malrik the Restless · Q3',url:'enemy-models/malrik-candidate.glb',h:2.10,rig:'malrik'},
  sentinel:{label:'Arcane Sentinel · Q4',url:'enemy-models/arcane-sentinel-candidate.glb',h:2.05,rig:'reversedMixamo',fixed:true},
  guardian:{label:'Stone Guardian · Q9',url:'enemy-models/stone-guardian.glb',h:1.90,rig:'reversedMixamo'},
- firstborn:{label:'Firstborn of Stone · Q9',url:'enemy-models/firstborn-of-stone.glb',h:2.45,rig:'reversedMixamo'},
- skeleton:{label:'Skeleton · approved existing',url:root+'skeleton-mobile.glb',h:1.8,rig:'skeleton',yaw:0},
+ firstborn:{label:'Firstborn of Stone · Q9',url:'enemy-models/firstborn-of-stone.glb',h:2.45,rig:'reversedMixamo',cape:true},
+ skeleton:{label:'Skeleton · approved existing',url:root+'skeleton-mobile.glb',h:1.8,rig:'skeleton',yaw:0,extraReach:.5},
 };
 for(const id of ['fighter','victim'])for(const [k,r] of Object.entries(roster))$(id).add(new Option(r.label,k));
 $('fighter').value='aldric';$('victim').value='guardian';
@@ -59,10 +59,31 @@ function contactProfile(a){
  const semantic=new Map([...a.bones].map(([k,b])=>[b,k]));
  const nearest=b=>{while(b){if(semantic.has(b))return semantic.get(b);b=b.parent}return ''};
  const profile={body:[],left:[],right:[]};
+ a.parent.updateMatrixWorld(true);
+ const cape=a.r.cape||a.id==='firstborn-of-stone'||a.id==='firstborn';
+ const hip=a.bones.get('pelvis'),head=a.bones.get('head');
+ const forward=new T.Vector3(0,0,1).applyQuaternion(wq(a.orient));forward.y=0;forward.normalize();
+ const right=new T.Vector3(1,0,0).applyQuaternion(wq(a.orient));right.y=0;right.normalize();
+ const origin=hip?wp(hip):new T.Vector3();
+ const height=hip&&head?Math.abs(wp(head).y-origin.y):.46;
+ const trunk=[...['pelvis','spine1','spine2','spine3','neck','head'].map(k=>a.bones.get(k)).filter(Boolean)].map(wp);
+ const legs=['l','r'].map(side=>['thigh','calf','foot','toe'].map(k=>a.bones.get(k+'_'+side)).filter(Boolean).map(wp));
+ const lerpDepth=(chain,v)=>{let best=Infinity,depth=0;for(let i=1;i<chain.length;i++){const x=chain[i-1],y=chain[i];const k=Math.min(1,Math.max(0,(v.y-x.y)/(y.y-x.y||.00001))),q=x.clone().lerp(y,k);const d=Math.abs(v.y-q.y)+Math.abs(v.clone().sub(q).dot(right))*.35;if(d<best){best=d;depth=v.clone().sub(q).dot(forward)}}return depth};
+ const capeVertex=(m,i,classes,skinIndex,skinWeight)=>{
+  if(!cape)return false;
+  m.getVertexPosition(i,point);const v=point.clone().applyMatrix4(m.matrixWorld);
+  // Cape is fused with the armour in one skinned primitive. Detect trailing vertices behind the
+  // anatomical torso/leg axes at bind pose, even if they were weighted to spine or legs.
+  const torso= v.y>=origin.y-.05*height;
+  const chain=torso?trunk:legs[v.clone().sub(origin).dot(right)>=0?0:1];
+  const d=lerpDepth(chain,v);
+  const rearLimit=torso?.43*height:.37*height;
+  return d < -rearLimit;
+ };
  a.model.traverse(m=>{
   if(!m.isSkinnedMesh)return;
   // Aldric's long cape and helmet plume are clothing, not load-bearing anatomy.
-  if(a.r.rig==='aldric'&&(/^(Object_10|Object_12)$/.test(m.name)||/cloth|cape|plume/i.test([m.name,...(Array.isArray(m.material)?m.material:[m.material]).map(v=>v?.name||'')].join(' '))))return;
+  if((a.r.rig==='aldric'&&/^(Object_10|Object_12)$/.test(m.name))||/cloth|cape|plume/i.test([m.name,...(Array.isArray(m.material)?m.material:[m.material]).map(v=>v?.name||'')].join(' ')))return;
   const {position,skinIndex,skinWeight}=m.geometry.attributes;if(!position||!skinIndex||!skinWeight)return;
   const classes=m.skeleton.bones.map(nearest);
   const indices={body:[],left:[],right:[]};
@@ -73,9 +94,10 @@ function contactProfile(a){
     if(/^(pelvis|spine[123]|neck|head|thigh_|calf_|foot_|toe_)/.test(k)||(!a.r.fixed&&/^(clavicle_|upperarm_|lowerarm_)/.test(k)))body+=w;
     if(/^(foot|toe)_l$/.test(k))left+=w;if(/^(foot|toe)_r$/.test(k))right+=w;
    }
-   if(body>=.6)indices.body.push(i);
-   if(left>=.55)indices.left.push(i);
-   if(right>=.55)indices.right.push(i);
+   const excluded=(body>=.6||left>=.55||right>=.55)&&capeVertex(m,i,classes,skinIndex,skinWeight);
+   if(!excluded&&body>=.6)indices.body.push(i);
+   if(!excluded&&left>=.55)indices.left.push(i);
+   if(!excluded&&right>=.55)indices.right.push(i);
   }
   for(const k of Object.keys(indices))if(indices[k].length){
    const full=indices[k],cap=k==='body'?1150:280,step=Math.max(1,Math.ceil(full.length/cap));
@@ -215,7 +237,7 @@ async function obtain(a,cat,{specific=true}={}){
  let pool=entries.filter(e=>clipCategory(e.label)===cat);
  if(cat==='walk'||cat==='run'){const forward=pool.filter(e=>!/backwards|backward/.test(e.label));if(forward.length)pool=forward;}
  if(specific&&$('clip').value){const e=pool.find(e=>e.label===$('clip').value);if(e){a.last[cat]=e.label;return retarget(a,e)}}
- if(a.id==='aldric'&&cat==='death'){const safe=pool.filter(e=>e.label==='warrior-sword-and-shield-death');if(safe.length)pool=safe;}
+ 
  if(cat==='attack'&&$('attackStyle').value!=='all'){const preferred=pool.filter(e=>$('attackStyle').value==='two'?/two.hand/i.test(e.label):/shield|one.hand/i.test(e.label));if(preferred.length)pool=preferred}
  if(!pool.length)throw Error('No approved '+cat+' clip in source pack');
  const e=drawShuffled(pool,a.last[cat],a.bags??=new Map(),cat);a.last[cat]=e.label;return retarget(a,e)
@@ -243,38 +265,60 @@ async function single(cat){
 async function battle(){
  stop();const my=token,a=slots.fighter,b=slots.victim;if(!a||!b)return;locked=true;syncButtons();events.textContent='';phase.textContent='Preparing battle clips & audio…';
  try{await preloadAudio();const fatal=$('fatal').checked,kind=fatal?'death':$('defenderReaction').value;const walk=await obtain(a,'walk',{specific:false}),attack=await obtain(a,'attack'),reaction=await obtain(b,kind,{specific:false});if(my!==token)return;
- resetActor(a);resetActor(b);play(a,walk,true);const stepTime=.6,hitTime=Math.min(+$('contactTime').value,attack.duration*.92),reactionTime=kind==='block'?Math.max(0,hitTime-.10):hitTime,attackEnd=Math.max(attack.duration,reactionTime+reaction.duration,reactionTime+.2,hitTime);
- cycle={a,b,walk,attack,reaction,stepTime,hitTime,reactionTime,attackEnd,fatal,kind,stage:'approach',t:0,fired:new Set()};
+ resetActor(a);resetActor(b);play(a,walk,true);const approachDistance=1+(a.r.extraReach||0),stepTime=.6*approachDistance,hitTime=Math.min(+$('contactTime').value,attack.duration*.92),reactionTime=kind==='block'?Math.max(0,hitTime-.10):hitTime,attackEnd=Math.max(attack.duration,reactionTime+reaction.duration,reactionTime+.2,hitTime);
+ cycle={a,b,walk,attack,reaction,approachDistance,stepTime,hitTime,reactionTime,attackEnd,fatal,kind,stage:'approach',t:0,fired:new Set()};
  phase.textContent='Approach';setStatus('Battle cycle · '+attack.name+'\nReaction · '+reaction.name);playing=true;
  }catch(e){if(my===token){resetActor(a);resetActor(b);setStatus(e.message);phase.textContent='Battle unavailable — missing compatible clips'}}finally{if(my===token){locked=false;syncButtons()}}
 }
 function cycleTick(dt){const c=cycle;if(!c)return;c.t+=dt;const fire=(key,at,kind)=>{if(c.t>=at&&!c.fired.has(key)){c.fired.add(key);cue(kind,at)}};
- if(c.stage==='approach'){c.a.parent.position.x=-1.6+Math.min(1,c.t/c.stepTime)*1.0;fire('step1',.11,'step');fire('step2',.42,'step');fill.style.width=(Math.min(1,c.t/c.stepTime)*22)+'%';if(c.t>=c.stepTime){c.stage='attack';c.t=0;c.fired.clear();play(c.a,c.attack);phase.textContent='Attack phase';}}
+ if(c.stage==='approach'){c.a.parent.position.x=-1.6+Math.min(1,c.t/c.stepTime)*c.approachDistance;fire('step1',.11,'step');fire('step2',.42,'step');if(c.approachDistance>1)fire('halfStep',.72,'step');fill.style.width=(Math.min(1,c.t/c.stepTime)*22)+'%';if(c.t>=c.stepTime){c.stage='attack';c.t=0;c.fired.clear();play(c.a,c.attack);phase.textContent='Attack phase';}}
  else if(c.stage==='attack'){
   fire('clang',c.hitTime,'clash');
   if(c.t>=c.reactionTime&&!c.fired.has('reaction')){c.fired.add('reaction');play(c.b,c.reaction);phase.textContent=c.fatal?'Defender death':c.kind==='block'?'Defender block':'Defender hit';if(c.kind==='hit')cue('hit',c.reactionTime)}
   if(c.fatal)fire('death',c.reactionTime+.2,'death');
   fill.style.width=(22+Math.min(1,c.t/c.attackEnd)*60)+'%';if(c.t>=c.attackEnd){c.stage='return';c.t=0;c.fired.clear();play(c.a,c.walk,true);phase.textContent='Return';}}
- else if(c.stage==='return'){c.a.parent.position.x=-.6-Math.min(1,c.t/c.stepTime);fire('step3',.11,'step');fire('step4',.42,'step');fill.style.width=(82+Math.min(1,c.t/c.stepTime)*18)+'%';if(c.t>=c.stepTime){resetActor(c.a);if(!c.fatal)resetActor(c.b);cycle=null;playing=false;phase.textContent='Battle complete'+(c.fatal?' · defender remains down':'');fill.style.width='100%'}}
+ else if(c.stage==='return'){c.a.parent.position.x=-1.6+c.approachDistance*(1-Math.min(1,c.t/c.stepTime));fire('step3',.11,'step');fire('step4',.42,'step');if(c.approachDistance>1)fire('halfStepReturn',.72,'step');fill.style.width=(82+Math.min(1,c.t/c.stepTime)*18)+'%';if(c.t>=c.stepTime){resetActor(c.a);if(!c.fatal)resetActor(c.b);cycle=null;playing=false;phase.textContent='Battle complete'+(c.fatal?' · defender remains down':'');fill.style.width='100%'}}
 }
 const weaponFiles={sword:['15th_century_long_sword.glb',1.15,.18],axe:['axe_-_game_ready_asset.glb',1.15,.25],hammer:['boss_war_hammer.glb',1.28,.25],staff:['staff-pack-twisted-root-staff.glb',1.6,.47]};
-let grip=[0,0,0,0,0,0];
-function removeGear(){if(gear){gear.removeFromParent();gear=null}}
-async function equip(){
- const a=slots.fighter,id=$('weapon').value,seq=++gearToken;removeGear();if(!a||id==='none')return;
- if(a.r.fixed){$('weapon').value='none';$('gripStatus').textContent='This model has a fused sword; no extra weapon permitted.';return}
- if(!a.bones.has('hand_r')){$('gripStatus').textContent='Right-hand bone missing';return}
- try{const [file,len,anchor]=weaponFiles[id],g=await get('equipment-test-models/'+file);if(seq!==gearToken||a!==slots.fighter)return;
-  const mesh=clone(g.scene),b=new T.Box3().setFromObject(mesh),s=b.getSize(new T.Vector3()),long=s.x>=s.y&&s.x>=s.z?'x':s.z>s.y?'z':'y',pivot=new T.Group();pivot.add(mesh);
-  if(long==='x')mesh.rotation.z=Math.PI/2;if(long==='z')mesh.rotation.x=-Math.PI/2;
-  pivot.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(pivot),c=bb.getCenter(new T.Vector3()),h=bb.max.y-bb.min.y;if(h<.0001)throw Error('Invalid weapon geometry');mesh.position.sub(c);mesh.position.y+=h/2-h*anchor; pivot.scale.setScalar(len/h);gear=new T.Group();gear.add(pivot);scene.add(gear);$('gripStatus').textContent='Provisional grip: '+a.bones.get('hand_r').name+' · '+file+'. Use sliders to align.';updateGear()
- }catch(e){$('gripStatus').textContent='Weapon unavailable: '+e.message}
-}
-function updateGear(){const a=slots.fighter;if(!a||!gear)return;const b=a.bones.get('hand_r');if(!b)return;const q=wq(b);gear.position.copy(wp(b)).add(new T.Vector3(...grip.slice(0,3)).applyQuaternion(q));gear.quaternion.copy(q).multiply(new T.Quaternion().setFromEuler(new T.Euler(...grip.slice(3).map(T.MathUtils.degToRad))));}
-const names=['X','Y','Z','Pitch','Yaw','Roll'];for(let i=0;i<6;i++){const label=document.createElement('label'),v=document.createElement('span'),slider=document.createElement('input');label.append(names[i]+' ',v);slider.type='range';slider.min=i<3?-.4:-180;slider.max=i<3?.4:180;slider.step=i<3?.005:1;slider.value=0;v.textContent='0';slider.id='grip'+i;slider.oninput=()=>{grip[i]=+slider.value;v.textContent=slider.value;updateGear()};$('gripSliders').append(label,slider)}
-$('gripReset').onclick=()=>{for(let i=0;i<6;i++){const s=$('grip'+i);s.value=0;s.oninput()}};
-$('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V3',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
-$('fighter').onchange=$('victim').onchange=loadBoth;$('variant').onchange=()=>slots.fighter&&applyVariant(slots.fighter,$('variant').value);
+ // Local wrist axes measured on each actual GLB. Offsets are in rest metres, not bone units.
+ const gripProfiles={
+  aldric:{p:[.001,.075,.025],axis:[1,0,0],palm:[0,1,0]},
+  malrik:{p:[.025,.080,.005],axis:[0,0,1],palm:[0,1,0]},
+  guardian:{p:[.030,.110,.007],axis:[0,0,-1],palm:[0,1,0]},
+  firstborn:{p:[.016,.105,.016],axis:[0,0,-1],palm:[0,1,0]},
+  skeleton:{p:[-.034,-.020,.075],axis:[0,-1,0],palm:[0,0,1]}
+ };
+ function baseGrip(a){
+  const p=gripProfiles[a.id]||{p:[0,.075,0],axis:[0,1,0],palm:[0,0,1]};
+  const y=new T.Vector3(...p.axis).normalize(),x=new T.Vector3(...p.palm).normalize();
+  x.addScaledVector(y,-x.dot(y)).normalize();const z=new T.Vector3().crossVectors(x,y).normalize();
+  return {offset:new T.Vector3(...p.p).multiplyScalar(a.orient.scale.x),rotation:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))};
+ }
+ let grip=[0,0,0,0,0,0],gearBase=null,gearId=null,gripStorageKey=null;
+ function removeGear(){if(gear){gear.removeFromParent();gear=null;}gearBase=null;gearId=null;gripStorageKey=null;}
+ function setGripValues(v){grip=v.slice();for(let i=0;i<6;i++){const s=$('grip'+i);if(s){s.value=v[i];$('gripValue'+i).textContent=String(v[i]);}}updateGear();}
+ function rememberGrip(){try{if(gripStorageKey)localStorage.setItem(gripStorageKey,JSON.stringify(grip));}catch{}}
+ async function equip(){
+  const a=slots.fighter,id=$('weapon').value,seq=++gearToken;removeGear();if(!a||id==='none')return;
+  if(a.r.fixed){$('weapon').value='none';$('gripStatus').textContent='This model has a fused sword; no extra weapon permitted.';return}
+  if(!a.bones.has('hand_r')){$('gripStatus').textContent='Right-hand bone missing';return}
+  try{const [file,len,anchor]=weaponFiles[id],g=await get('equipment-test-models/'+file);if(seq!==gearToken||a!==slots.fighter)return;
+   const mesh=clone(g.scene),b=new T.Box3().setFromObject(mesh,true),s=b.getSize(new T.Vector3()),long=s.x>=s.y&&s.x>=s.z?'x':s.z>s.y?'z':'y',axisGroup=new T.Group(),pivot=new T.Group();axisGroup.add(mesh);pivot.add(axisGroup);
+   if(long==='x')axisGroup.rotation.z=Math.PI/2;if(long==='z')axisGroup.rotation.x=-Math.PI/2;
+   pivot.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(axisGroup,true),c=bb.getCenter(new T.Vector3()),h=bb.max.y-bb.min.y;if(h<.0001)throw Error('Invalid weapon geometry');
+   // Center the actual handle location, not the entire weapon, in the palm.
+   axisGroup.position.sub(c);axisGroup.position.y+=h/2-h*anchor;pivot.scale.setScalar(len/h);
+   gear=new T.Group();gear.add(pivot);scene.add(gear);gearId=id;gearBase=baseGrip(a);gripStorageKey='echoes-enemy-grip-v4:'+a.id+':'+id;
+   let saved=null;try{saved=JSON.parse(localStorage.getItem(gripStorageKey)||'null')}catch{};if(!Array.isArray(saved)||saved.length!==6||!saved.every(Number.isFinite))saved=[0,0,0,0,0,0];setGripValues(saved);
+   $('gripStatus').textContent='Calibrated palm grip · '+a.bones.get('hand_r').name+'. Fine adjustments are saved per model and weapon.';updateGear()
+  }catch(e){$('gripStatus').textContent='Weapon unavailable: '+e.message}
+ }
+ function updateGear(){const a=slots.fighter;if(!a||!gear||!gearBase)return;const b=a.bones.get('hand_r');if(!b)return;const q=wq(b),base=baseGrip(a);gear.position.copy(wp(b)).add(base.offset.add(new T.Vector3(...grip.slice(0,3))).applyQuaternion(q));gear.quaternion.copy(q).multiply(base.rotation).multiply(new T.Quaternion().setFromEuler(new T.Euler(...grip.slice(3).map(T.MathUtils.degToRad))));}
+ const names=['X','Y','Z','Pitch','Yaw','Roll'];for(let i=0;i<6;i++){const label=document.createElement('label'),v=document.createElement('span'),slider=document.createElement('input');label.append(names[i]+' ',v);slider.type='range';slider.min=i<3?-.4:-180;slider.max=i<3?.4:180;slider.step=i<3?.005:1;slider.value=0;v.id='gripValue'+i;v.textContent='0';slider.id='grip'+i;slider.oninput=()=>{grip[i]=+slider.value;v.textContent=slider.value;updateGear();rememberGrip()};$('gripSliders').append(label,slider)}
+ $('gripReset').onclick=()=>{setGripValues([0,0,0,0,0,0]);rememberGrip()};
+ $('gripFlip').onclick=()=>{const v=grip.slice();v[3]=v[3]>=0?v[3]-180:v[3]+180;setGripValues(v);rememberGrip()};
+ $('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V4',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,gripProfile:a?gripProfiles[a.id]:null,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+ $('fighter').onchange=$('victim').onchange=loadBoth;$('variant').onchange=()=>slots.fighter&&applyVariant(slots.fighter,$('variant').value);
 $('height').oninput=()=>{const a=slots.fighter;if(!a)return;a.groundSettled=false;a.targetH=+$('height').value;a.orient.scale.setScalar(a.targetH/a.baseH);$('heightLabel').textContent=a.targetH.toFixed(2)+' m';floorActor(a,true)};
 $('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';$('contactTime').oninput=()=>$('contactLabel').textContent=(+$('contactTime').value).toFixed(2)+'s';
 $('reset').onclick=()=>{stop();for(const a of Object.values(slots))resetActor(a);phase.textContent='Reset';events.textContent=''};$('stop').onclick=()=>{stop();for(const a of Object.values(slots))resetActor(a)};$('camera').onclick=()=>{side=!side;camera()};$('cycle').onclick=battle;

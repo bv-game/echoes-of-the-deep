@@ -279,7 +279,26 @@ function cycleTick(dt){const c=cycle;if(!c)return;c.t+=dt;const fire=(key,at,kin
   fill.style.width=(22+Math.min(1,c.t/c.attackEnd)*60)+'%';if(c.t>=c.attackEnd){c.stage='return';c.t=0;c.fired.clear();play(c.a,c.walk,true);phase.textContent='Return';}}
  else if(c.stage==='return'){c.a.parent.position.x=-1.6+c.approachDistance*(1-Math.min(1,c.t/c.stepTime));fire('step3',.11,'step');fire('step4',.42,'step');if(c.approachDistance>1)fire('halfStepReturn',.72,'step');fill.style.width=(82+Math.min(1,c.t/c.stepTime)*18)+'%';if(c.t>=c.stepTime){resetActor(c.a);if(!c.fatal)resetActor(c.b);cycle=null;playing=false;phase.textContent='Battle complete'+(c.fatal?' · defender remains down':'');fill.style.width='100%'}}
 }
-const weaponFiles={sword:['15th_century_long_sword.glb',1.15,.18],axe:['axe_-_game_ready_asset.glb',1.15,.25],hammer:['boss_war_hammer.glb',1.28,.25],staff:['staff-pack-twisted-root-staff.glb',1.6,.47]};
+const weaponFiles={sword:['15th_century_long_sword.glb',1.15,.18],axe:['axe_-_game_ready_asset.glb',1.15,.33],hammer:['boss_war_hammer.glb',1.28,.30],staff:['staff-pack-twisted-root-staff.glb',1.6,.47]};
+// Geometry-measured shaft anchors for these specific assets, in fractions of
+// their original length from the bounding-box centre (X/Z) and bottom (Y).
+// The wide axe blade and hammer head skew the bounds far away from the grip.
+const shaftProfiles={
+ axe:{offsetX:.0003,offsetZ:.1716,axis:[0,1,-.05]},
+ hammer:{offsetX:.0008,offsetZ:.1390,axis:[0,1,-.74]}
+};
+function placeWeaponGrip(id,axisGroup,bb,h,anchor){
+ const c=bb.getCenter(new T.Vector3()),p=shaftProfiles[id];
+ if(!p){
+  // Preserve approved sword/staff transforms exactly as in V4.
+  axisGroup.position.sub(c);axisGroup.position.y+=h/2-h*anchor;return;
+ }
+ const contact=new T.Vector3(c.x+h*p.offsetX,bb.min.y+h*anchor,c.z+h*p.offsetZ);
+ const correction=new T.Quaternion().setFromUnitVectors(new T.Vector3(...p.axis).normalize(),new T.Vector3(0,1,0));
+ // Rotate about the measured grip, not the weapon's bounding-box centre.
+ axisGroup.quaternion.premultiply(correction);
+ axisGroup.position.copy(contact.applyQuaternion(correction).negate());
+}
  // Local wrist axes measured on each actual GLB. Offsets are in rest metres, not bone units.
  const gripProfiles={
   aldric:{p:[.001,.075,.025],axis:[1,0,0],palm:[0,1,0]},
@@ -307,8 +326,8 @@ const weaponFiles={sword:['15th_century_long_sword.glb',1.15,.18],axe:['axe_-_ga
    if(long==='x')axisGroup.rotation.z=Math.PI/2;if(long==='z')axisGroup.rotation.x=-Math.PI/2;
    pivot.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(axisGroup,true),c=bb.getCenter(new T.Vector3()),h=bb.max.y-bb.min.y;if(h<.0001)throw Error('Invalid weapon geometry');
    // Center the actual handle location, not the entire weapon, in the palm.
-   axisGroup.position.sub(c);axisGroup.position.y+=h/2-h*anchor;pivot.scale.setScalar(len/h);
-   gear=new T.Group();gear.add(pivot);scene.add(gear);gearId=id;gearBase=baseGrip(a);gripStorageKey='echoes-enemy-grip-v4:'+a.id+':'+id;
+   placeWeaponGrip(id,axisGroup,bb,h,anchor);pivot.scale.setScalar(len/h);
+   gear=new T.Group();gear.add(pivot);scene.add(gear);gearId=id;gearBase=baseGrip(a);gripStorageKey=(shaftProfiles[id]?'echoes-enemy-grip-v5:':'echoes-enemy-grip-v4:')+a.id+':'+id;
    let saved=null;try{saved=JSON.parse(localStorage.getItem(gripStorageKey)||'null')}catch{};if(!Array.isArray(saved)||saved.length!==6||!saved.every(Number.isFinite))saved=[0,0,0,0,0,0];setGripValues(saved);
    $('gripStatus').textContent='Calibrated palm grip · '+a.bones.get('hand_r').name+'. Fine adjustments are saved per model and weapon.';updateGear()
   }catch(e){$('gripStatus').textContent='Weapon unavailable: '+e.message}
@@ -317,7 +336,7 @@ const weaponFiles={sword:['15th_century_long_sword.glb',1.15,.18],axe:['axe_-_ga
  const names=['X','Y','Z','Pitch','Yaw','Roll'];for(let i=0;i<6;i++){const label=document.createElement('label'),v=document.createElement('span'),slider=document.createElement('input');label.append(names[i]+' ',v);slider.type='range';slider.min=i<3?-.4:-180;slider.max=i<3?.4:180;slider.step=i<3?.005:1;slider.value=0;v.id='gripValue'+i;v.textContent='0';slider.id='grip'+i;slider.oninput=()=>{grip[i]=+slider.value;v.textContent=slider.value;updateGear();rememberGrip()};$('gripSliders').append(label,slider)}
  $('gripReset').onclick=()=>{setGripValues([0,0,0,0,0,0]);rememberGrip()};
  $('gripFlip').onclick=()=>{const v=grip.slice();v[3]=v[3]>=0?v[3]-180:v[3]+180;setGripValues(v);rememberGrip()};
- $('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V4',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,gripProfile:a?gripProfiles[a.id]:null,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+ $('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V5',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,gripProfile:a?gripProfiles[a.id]:null,weaponShaftProfile:shaftProfiles[$('weapon').value]||null,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
  $('fighter').onchange=$('victim').onchange=loadBoth;$('variant').onchange=()=>slots.fighter&&applyVariant(slots.fighter,$('variant').value);
 $('height').oninput=()=>{const a=slots.fighter;if(!a)return;a.groundSettled=false;a.targetH=+$('height').value;a.orient.scale.setScalar(a.targetH/a.baseH);$('heightLabel').textContent=a.targetH.toFixed(2)+' m';floorActor(a,true)};
 $('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';$('contactTime').oninput=()=>$('contactLabel').textContent=(+$('contactTime').value).toFixed(2)+'s';

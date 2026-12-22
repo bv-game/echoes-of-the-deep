@@ -1,0 +1,4 @@
+# 62.4 gameplay rules and manual addendum
+Frostbind (Wizard starter spell): range 2, two attack dice, two uses per quest. Positive damage to a surviving enemy makes that target miss its next Dungeon Master turn completely: no movement, attack or new special action. No freeze when damage is zero or the target is defeated. The status is consumed on the skipped turn; other enemies are unaffected. Previously applied buffs are not dispelled. This explicitly supersedes the movement-only rule in the campaign Bible V2.1.
+The cast result and skipped enemy turn appear in combat history. The enemy actor label displays Frostbound — misses turn.
+Confirmed by player: Quest 2 completed and Guild Hall reopened with gold. Existing save preserved. Quest 3 is the next chapter to integrate, not yet unlocked in 62.4.

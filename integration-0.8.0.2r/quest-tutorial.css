@@ -1,0 +1,51 @@
+/* Dreadfall field guide — original rectangular gilt / dark steel frame. */
+#questTip[hidden]{display:none!important}
+#questTip{
+  --tip-accent:#9a7446;--tip-glow:#ecc783;
+  position:fixed;z-index:57;box-sizing:border-box;width:min(270px,calc(100vw - 30px));
+  margin:0;padding:12px 13px 10px;color:#f7e8ca;
+  font:500 13.5px/1.4 Georgia,"Times New Roman",serif;
+  border:4px solid transparent;border-radius:3px;
+  background:
+    linear-gradient(120deg,#29241c,#171713 76%) padding-box,
+    linear-gradient(150deg,#aeb1ae 0%,#4c5050 12%,#777c7b 20%,#292c2f 48%,#525859 67%,#b8b9ad 100%) border-box;
+  box-shadow:0 0 0 1px #080a09,0 0 0 2px #656051,0 8px 25px #000a,inset 0 0 0 1px #c49a58,inset 0 0 0 3px #5f4327;
+  isolation:isolate;
+  pointer-events:auto;text-shadow:0 1px 2px #000;
+}
+#questTip[data-tone="danger"]{--tip-accent:#9b5144;--tip-glow:#ffc39c}
+#questTip[data-tone="explore"]{--tip-accent:#587366;--tip-glow:#c4e1c5}
+#questTip[data-tone="magic"]{--tip-accent:#756088;--tip-glow:#e4cef7}
+#questTip .qt-corner{
+  position:absolute;width:15px;height:15px;z-index:1;pointer-events:none;
+  background:linear-gradient(145deg,#f3d58d 0%,#c89749 27%,#88602d 45%,#e9c274 56%,#583b1c 82%,#b68c4f 100%);
+  clip-path:polygon(0 0,100% 0,100% 25%,45% 45%,25% 100%,0 100%);
+  filter:drop-shadow(1px 1px 1px #000);
+}
+#questTip .qt-corner:nth-child(1){top:-5px;left:-5px}
+#questTip .qt-corner:nth-child(2){top:-5px;right:-5px;transform:rotate(90deg)}
+#questTip .qt-corner:nth-child(3){bottom:-5px;right:-5px;transform:rotate(180deg)}
+#questTip .qt-corner:nth-child(4){bottom:-5px;left:-5px;transform:rotate(270deg)}
+#questTip .qt-head{display:flex;align-items:center;gap:7px;margin:0 0 7px;padding-bottom:6px;border-bottom:1px solid #a887576e;}
+#questTip .qt-emblem{width:9px;height:9px;flex:none;transform:rotate(45deg);border:1px solid #e9c77e;background:var(--tip-accent);box-shadow:0 0 6px #c3944b44}
+#questTip h2{font:700 16px/1.15 Georgia,"Times New Roman",serif;color:#ffe1a1;margin:0;text-shadow:0 1px 2px #000}
+#questTip p{margin:0;font:inherit;color:#f3e7ce;overflow-wrap:anywhere}
+#questTip p strong{color:#ffe2a6}
+#questTip .qt-actions{display:flex;justify-content:flex-end;margin-top:9px}
+#questTip .qt-close{
+  min-height:32px;padding:4px 16px;touch-action:manipulation;cursor:pointer;
+  color:#ffe9bb;font:700 13px/1.15 Georgia,"Times New Roman",serif;
+  background:linear-gradient(#44382a,#201d18);border:1px solid #c5a064;border-radius:2px;
+  box-shadow:inset 0 0 0 2px #171713,0 2px 3px #0008;text-shadow:0 1px 1px #000;
+}
+#questTip .qt-close:focus-visible{outline:2px solid #ffdc8a;outline-offset:3px}
+#questTip .qt-needle{position:absolute;width:10px;height:10px;transform:rotate(45deg);background:#342c21;border:1px solid #bd995e;z-index:-1;left:var(--qt-pointer,50%);bottom:-8px;box-shadow:2px 2px 3px #0006}
+#questTip[data-side="below"] .qt-needle{top:-8px;bottom:auto}
+#questTip[data-side="left"] .qt-needle{left:auto;right:-8px;bottom:auto;top:var(--qt-pointer,50%)}
+#questTip[data-side="right"] .qt-needle{left:-8px;bottom:auto;top:var(--qt-pointer,50%)}
+#questTip[data-side="free"] .qt-needle{display:none}
+#tutorialSettings{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #9a744655;margin-top:10px;color:#f1d8ac}
+#tutorialSettings label{display:flex;align-items:center;gap:6px;font-size:14px}
+#tutorialSettings button{font-size:13px;padding:7px 12px}
+@media(max-height:360px){#questTip{width:min(245px,calc(100vw - 24px));font-size:12px;padding:9px 10px 7px}#questTip h2{font-size:14px}#questTip .qt-close{min-height:28px}}
+@media(prefers-reduced-motion:no-preference){#questTip:not([hidden]){animation:qt-reveal .16s ease-out}@keyframes qt-reveal{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}

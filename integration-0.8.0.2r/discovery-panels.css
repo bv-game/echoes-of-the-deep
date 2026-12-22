@@ -1,0 +1,20 @@
+/* Compact landscape cards retain the in-game metal typography and border. */
+#story #storyPanel.item-discovery-panel:not(.book),#story #storyPanel.secret-discovery-panel:not(.book){
+ width:min(430px,66vw);height:auto!important;max-height:calc(100dvh - 22px);box-sizing:border-box;
+ padding:clamp(10px,2.5dvh,18px) clamp(15px,3vw,24px);text-align:center;display:flex;flex-direction:column;align-items:stretch;
+ gap:clamp(3px,1dvh,6px);overflow:auto;
+}
+#story #storyPanel.item-discovery-panel #storyType,#story #storyPanel.secret-discovery-panel #storyType{font-size:clamp(9px,2.5dvh,12px);padding:0 0 5px;margin:0}
+#story #storyPanel.item-discovery-panel #storyTitle,#story #storyPanel.secret-discovery-panel #storyTitle{font-size:clamp(17px,5.5dvh,27px);margin:0;line-height:1.14}
+#story #storyPanel.item-discovery-panel #storyText,#story #storyPanel.secret-discovery-panel #storyText{font:clamp(12px,3.7dvh,17px)/1.22 Georgia,serif;margin:0;padding:0;min-height:0;white-space:normal;flex:none}
+#story #storyPanel.item-discovery-panel .discovery-benefits{color:#f0cc8b;font-size:clamp(11px,3.3dvh,15px);margin-top:5px}
+#story #storyPanel.item-discovery-panel .story-gold-preview{float:none;position:relative;flex:none;width:min(100%,230px);height:clamp(64px,31dvh,165px);margin:0 auto;background:radial-gradient(ellipse,#a67b382a,transparent 72%);}
+#story #storyPanel.item-discovery-panel #storyPage,#story #storyPanel.secret-discovery-panel #storyPage{display:none}
+#story #storyPanel.item-discovery-panel footer,#story #storyPanel.secret-discovery-panel footer{margin:0;padding:5px 0 0;display:flex;justify-content:center;flex:none}
+#story #storyPanel.item-discovery-panel footer button,#story #storyPanel.secret-discovery-panel footer button{min-height:30px;font-size:clamp(12px,3.7dvh,17px);padding:4px 18px}
+#story #storyPanel.secret-discovery-panel{width:min(420px,67vw);border-color:#d4ae72;background:radial-gradient(ellipse at 50% 35%,#5d4327,#251c13 65%,#15110e);}
+#secretPassageEmblem{width:clamp(72px,24dvh,124px);height:clamp(54px,22dvh,116px);position:relative;flex:none;margin:0 auto;background:radial-gradient(ellipse,#a26b304f,transparent 72%);display:grid;place-items:center}
+#secretPassageEmblem span{width:55%;height:89%;position:relative;box-sizing:border-box;border:clamp(5px,2dvh,9px) solid #887054;border-bottom:none;border-radius:50% 50% 2px 2px/37% 37% 2px 2px;background:linear-gradient(100deg,#12100e,#342311 45%,#d69a4c80 55%,#120e0b 57%);box-shadow:0 0 0 1px #d4ae72,inset 0 0 0 2px #21180e,0 0 18px #dca26555}
+#secretPassageEmblem span:before{content:'';position:absolute;inset:9% 50% 0 4%;border:1px solid #8d7758;background:repeating-linear-gradient(0deg,#665038 0 16%,#2d241b 17% 19%);transform:skewY(-6deg);box-shadow:3px 0 7px #000c}
+#secretPassageEmblem span:after{content:'';position:absolute;bottom:0;left:40%;width:70%;height:28%;background:linear-gradient(90deg,transparent,#e1a85855,transparent);transform:skewX(-35deg);filter:blur(2px)}
+@media(max-height:310px){#story #storyPanel.item-discovery-panel .story-gold-preview{height:24dvh}#story #storyPanel.item-discovery-panel:not(.book),#story #storyPanel.secret-discovery-panel:not(.book){padding:9px 15px;gap:2px}}

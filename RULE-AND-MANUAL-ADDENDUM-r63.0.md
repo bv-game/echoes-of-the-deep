@@ -1,0 +1,11 @@
+# Quest 3 — The Restless Dead
+- Location: Tombs of the Unresting. Quest 3 begins from the Guild following Quest 2.
+- Preserve the beginning-of-quest party inventory, equipment, learned spells and gold. Campaign economy uses normal gold, not the previous test grant.
+- Recover the Burial Records, defeat all enemies and Malrik, recover the Deathshard, discover the escape hatch, gather all survivors on or adjacent to it, then escape.
+- Malrik: HP 10, attack 3, defence 3, movement 3. At 5 HP or less, on his next non-frozen enemy turn, summon two skeletons if two legal free spaces exist; summoned enemies enter the next DM roster. Summon once. Frostbind skips all actions on that enemy turn.
+- Gravebound are a darker skeleton model variation with HP 3, attack 2, defence 1, movement 4. Ordinary and summoned skeletons have 2 HP.
+- Secret Unmarked Tomb contains Gravecleaver (+4 attack dice, +1 defence, two-handed, compatible with Barbarian/Dwarf/Elf; +1 damage versus undead after a damaging melee hit). Unique and unsellable.
+- The Deathshard is a permanent plot fragment, not equippable, tradable or lost on death. Quest completion grants 350 gold once.
+- Campaign records the four first hero unlocks after completion: Berserker Strike, Stoneguard, Fleetfoot and Arcane Focus. Their active UI and mechanics are pending Quest 4.
+- Quest 3 uses an adapted established dungeon board with crypt-specific room dressing; the user should validate appearance, performance, combat and audio on the device.
+- Held weapon and character rig changes are confined to Q3. Existing separate accessory/helmet equipment schema migration and later-quest production mechanics remain outstanding.

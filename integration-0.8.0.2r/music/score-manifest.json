@@ -1,0 +1,94 @@
+{
+  "version": "63.9",
+  "cues": [
+    {
+      "quest": 1,
+      "location": "dreadfall-keep",
+      "boss": "murgath",
+      "ambient": "../sound-lav-v2-1/assets/860192.mp3",
+      "bossMusic": "music/q01-murgath-boss.mp3"
+    },
+    {
+      "quest": 2,
+      "location": "iron-warrens",
+      "boss": "grond",
+      "ambient": "music/q02-iron-warrens-ambient.mp3",
+      "bossMusic": "music/q02-grond-boss.mp3"
+    },
+    {
+      "quest": 3,
+      "location": "tombs-of-the-unresting",
+      "boss": "malrik",
+      "ambient": "music/q03-malrik-ambient-v2.mp3",
+      "bossMusic": "music/q03-malrik-boss-v2.mp3",
+      "victory": "music/q03-malrik-victory-v2.mp3",
+      "status": "new suite under review; all other cues retain V63.8 pending musical approval"
+    },
+    {
+      "quest": 4,
+      "location": "vault-of-forbidden-knowledge",
+      "boss": "arcane-sentinel",
+      "ambient": "music/q04-vault-of-forbidden-knowledge-ambient.mp3",
+      "bossMusic": "music/q04-arcane-sentinel-boss.mp3"
+    },
+    {
+      "quest": 5,
+      "location": "emberheart-foundry",
+      "boss": "damned-forgemaster",
+      "ambient": "music/q05-emberheart-foundry-ambient.mp3",
+      "bossMusic": "music/q05-damned-forgemaster-boss.mp3"
+    },
+    {
+      "quest": 6,
+      "location": "blackwater-cisterns",
+      "boss": "blackwater-wraith",
+      "ambient": "music/q06-blackwater-cisterns-ambient.mp3",
+      "bossMusic": "music/q06-blackwater-wraith-boss.mp3"
+    },
+    {
+      "quest": 7,
+      "location": "skullreach",
+      "boss": "throgar",
+      "ambient": "music/q07-skullreach-ambient.mp3",
+      "bossMusic": "music/q07-throgar-boss.mp3"
+    },
+    {
+      "quest": 8,
+      "location": "sanctuary-of-the-first-light",
+      "boss": "saint-of-ashes",
+      "ambient": "music/q08-sanctuary-of-the-first-light-ambient.mp3",
+      "bossMusic": "music/q08-saint-of-ashes-boss.mp3"
+    },
+    {
+      "quest": 9,
+      "location": "shattered-depths",
+      "boss": "firstborn-of-stone",
+      "ambient": "music/q09-shattered-depths-ambient.mp3",
+      "bossMusic": "music/q09-firstborn-of-stone-boss.mp3"
+    },
+    {
+      "quest": 10,
+      "location": "court-of-fallen-kings",
+      "boss": "lord-valdran",
+      "ambient": "music/q10-court-of-fallen-kings-ambient.mp3",
+      "bossMusic": "music/q10-lord-valdran-boss.mp3"
+    },
+    {
+      "quest": 11,
+      "location": "obsidian-gate",
+      "boss": "mordrath",
+      "ambient": "music/q11-obsidian-gate-ambient.mp3",
+      "bossMusic": "music/q11-mordrath-boss.mp3"
+    },
+    {
+      "quest": 12,
+      "location": "heart-of-oblivion",
+      "boss": "aldric",
+      "ambient": "music/q12-heart-of-oblivion-ambient.mp3",
+      "bossMusic": "music/q12-aldric-boss.mp3"
+    }
+  ],
+  "onBoss": "After reveal and intro voice finish; stop when encounter is clear",
+  "onVictory": "Stop all quest audio",
+  "onBossVictory": "Q3 only: after boss and encounter enemies are defeated and combat sequence finishes, crossfade 1.2 seconds into one-shot 11.4s victory cue, then resume ambience. Extend to other quests after musical approval."
+}

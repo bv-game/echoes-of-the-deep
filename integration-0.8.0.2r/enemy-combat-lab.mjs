@@ -313,6 +313,28 @@ function placeWeaponGrip(id,axisGroup,bb,h,anchor){
   x.addScaledVector(y,-x.dot(y)).normalize();const z=new T.Vector3().crossVectors(x,y).normalize();
   return {offset:new T.Vector3(...p.p).multiplyScalar(a.orient.scale.x),rotation:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))};
  }
+ // V6: measured edge-facing twist about the existing shaft/palm contact.
+ // Negative Z is the axe cutting edge in the calibrated asset space.
+ const axeEdgeTwist={aldric:-110,malrik:-79,guardian:-50,firstborn:-65,skeleton:-110};
+ // Skeleton + hammer only: sampled from the approved retargeted clips and
+ // actual hammer geometry. A smooth attack-specific curve keeps the swing
+ // farther from the rib cage without shifting the palm or replacing clips.
+ const skeletonHammerCurves={"warrior-sword-and-shield-slash-cross-body-attack":[[0,15],[0,15],[0,15],[0,15],[0,15],[0,15],[0,0],[0,0],[-15,-15],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-45,-30],[-30,-15],[-30,15],[-15,15],[-15,15],[-15,15],[-15,15],[-15,15]],"warrior-sword-and-shield-cross-body-slash-alternative":[[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-15,-15],[-30,-15],[-45,-15],[-60,-30],[-75,-45],[-90,-15],[-75,0],[-60,0],[-45,0],[-30,0],[-15,0],[-15,0],[-15,0],[-15,0],[-15,0],[-15,0],[-15,0],[-15,0]],"warrior-sword-and-shield-overhead-strike":[[0,0],[0,0],[-15,0],[-15,-30],[-30,-30],[-30,-15],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-30,0],[-45,15],[-45,30],[-30,30],[-30,30],[-30,30]],"warrior-sword-and-shield-rising-strike":[[0,15],[0,15],[0,15],[0,15],[0,15],[0,15],[0,0],[0,0],[-15,-15],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-30,-30],[-45,-30],[-30,-15],[-30,15],[-15,15],[-15,15],[-15,15],[-15,15],[-15,15]],"warrior-two-handed-sword-rising-strike":[[-30,15],[-30,0],[-45,0],[-60,0],[-60,0],[-60,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,0],[-45,15],[-45,30],[-45,45],[-15,60],[15,45],[0,45],[0,15],[15,0],[30,-15],[45,0],[60,30],[75,45],[60,30],[30,30],[0,30],[-15,30],[-15,15],[-30,15],[-30,15],[-30,15]]};
+ const gearTwistAxis=new T.Vector3(0,1,0);
+ const swingA=new T.Quaternion(),swingB=new T.Quaternion(),swingEuler=new T.Euler();
+ function swingQuaternion(pair,out){
+  return out.setFromEuler(swingEuler.set(T.MathUtils.degToRad(pair[0]),0,T.MathUtils.degToRad(pair[1])));
+ }
+ function weaponCorrection(a,id,out){
+  out.identity();
+  if(id==='axe')return out.setFromAxisAngle(gearTwistAxis,T.MathUtils.degToRad(axeEdgeTwist[a.id]??0));
+  if(id!=='hammer'||a.id!=='skeleton'||!a.action||clipCategory(a.state)!=='attack')return out;
+  const c=skeletonHammerCurves[a.state.toLowerCase()];if(!c)return out;
+  const u=T.MathUtils.clamp(a.action.time/a.action.getClip().duration,0,1)*(c.length-1);
+  const i=Math.floor(u),j=Math.min(i+1,c.length-1);
+  return out.copy(swingQuaternion(c[i],swingA)).slerp(swingQuaternion(c[j],swingB),u-i);
+ }
+ const gearCorrection=new T.Quaternion();
  let grip=[0,0,0,0,0,0],gearBase=null,gearId=null,gripStorageKey=null;
  function removeGear(){if(gear){gear.removeFromParent();gear=null;}gearBase=null;gearId=null;gripStorageKey=null;}
  function setGripValues(v){grip=v.slice();for(let i=0;i<6;i++){const s=$('grip'+i);if(s){s.value=v[i];$('gripValue'+i).textContent=String(v[i]);}}updateGear();}
@@ -327,16 +349,16 @@ function placeWeaponGrip(id,axisGroup,bb,h,anchor){
    pivot.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(axisGroup,true),c=bb.getCenter(new T.Vector3()),h=bb.max.y-bb.min.y;if(h<.0001)throw Error('Invalid weapon geometry');
    // Center the actual handle location, not the entire weapon, in the palm.
    placeWeaponGrip(id,axisGroup,bb,h,anchor);pivot.scale.setScalar(len/h);
-   gear=new T.Group();gear.add(pivot);scene.add(gear);gearId=id;gearBase=baseGrip(a);gripStorageKey=(shaftProfiles[id]?'echoes-enemy-grip-v5:':'echoes-enemy-grip-v4:')+a.id+':'+id;
+   gear=new T.Group();gear.add(pivot);scene.add(gear);gearId=id;gearBase=baseGrip(a);gripStorageKey=(id==='axe'?'echoes-enemy-grip-v6:':id==='hammer'?'echoes-enemy-grip-v5:':'echoes-enemy-grip-v4:')+a.id+':'+id;
    let saved=null;try{saved=JSON.parse(localStorage.getItem(gripStorageKey)||'null')}catch{};if(!Array.isArray(saved)||saved.length!==6||!saved.every(Number.isFinite))saved=[0,0,0,0,0,0];setGripValues(saved);
    $('gripStatus').textContent='Calibrated palm grip · '+a.bones.get('hand_r').name+'. Fine adjustments are saved per model and weapon.';updateGear()
   }catch(e){$('gripStatus').textContent='Weapon unavailable: '+e.message}
  }
- function updateGear(){const a=slots.fighter;if(!a||!gear||!gearBase)return;const b=a.bones.get('hand_r');if(!b)return;const q=wq(b),base=baseGrip(a);gear.position.copy(wp(b)).add(base.offset.add(new T.Vector3(...grip.slice(0,3))).applyQuaternion(q));gear.quaternion.copy(q).multiply(base.rotation).multiply(new T.Quaternion().setFromEuler(new T.Euler(...grip.slice(3).map(T.MathUtils.degToRad))));}
+ function updateGear(){const a=slots.fighter;if(!a||!gear||!gearBase)return;const b=a.bones.get('hand_r');if(!b)return;const q=wq(b),base=baseGrip(a);gear.position.copy(wp(b)).add(base.offset.add(new T.Vector3(...grip.slice(0,3))).applyQuaternion(q));gear.quaternion.copy(q).multiply(base.rotation).multiply(weaponCorrection(a,gearId,gearCorrection)).multiply(new T.Quaternion().setFromEuler(new T.Euler(...grip.slice(3).map(T.MathUtils.degToRad))));}
  const names=['X','Y','Z','Pitch','Yaw','Roll'];for(let i=0;i<6;i++){const label=document.createElement('label'),v=document.createElement('span'),slider=document.createElement('input');label.append(names[i]+' ',v);slider.type='range';slider.min=i<3?-.4:-180;slider.max=i<3?.4:180;slider.step=i<3?.005:1;slider.value=0;v.id='gripValue'+i;v.textContent='0';slider.id='grip'+i;slider.oninput=()=>{grip[i]=+slider.value;v.textContent=slider.value;updateGear();rememberGrip()};$('gripSliders').append(label,slider)}
  $('gripReset').onclick=()=>{setGripValues([0,0,0,0,0,0]);rememberGrip()};
  $('gripFlip').onclick=()=>{const v=grip.slice();v[3]=v[3]>=0?v[3]-180:v[3]+180;setGripValues(v);rememberGrip()};
- $('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V5',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,gripProfile:a?gripProfiles[a.id]:null,weaponShaftProfile:shaftProfiles[$('weapon').value]||null,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+ $('export').onclick=()=>{const a=slots.fighter;const json={lab:'Enemy Combat V6',attackStyle:$('attackStyle').value,model:a?.id,weapon:$('weapon').value,height:+$('height').value,variant:$('variant').value,grip,gripProfile:a?gripProfiles[a.id]:null,weaponShaftProfile:shaftProfiles[$('weapon').value]||null,clip:a?.state,contactTime:+$('contactTime').value,defenderReaction:$('defenderReaction').value,combatApproved:false,approvedV5Except:['battle axe blade direction','skeleton warhammer attack clearance'],axeEdgeTwist:a?axeEdgeTwist[a.id]:null};const url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='enemy-combat-'+(a?.id||'settings')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
  $('fighter').onchange=$('victim').onchange=loadBoth;$('variant').onchange=()=>slots.fighter&&applyVariant(slots.fighter,$('variant').value);
 $('height').oninput=()=>{const a=slots.fighter;if(!a)return;a.groundSettled=false;a.targetH=+$('height').value;a.orient.scale.setScalar(a.targetH/a.baseH);$('heightLabel').textContent=a.targetH.toFixed(2)+' m';floorActor(a,true)};
 $('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';$('contactTime').oninput=()=>$('contactLabel').textContent=(+$('contactTime').value).toFixed(2)+'s';

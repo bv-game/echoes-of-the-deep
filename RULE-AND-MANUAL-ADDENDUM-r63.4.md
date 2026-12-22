@@ -1,0 +1,4 @@
+# Combat contacts and trap feedback — r63.4
+No gameplay rules or action costs changed. Melee attacks keep their authored swing, timing and horizontal movement with floor contact enforced using the lowest support sole. A skeleton's death is retained at the floor surface, not below it. Skeleton combat idle uses a ready raised sword arm with limb proportions respected. Magical trap disarming plays the preloaded Runeblast cue once per attempt; successful disarm plays a mechanism cue. An attempt on the same square does not force the Wizard to rotate toward an undefined direction. The existing success/failure and turn rules are unchanged.
+
+Validation: model/animation samples for Skeleton, Barbarian, Gravebound and Malrik and actual quest visibility regression passed; Q1–3 code uses common grounding rules. Full-device playtest pending.

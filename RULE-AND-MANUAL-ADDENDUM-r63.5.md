@@ -1,0 +1,4 @@
+# Quest 1 field guide
+Tutorial tips introduce dice, board view, enemy encounters, searching, traps, chests, locked doors, quest keys, journals, equipment, Wizard spells, ending a turn, hero selection and escape. Tips appear near the relevant HUD control when first applicable, without revealing hidden enemies/traps or blocking the action. Close or perform a gameplay action to dismiss. Pause / Settings > Tutorial tips toggles hints. Replay tips clears only tutorial history, not quest progress. Tips are exclusive to Quest 1.
+# Combat
+Skeleton death retargeting adjusts joint directions and relaxes the body toward a lying pose during the latter portion of each death clip. The existing mesh-based contact correction places the mesh on the floor; equipment does not determine body height. No combat stats, dice rules, or attack variants changed.

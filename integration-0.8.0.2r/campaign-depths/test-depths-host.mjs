@@ -33,8 +33,8 @@ let callbacks=[];globalThis.requestAnimationFrame=f=>{callbacks.push(f);return c
 globalThis.setInterval=()=>0;
 globalThis.fetch=async()=>({ok:false});
 globalThis.Audio=class{play(){return Promise.resolve()}pause(){}};
-const entry={completedQuest:chapter-1,activeQuest:chapter,entryId:'test',gold:1000,bags:[[],[],[],[]],equip:[{weapon:'starterBarb',shield:'starterShield'},{weapon:'starterSword',shield:'starterShield'},{weapon:'starterSword',shield:'starterShield'},{weapon:'starterStaff'}],owned:['Runeblast','Frostbind','Lifeweave'],starterVersion:5};
-const saved=new Map([['echoes-q0'+chapter+'-entry-v1',JSON.stringify(entry)],['echoes-q01-dreadfall-v1',JSON.stringify(entry)]]);
+const entry={crownFragments:Object.values(data.anchorFragments||{}),completedQuest:chapter-1,activeQuest:chapter,entryId:'test',gold:1000,bags:[[],[],[],[]],equip:[{weapon:'starterBarb',shield:'starterShield'},{weapon:'starterSword',shield:'starterShield'},{weapon:'starterSword',shield:'starterShield'},{weapon:'starterStaff'}],owned:['Runeblast','Frostbind','Lifeweave'],starterVersion:5};
+const saved=new Map([['echoes-q'+String(chapter).padStart(2,'0')+'-entry-v1',JSON.stringify(entry)],['echoes-q01-dreadfall-v1',JSON.stringify(entry)]]);
 globalThis.localStorage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,String(v)),removeItem:k=>saved.delete(k)};globalThis.sessionStorage=localStorage;
 globalThis.bootReport=noop;globalThis.hudLabUpdate=noop;globalThis.hudDebug=noop;globalThis.hudRecord=noop;globalThis.finishBootSplash=noop;globalThis.bootFail=e=>{throw e};
 globalThis.EchoesCampaignMenu={CAM:'echoes-q01-dreadfall-v1',read:(k,d)=>JSON.parse(saved.get(k)||'null')??d,live:()=>null,isOpen:()=>false,install:noop,checkpoint:noop,auto:noop,archive:noop,clearLive:noop};
@@ -47,7 +47,8 @@ globalThis.__modules={T,Utils,GLTFLoader,runtime,rules:Rules,geometry:{buildVaul
 let source=fs.readFileSync(new URL('../campaign-depths-host.mjs',import.meta.url),'utf8');
 source=source.replace(/async function moduleAt\(label,url\)\{.*?\n(?=const T=)/s,`async function moduleAt(label,url){const x=globalThis.__modules;if(url.includes('BufferGeometryUtils'))return x.Utils;if(url.includes('depths-environment'))return x.geometry;if(url.includes('depths-runtime'))return x.rules;if(url.includes('hero-runtime'))return x.runtime;if(url.includes('GLTFLoader'))return {GLTFLoader:x.GLTFLoader};return x.T;}\n`);
 source=source.replace("const intro=cmRestored?{prepared:Promise.resolve({sceneReady:true,voiceReady:true}),present(){}}:offerIntro();","const intro={prepared:Promise.resolve({sceneReady:true,voiceReady:true}),present(){}};");
-source=source.replace("await (async()=>{stage('Preparing textures');","globalThis.__game={q4,heroes,enemies,fixtures,vault,frame,cmSnapshot,cmRestore,walkable,escapeBlockReason,questObjectives,nearbyStoryOptions,runStoryInteraction,scene};await (async()=>{stage('Preparing textures');");
+source=source.replace("await (async()=>{stage('Preparing textures');","globalThis.__game={q4,heroes,enemies,fixtures,vault,frame,cmSnapshot,cmRestore,walkable,escapeBlockReason,questObjectives,nearbyStoryOptions,runStoryInteraction,scene,applyBossPhase,bossSpecial,bossPhase:()=>bossPhase};await (async()=>{stage('Preparing textures');");
+source=source.replace("const pauseCombat=ms=>new Promise(r=>setTimeout(r,ms));","const pauseCombat=()=>Promise.resolve();").replace("function narrate(id){","function narrate(id){return Promise.resolve(true);");
 const out=new URL('../.depths-host-test.generated.mjs',import.meta.url);fs.writeFileSync(out,source);
 try{await import(out)}finally{fs.unlinkSync(out)}
 assert(bootDone);
@@ -56,4 +57,24 @@ game.frame(performance.now()+16);
 assert(!game.q4.canEnterBoss());assert(game.cmRestore(game.cmSnapshot()));
 game.frame(performance.now()+32);
 console.log('PASS actual host boot, frame, actor roster and save round trip',chapter);
+if(chapter>=9){
+ const boss=game.enemies.find(e=>e.boss);
+ const v=game.q4.snapshot();v.seals=data.requiredSeals||Object.keys(data.anchorFragments||{}); 
+ // Supply the same verified mandatory discovery IDs as the route test.
+ v.seals=data.features.filter(f=>f[5]==='seal').map(f=>f[0]);
+ v.items=data.features.filter(f=>['key','book'].includes(f[5])).map(f=>f[0]);
+ game.q4.restore(v);
+ boss.hp=Math.floor(boss.hp/2);game.applyBossPhase(boss);assert(game.bossPhase().phase);
+ if(chapter===9||chapter===12){
+   if(chapter===12)await game.bossSpecial(boss);
+   await game.bossSpecial(boss);
+   assert(game.bossPhase().marked.length>0);
+   const hero=game.heroes[0], hp=hero.hp;[hero.x,hero.z]=game.bossPhase().marked[0];
+   assert(await game.bossSpecial(boss));assert.equal(hero.hp,hp-1);assert.equal(game.bossPhase().marked.length,0);
+ }
+ if(chapter===10){assert.equal(boss.attack,6);assert.equal(boss.defence,3);assert.equal(boss.shield,false)}
+ if(chapter===11){assert.equal(boss.range,3);assert.equal(boss.defence,3);assert.equal(game.enemies.filter(e=>e.summon&&e.hp>0).length,2)}
+ game.applyBossPhase(boss);assert(game.cmRestore(game.cmSnapshot()));assert(game.bossPhase().phase);
+ console.log('PASS late boss phase, hazards or summons and saved phase',chapter);
+}
 process.exit(0);

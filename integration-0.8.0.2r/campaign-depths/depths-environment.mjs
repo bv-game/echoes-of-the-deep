@@ -16,7 +16,7 @@ function box(g,x,y,z,w,h,d,m){const o=new T.Mesh(boxGeo,m);o.position.set(x,y,z)
 function mesh(g,geo,m,x,y,z){const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
 for(const id of [...data.rooms.map(r=>r.id),'passages']){const g=new T.Group();scene.add(g);roomGroups.set(id,g)}
 for(const [k,c] of cells)if(!c.room){const g=new T.Group();roomGroups.get("passages").add(g);passageGroups.set(k,g)}
-const themeColors={forge:[0x9b6650,0x9b7160],slag:[0x73675e,0x77645d],quench:[0x697c7d,0x548288],water:[0x627a84,0x456a7a],wet:[0x667b78,0x576e70],war:[0x938278,0x86786b],chapel:[0xc4b59e,0xa79b85],shrine:[0xaaa29a,0x9b8c77],crypt:[0x85817b,0x74716c],stone:[0xa39b90,0x96928a]};
+const themeColors={cavern:[0x6a777a,0x66706c],royal:[0xb19877,0x8d776a],obsidian:[0x504b64,0x62566e],abyss:[0x51464a,0x594850],forge:[0x9b6650,0x9b7160],slag:[0x73675e,0x77645d],quench:[0x697c7d,0x548288],water:[0x627a84,0x456a7a],wet:[0x667b78,0x576e70],war:[0x938278,0x86786b],chapel:[0xc4b59e,0xa79b85],shrine:[0xaaa29a,0x9b8c77],crypt:[0x85817b,0x74716c],stone:[0xa39b90,0x96928a]};
 const variants=new Map();function palette(theme){if(!variants.has(theme)){const [w,f]=themeColors[theme]||themeColors.stone;const wm=stone.clone(),fm=floor.clone();wm.color.setHex(w);fm.color.setHex(f);variants.set(theme,[wm,fm]);}return variants.get(theme);}
 for(const r of data.rooms){const g=roomGroups.get(r.id);[g.userData.wallMaterial,g.userData.floorMaterial]=palette(r.theme);}
 for(const [k,g] of passageGroups){[g.userData.wallMaterial,g.userData.floorMaterial]=palette(cells.get(k).theme);}

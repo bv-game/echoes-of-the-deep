@@ -1,0 +1,9 @@
+{
+  "id": "bookcase",
+  "source": "03-bookcase_and_books.glb",
+  "geometry": "unchanged",
+  "texture_max_px": 1024,
+  "original_bytes": 37038368,
+  "bytes": 1470144,
+  "books": "procedural individual volumes, fixed seeded variation"
+}

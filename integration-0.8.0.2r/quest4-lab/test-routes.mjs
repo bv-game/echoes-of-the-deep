@@ -1,10 +1,36 @@
 import assert from 'node:assert/strict';
 import {data} from './quest4-data.mjs';import {cells,gates,features,key,dirs,newState,gateReady,route,canTestBoss,canEscape,solidTiles} from './quest4-routes.mjs';
-assert.equal(cells.size,773);assert.equal(data.rooms.length,15);assert.equal(data.connections.length,18);
+assert.equal(cells.size,825);assert.equal(data.rooms.length,15);assert.equal(data.connections.length,18);
 let s=newState();const start=data.start,byId=id=>[...features.values()].find(f=>f.id===id),reach=(f)=>dirs.some(([dx,dz])=>route(start,[f.x+dx,f.z+dz],s,solidTiles)!==null);const openReady=()=>{for(const g of gates.values())if(gateReady(g,s))s.opened.add(g.id)};
 assert(reach(byId('bronze')));assert(!reach(byId('grimoire')));assert(!reach(byId('seal3')));assert(!reach(byId('boss')));assert(!reach(byId('escape')));
 s.items.add('bronze');openReady();assert(reach(byId('grimoire')));s.items.add('grimoire');assert(reach(byId('silver')));assert(reach(byId('seal1')));assert(reach(byId('seal2')));
 s.items.add('silver');openReady();assert(reach(byId('seal3')));assert(reach(byId('obsidian')));assert(!reach(byId('boss')));s.items.add('obsidian');openReady();assert(reach(byId('boss')));assert(!canTestBoss(s));for(const id of ['seal1','seal2','seal3'])s.seals.add(id);assert(canTestBoss(s));assert(!reach(byId('escape')));s.boss=true;openReady();assert(canEscape(s));assert(reach(byId('escape')));
 for(const g of gates.values())if(g.gate==='secret')s.opened.add(g.id);for(const f of features.values())assert(reach(f),'Unreachable '+f.id);
 for(const r of data.rooms)assert(r.tiles.some(t=>route(start,t,s,solidTiles)!==null),'Room inaccessible '+r.id);
-console.log('PASS: 773 cells, 15 rooms, 18 connections; bronze lock cannot be bypassed, both silver paths locked, obsidian/grimoire gate, all seals, boss and escape checks; all 18 feature positions and 15 rooms accessible after unlocks.');
+console.log('PASS: 825 cells, 15 rooms, 18 connections; bronze lock cannot be bypassed, both silver paths locked, obsidian/grimoire gate, all seals, boss and escape checks; all 18 feature positions and 15 rooms accessible after unlocks.');
+// Every traversable square stays reachable after all locks are cleared.
+let free=0;for(const [k,c] of cells)if(!solidTiles.has(k)){assert(route(start,k.split(',').map(Number),s,solidTiles)!==null,'Unreachable clear tile '+k);free++}
+// No physical adjacency may leak across rooms, unrelated corridors, or shortcut dog-legs.
+for(const [i,c] of data.connections.entries()){
+ for(const [j,t] of c.tiles.entries()){
+  const k=key(...t);for(const [dx,dz] of dirs){
+   const n=key(t[0]+dx,t[1]+dz),cell=cells.get(n);if(!cell)continue;
+   const expected=cell.link===i&&[c.tiles[j-1],c.tiles[j+1]].some(p=>p&&key(...p)===n)||j===0&&cell.room===c.fromRoom||j===c.tiles.length-1&&cell.room===c.toRoom;
+   assert(expected,'Unintended passage adjacency '+i+' '+k+' '+n);
+  }
+ }
+ const g=[...gates.values()].find(g=>g.id==='gate'+i);
+ if(g){const adjacent=dirs.filter(([dx,dz])=>cells.has(key(g.x+dx,g.z+dz)));assert.equal(adjacent.length,2);assert.equal(adjacent[0][0]+adjacent[1][0],0);assert.equal(adjacent[0][1]+adjacent[1][1],0);}
+}
+for(const [k,c] of cells)if(c.room){const [x,z]=k.split(',').map(Number);for(const [dx,dz] of dirs){const other=cells.get(key(x+dx,z+dz));assert(!other?.room||other.room===c.room,'Room boundary leak '+k)}}
+// Verify an actual monotonic progression: collect accessible items and open only reachable gates.
+const sim=newState();let changed=true;let iteration=0;
+while(changed&&iteration++<30){changed=false;
+ for(const g of gates.values())if(!sim.opened.has(g.id)&&(g.gate==='secret'||gateReady(g,sim))&&dirs.some(([dx,dz])=>route(start,[g.x+dx,g.z+dz],sim,solidTiles)!==null)){sim.opened.add(g.id);changed=true}
+ for(const f of features.values())if(!sim.claimed.has(f.id)&&dirs.some(([dx,dz])=>route(start,[f.x+dx,f.z+dz],sim,solidTiles)!==null)){
+  if(f.type==='boss'&&!canTestBoss(sim)||f.type==='exit'&&!canEscape(sim))continue;
+  if(f.type==='key'||f.type==='book')sim.items.add(f.id);if(f.type==='seal')sim.seals.add(f.id);if(f.type==='boss')sim.boss=true;if(f.type==='exit')sim.escaped=true;sim.claimed.add(f.id);changed=true;
+ }
+}
+assert(sim.escaped);assert.equal(sim.claimed.size,features.size);assert.equal(sim.opened.size,gates.size);
+console.log('PASS:',free,'free tiles reached; no adjacency leaks or bent gates; all objectives and secrets reachable through actual legal unlock order.');

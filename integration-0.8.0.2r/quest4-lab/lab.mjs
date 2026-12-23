@@ -2,7 +2,7 @@ import * as T from './three/three.module.js';
 import { GLTFLoader } from './three/GLTFLoader.js';
 import * as Utils from './three/BufferGeometryUtils.js';
 import {data} from './quest4-data.mjs';
-import {cells,gates,features,key,dirs,newState,gateReady,walkable,route,canTestBoss,canEscape,furnishings,remap} from './quest4-routes.mjs';
+import {cells,gates,features,key,dirs,newState,gateReady,walkable,route,canTestBoss,canEscape,furnishings} from './quest4-routes.mjs';
 const $=id=>document.getElementById(id);
 try{
 const scene=new T.Scene();scene.background=new T.Color(0x0c0a09);scene.fog=new T.FogExp2(0x0c0a09,.022);
@@ -77,19 +77,29 @@ function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==r
  }
 }
 for(const args of furnishings)furnish(...args);
-for(const [room,z] of [['atrium',22],['atrium',25],['boss',4],['boss',7]]){
- const mappedZ=remap(20,z)[1],g=roomGroups.get(room);
- decorate(g,'church-rib',[8,6.8,.9],[46,5.15,mappedZ*2],0,[],stone);
+for(const [room,z] of [['atrium',26],['atrium',33],['boss',4],['boss',11]]){
+ const g=roomGroups.get(room);
+ decorate(g,'church-rib',[8,6.8,.9],[46,5.15,z*2],0,[],stone);
 }
-for(const [x,z] of [[18,13],[22,13],[18,15],[22,15]].map(t=>remap(...t))){const g=roomGroups.get('observatory');const ring=mesh(g,new T.RingGeometry(.15,.75,5),gold,x*2,.012,z*2);ring.rotation.x=-Math.PI/2}
+for(const [x,z] of [[19,17],[22,18],[25,19]]){const g=roomGroups.get('observatory');const ring=mesh(g,new T.RingGeometry(.15,.75,5),gold,x*2,.012,z*2);ring.rotation.x=-Math.PI/2}
+// The passage paths are ordered; face an arch/gate along its actual local straight section, not the overall dog-leg direction.
 for(const c of data.connections.filter(c=>!c.gate&&['atrium','boss'].includes(c.toRoom))){
- const p=c.tiles[c.tiles.length-1],alongX=c.tiles[0][0]!==c.tiles.at(-1)[0],g=roomGroups.get('passages');
+ const p=c.tiles.at(-1),end=dirs.find(([dx,dz])=>cells.get(key(p[0]+dx,p[1]+dz))?.room===c.toRoom),alongX=!!end?.[0],g=roomGroups.get('passages');
  decorate(g,'arch-doorway',[2.65,3.15,1.1],[p[0]*2,0,p[1]*2],alongX?Math.PI/2:0);
 }
-for(const [k,g] of gates){const [x,z]=[g.x*2,g.z*2],alongX=g.tiles[0][0]!==g.tiles.at(-1)[0],o=new T.Group();roomGroups.get('passages').add(o);o.position.set(x,0,z);if(alongX)o.rotation.y=Math.PI/2;
- box(o,0,1.34,0,1.68,2.68,.24,g.gate==='secret'?stone:wood);for(const y of [.35,2.2])box(o,0,y,.14,1.7,.12,.09,iron);if(g.gate!=='secret')box(o,.56,1.18,.16,.15,.25,.09,gold);
- if(g.gate!=='secret')decorate(o,'medieval-gate',[1.84,2.8,.4],[0,0,0],0,[...o.children]);
- gatesMesh.set(g.id,o)}
+for(const [k,g] of gates){
+ const alongX=dirs.filter(([dx,dz])=>cells.has(key(g.x+dx,g.z+dz))).every(([dx,dz])=>dz===0),o=new T.Group();roomGroups.get('passages').add(o);o.position.set(g.x*2,0,g.z*2);if(alongX)o.rotation.y=Math.PI/2;
+ if(g.gate==='secret'){
+  // Flush masonry face at the room threshold. No hinges, bands, handles or visible doorway outline.
+  const side=dirs.find(([dx,dz])=>cells.get(key(g.x+dx,g.z+dz))?.room===g.fromRoom);
+  if(side){o.position.x+=side[0]*.98;o.position.z+=side[1]*.98;}
+  plane(o,0,1.6,0,2,3.2,stone,0,0);plane(o,0,1.6,-.12,2,3.2,stone,0,Math.PI);
+ }else{
+  box(o,0,1.34,0,1.68,2.68,.24,wood);for(const y of [.35,2.2])box(o,0,y,.14,1.7,.12,.09,iron);box(o,.56,1.18,.16,.15,.25,.09,gold);
+  decorate(o,'medieval-gate',[1.84,2.8,.4],[0,0,0],0,[...o.children]);
+ }
+ gatesMesh.set(g.id,o);
+}
 for(const [k,f] of features){const g=new T.Group();roomGroups.get(f.room).add(g);g.position.set(f.x*2,0,f.z*2);featureMesh.set(f.id,g);if(['seal','book','key','chest','merchant','boss'].includes(f.type))blocked.add(k);
  if(f.type==='seal'||f.type==='book'||f.type==='key'){box(g,0,.16,0,.92,.32,.92,darkStone);box(g,0,.54,0,.59,.62,.59,stone);box(g,0,.88,0,1,.12,1,darkStone);if(f.type==='seal'){const o=mesh(g,new T.OctahedronGeometry(.4),purple,0,1.35,0);o.userData.spin=true;decorate(g,'floor-lever',[.58,.6,.58],[.49,0,.39])}else if(f.type==='book'){box(g,0,1,0,.62,.12,.45,wood);box(g,0,1.08,0,.54,.045,.39,gold)}else{const o=mesh(g,new T.TorusGeometry(.12,.038,8,16),gold,0,1.23,0);box(g,0,1.02,0,.055,.25,.055,gold);box(g,.06,.94,0,.12,.06,.06,gold);decorate(g,f.id==='silver'?'enchanted-key':'ornate-key',[.53,.54,.53],[0,1.02,0],0,g.children.slice(3),null,true)}}
  if(f.type==='chest'){box(g,0,.32,0,1.15,.64,.81,wood);box(g,0,.73,0,1.2,.2,.85,wood);for(const xx of [-.39,.39])box(g,xx,.42,.42,.1,.67,.06,iron);box(g,0,.54,.45,.2,.14,.07,gold)}
@@ -107,7 +117,7 @@ $('music').onclick=()=>{musicOn=!musicOn;$('music').textContent='Music: '+(music
 function message(s){$('message').textContent=s}
 function nearby(){const candidates=[];for(const [k,g] of gates)if(!state.opened.has(g.id)&&Math.abs(g.x-pos[0])+Math.abs(g.z-pos[1])<=1)candidates.push({kind:'gate',entry:g,d:Math.abs(g.x-pos[0])+Math.abs(g.z-pos[1])});for(const f of features.values())if(!state.claimed.has(f.id)&&Math.abs(f.x-pos[0])+Math.abs(f.z-pos[1])<=1)candidates.push({kind:'feature',entry:f,d:Math.abs(f.x-pos[0])+Math.abs(f.z-pos[1])});const [dx,dz]=dirs[heading];return candidates.sort((a,b)=>a.d-b.d||Number(b.entry.x===pos[0]+dx&&b.entry.z===pos[1]+dz)-Number(a.entry.x===pos[0]+dx&&a.entry.z===pos[1]+dz))[0]}
 function interact(){if(motion||queue.length)return;const n=nearby();if(!n){message('Nothing to interact with nearby');return}const f=n.entry;
- if(n.kind==='gate'){if(f.gate!=='secret'&&!gateReady(f,state)){message('Locked: needs '+f.gate);return}state.opened.add(f.id);gatesMesh.get(f.id).visible=false;message(f.gate==='secret'?'Secret passage uncovered':'Gate opened');update();return}
+ if(n.kind==='gate'){if(f.gate!=='secret'&&!gateReady(f,state)){message('Locked: needs '+f.gate);return}state.opened.add(f.id);const gateObject=gatesMesh.get(f.id);if(f.gate==='secret'){gateObject.userData.opening=performance.now();gateObject.userData.startY=gateObject.position.y;}else gateObject.visible=false;message(f.gate==='secret'?'Secret passage uncovered':'Gate opened');update();return}
  if(f.type==='boss'){if(!canTestBoss(state)){message('Recover the grimoire and destroy all three seals before testing the boss exit.');return}state.boss=true;bossGroup.visible=false;setMusic('victory');message('Boss marked defeated for route testing (no combat simulation).')}
  else if(f.type==='exit'){if(!canEscape(state)){message('Complete all required objectives first');return}state.escaped=true;message('Route validated: exit reached. Campaign save unchanged.')}
  else if(f.type==='seal'){state.seals.add(f.id);message(f.name+' deactivated')}
@@ -117,26 +127,23 @@ function interact(){if(motion||queue.length)return;const n=nearby();if(!n){messa
  else message(f.name+' inspected — loot is not awarded in this lab');
  state.claimed.add(f.id);if(!['exit','merchant','trap','chest','boss'].includes(f.type))featureMesh.get(f.id).visible=false;update();
 }
-function update(){const room=cells.get(key(...pos))?.room;const r=data.rooms.find(r=>r.id===room);if(room)visited.add(room);for(const r of data.rooms)roomGroups.get(r.id).visible=r.tiles.some(([x,z])=>Math.abs(x-pos[0])+Math.abs(z-pos[1])<=17);$('status').textContent=r?.name||'Connecting passage';$('objective').textContent='Grimoire '+(state.items.has('grimoire')?'✓':'○')+'\nArcane seals '+state.seals.size+'/3\nKeys '+['bronze','silver','obsidian'].filter(i=>state.items.has(i)).length+'/3\nSentinel '+(state.boss?'✓':'○')+' · Escape '+(state.escaped?'✓':'○');const n=nearby();$('interact').disabled=!n||!!motion||queue.length>0;$('interact').textContent=n?.kind==='gate'?(n.entry.gate==='secret'?'Search wall':'Open gate'):n?.entry.type==='boss'?'Test boss defeat':n?.entry.type==='seal'?'Deactivate seal':n?.entry.type==='exit'?'Test escape':'Interact';if(room==='boss'&&!state.boss)setMusic('boss');if(board)drawMap()}
-function step(p){if(!walkable(...p,state,blocked)){message('Blocked: wall, furnishing or locked gate');queue=[];return}const h=dirs.findIndex(([x,z])=>pos[0]+x===p[0]&&pos[1]+z===p[1]);if(h<0)return;heading=h;motion={from:[...pos],to:p,t:performance.now()};$('interact').disabled=true}
+function update(){const room=cells.get(key(...pos))?.room;const r=data.rooms.find(r=>r.id===room);if(room)visited.add(room);for(const [k,c] of cells){const [x,z]=k.split(',').map(Number),g=gates.get(k);if(g?.gate==='secret'&&!state.opened.has(g.id))continue;if((room&&c.room===room)||Math.abs(x-pos[0])+Math.abs(z-pos[1])<=1)seenCells.add(k);}for(const r of data.rooms)roomGroups.get(r.id).visible=r.tiles.some(([x,z])=>Math.abs(x-pos[0])+Math.abs(z-pos[1])<=17);$('status').textContent=r?.name||'Connecting passage';$('objective').textContent='Grimoire '+(state.items.has('grimoire')?'✓':'○')+'\nArcane seals '+state.seals.size+'/3\nKeys '+['bronze','silver','obsidian'].filter(i=>state.items.has(i)).length+'/3\nSentinel '+(state.boss?'✓':'○')+' · Escape '+(state.escaped?'✓':'○');const n=nearby();$('interact').disabled=!n||!!motion||queue.length>0;$('interact').textContent=n?.kind==='gate'?(n.entry.gate==='secret'?'Search wall':'Open gate'):n?.entry.type==='boss'?'Test boss defeat':n?.entry.type==='seal'?'Deactivate seal':n?.entry.type==='exit'?'Test escape':'Interact';if(room==='boss'&&!state.boss)setMusic('boss');if(board)drawMap()}
+function step(p){if([...gatesMesh.values()].some(o=>o.userData.opening!=null)){message('Wait for the concealed passage to open');queue=[];return}if(!walkable(...p,state,blocked)){message('Blocked: wall, furnishing or locked gate');queue=[];return}const h=dirs.findIndex(([x,z])=>pos[0]+x===p[0]&&pos[1]+z===p[1]);if(h<0)return;heading=h;motion={from:[...pos],to:p,t:performance.now()};$('interact').disabled=true}
 function manual(sign=1){if(motion||queue.length)return;const [dx,dz]=dirs[heading];step([pos[0]+dx*sign,pos[1]+dz*sign])}
 $('forward').onclick=()=>manual();$('back').onclick=()=>manual(-1);$('left').onclick=()=>{if(!motion)heading=(heading+3)%4};$('right').onclick=()=>{if(!motion)heading=(heading+1)%4};$('interact').onclick=interact;
-const canvas=$('map'),ctx=canvas.getContext('2d');let transform;
-function drawMap(){const d=Math.min(devicePixelRatio,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);const pad=60,scale=Math.min((innerWidth-2*pad)/data.mapWidth,(innerHeight-2*pad)/data.mapHeight);const ox=(innerWidth-scale*data.mapWidth)/2,oz=(innerHeight-scale*data.mapHeight)/2;transform={scale,ox,oz};ctx.fillStyle='#0d0c0a';ctx.fillRect(0,0,innerWidth,innerHeight);for(const [k,c] of cells){const [x,z]=k.split(',').map(Number);ctx.fillStyle=blocked.has(k)?'#383028':c.room===cells.get(key(...pos))?.room?'#746145':visited.has(c.room)?'#514738':c.room?'#332e29':'#635846';ctx.fillRect(ox+x*scale,oz+z*scale,scale-.5,scale-.5)}
- for(const c of data.connections.filter(c=>!c.gate&&['atrium','boss'].includes(c.toRoom))){
- const p=c.tiles[c.tiles.length-1],alongX=c.tiles[0][0]!==c.tiles.at(-1)[0],g=roomGroups.get('passages');
- decorate(g,'arch-doorway',[2.65,3.15,1.1],[p[0]*2,0,p[1]*2],alongX?Math.PI/2:0);
-}
-for(const [k,g] of gates){if(state.opened.has(g.id))continue;ctx.fillStyle=g.gate==='secret'?'#9062ac':'#d6a252';ctx.fillRect(ox+g.x*scale,oz+g.z*scale,scale,scale)}
- for(const f of features.values()){if(state.claimed.has(f.id))continue;ctx.fillStyle=f.type==='seal'?'#bc96fa':f.type==='boss'?'#e67656':f.type==='trap'?'#a95050':'#ead6a9';ctx.beginPath();ctx.arc(ox+(f.x+.5)*scale,oz+(f.z+.5)*scale,Math.max(2,scale*.23),0,Math.PI*2);ctx.fill()}
- ctx.fillStyle='#f6e4b8';ctx.textAlign='center';ctx.font=Math.max(8,Math.min(12,scale*.77))+'px Georgia';for(const r of data.rooms){const cx=r.tiles.reduce((a,v)=>a+v[0],0)/r.tiles.length,cz=r.tiles.reduce((a,v)=>a+v[1],0)/r.tiles.length;ctx.fillText(r.name,ox+(cx+.5)*scale,oz+(cz+.5)*scale)}
+const canvas=$('map'),ctx=canvas.getContext('2d');let transform,exploreMap=false,seenCells=new Set();
+$('mapmode').onclick=()=>{exploreMap=!exploreMap;$('mapmode').textContent=exploreMap?'Full map':'Explore map';if(board)drawMap()};
+function drawMap(){const d=Math.min(devicePixelRatio,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);const pad=60,scale=Math.min((innerWidth-2*pad)/data.mapWidth,(innerHeight-2*pad)/data.mapHeight);const ox=(innerWidth-scale*data.mapWidth)/2,oz=(innerHeight-scale*data.mapHeight)/2;transform={scale,ox,oz};ctx.fillStyle='#0d0c0a';ctx.fillRect(0,0,innerWidth,innerHeight);for(const [k,c] of cells){if(exploreMap&&!seenCells.has(k))continue;const [x,z]=k.split(',').map(Number);ctx.fillStyle=blocked.has(k)?'#383028':c.room===cells.get(key(...pos))?.room?'#746145':visited.has(c.room)?'#514738':c.room?'#332e29':'#635846';ctx.fillRect(ox+x*scale,oz+z*scale,scale-.5,scale-.5)}
+for(const [k,g] of gates){if(state.opened.has(g.id)||exploreMap&&(g.gate==='secret'||!seenCells.has(k)))continue;ctx.fillStyle=g.gate==='secret'?'#9062ac':'#d6a252';ctx.fillRect(ox+g.x*scale,oz+g.z*scale,scale,scale)}
+ for(const f of features.values()){if(state.claimed.has(f.id)||exploreMap&&!seenCells.has(key(f.x,f.z)))continue;ctx.fillStyle=f.type==='seal'?'#bc96fa':f.type==='boss'?'#e67656':f.type==='trap'?'#a95050':'#ead6a9';ctx.beginPath();ctx.arc(ox+(f.x+.5)*scale,oz+(f.z+.5)*scale,Math.max(2,scale*.23),0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle='#f6e4b8';ctx.textAlign='center';ctx.font=Math.max(8,Math.min(12,scale*.77))+'px Georgia';for(const r of data.rooms){if(exploreMap&&!visited.has(r.id))continue;const cx=r.tiles.reduce((a,v)=>a+v[0],0)/r.tiles.length,cz=r.tiles.reduce((a,v)=>a+v[1],0)/r.tiles.length;ctx.fillText(r.name,ox+(cx+.5)*scale,oz+(cz+.5)*scale)}
  ctx.fillStyle='#81d6b9';ctx.beginPath();ctx.arc(ox+(pos[0]+.5)*scale,oz+(pos[1]+.5)*scale,scale*.4,0,Math.PI*2);ctx.fill();
 }
-canvas.addEventListener('pointerdown',e=>{if(!board||motion||queue.length||!transform)return;const {scale,ox,oz}=transform,p=[Math.floor((e.clientX-ox)/scale),Math.floor((e.clientY-oz)/scale)];let path=route(pos,p,state,blocked);if(!path){const adjacent=dirs.map(([dx,dz])=>route(pos,[p[0]+dx,p[1]+dz],state,blocked)).filter(Boolean).sort((a,b)=>a.length-b.length);path=adjacent[0]}if(!path){message('No accessible route — find the necessary key or passage');return}queue=path;message('Following route · '+queue.length+' tiles');if(queue.length)step(queue.shift())});
-$('board').onclick=()=>{board=!board;canvas.style.display=board?'block':'none';$('board').textContent=board?'First person':'Board view';if(board)drawMap()};
+canvas.addEventListener('pointerdown',e=>{if(!board||motion||queue.length||!transform)return;const {scale,ox,oz}=transform,p=[Math.floor((e.clientX-ox)/scale),Math.floor((e.clientY-oz)/scale)];if(exploreMap&&!seenCells.has(key(...p))){message('Explore the next passage in first person');return}const mapBlocked=exploreMap?new Set([...blocked,...[...cells.keys()].filter(k=>!seenCells.has(k))]):blocked;let path=route(pos,p,state,mapBlocked);if(!path){const adjacent=dirs.map(([dx,dz])=>route(pos,[p[0]+dx,p[1]+dz],state,mapBlocked)).filter(Boolean).sort((a,b)=>a.length-b.length);path=adjacent[0]}if(!path){message('No accessible route — find the necessary key or passage');return}queue=path;message('Following route · '+queue.length+' tiles');if(queue.length)step(queue.shift())});
+$('board').onclick=()=>{board=!board;canvas.style.display=board?'block':'none';$('board').textContent=board?'First person':'Board view';$('mapmode').hidden=!board;if(board)drawMap()};
 $('reset').onclick=()=>location.reload();document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowUp'||e.key==='w')manual();if(e.key==='ArrowDown'||e.key==='s')manual(-1);if(e.key==='ArrowLeft'||e.key==='a')$('left').click();if(e.key==='ArrowRight'||e.key==='d')$('right').click();if(e.key===' '||e.key==='e')interact();if(e.key==='m')$('board').click()});
 window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(board)drawMap()});
 const desired=new T.Quaternion();function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;let px=pos[0],pz=pos[1];if(motion){let t=Math.min(1,(now-motion.t)/250);let p=t*t*(3-2*t);px=T.MathUtils.lerp(motion.from[0],motion.to[0],p);pz=T.MathUtils.lerp(motion.from[1],motion.to[1],p);if(t===1){pos=motion.to;motion=null;update();if(queue.length)step(queue.shift())}}
- camera.position.set(px*2,1.65,pz*2);desired.setFromAxisAngle(new T.Vector3(0,1,0),-heading*Math.PI/2);camera.quaternion.slerp(desired,Math.min(1,dt*14));lamp.position.set(px*2,2.45,pz*2);for(const g of featureMesh.values())for(const o of g.children)if(o.userData.spin){o.rotation.y+=dt*.6*(o.userData.spinSign||1);if(o.userData.keySpin){o.rotation.x=.24*Math.sin(now*.0005);o.rotation.z=.3*Math.cos(now*.00037)}};if(mixer)mixer.update(dt);if(!board)renderer.render(scene,camera)}
+ camera.position.set(px*2,1.65,pz*2);desired.setFromAxisAngle(new T.Vector3(0,1,0),-heading*Math.PI/2);camera.quaternion.slerp(desired,Math.min(1,dt*14));lamp.position.set(px*2,2.45,pz*2);for(const g of featureMesh.values())for(const o of g.children)if(o.userData.spin){o.rotation.y+=dt*.6*(o.userData.spinSign||1);if(o.userData.keySpin){o.rotation.x=.24*Math.sin(now*.0005);o.rotation.z=.3*Math.cos(now*.00037)}};for(const o of gatesMesh.values())if(o.userData.opening!=null){const t=Math.min(1,(now-o.userData.opening)/850);o.position.y=o.userData.startY-3.4*t*t*(3-2*t);if(t===1){o.visible=false;delete o.userData.opening;}}if(mixer)mixer.update(dt);if(!board)renderer.render(scene,camera)}
 if(new URLSearchParams(location.search).has('test'))window.labTest={get state(){return state},get pos(){return pos},get motion(){return motion},get queue(){return queue},get bossLoaded(){return bossLoaded},get modelStats(){return modelStats},blocked,nearby,interact,routeTo(p){const path=route(pos,p,state,blocked);if(!path)return false;queue=path;if(queue.length)step(queue.shift());return true},face(h){heading=h}};camera.quaternion.setFromAxisAngle(new T.Vector3(0,1,0),0);update();$('boot').hidden=true;requestAnimationFrame(frame);
 }catch(e){$('boot').innerHTML='<strong>Environment lab could not start</strong><p></p>';$('boot').querySelector('p').textContent=e.message;console.error(e)}

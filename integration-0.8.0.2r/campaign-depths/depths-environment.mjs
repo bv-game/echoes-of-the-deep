@@ -47,10 +47,11 @@ for(const p of portalList)for(const sign of [-1,1]){
  const x=p.arrival[0]+p.side[0]*sign,z=p.arrival[1]+p.side[1]*sign;
  portalSideWalls.set(key(x,z),{p,sign});
 }
+const skirtRects=[];
 function wallStrip(g,X,Z,dx,dz,bottom,top,width=2,shiftX=0,shiftZ=0,skirt=false){
  const a=dx?-dx*Math.PI/2:dz===1?Math.PI:0;
  plane(g,X+dx+shiftX,(bottom+top)/2,Z+dz+shiftZ,width,top-bottom,g.userData.wallMaterial||stone,0,a);
- if(skirt)box(g,X+dx*.94+shiftX,.12,Z+dz*.94+shiftZ,dx?.12:width,.24,dx?width:.12,darkStone);
+ if(skirt){const x=X+dx*.94+shiftX,z=Z+dz*.94+shiftZ,w=dx?.12:width,d=dx?width:.12;skirtRects.push({g,x,z,w,d,dx});}
 }
 for(const [k,c] of cells){
  const [x,z]=k.split(',').map(Number),X=x*2,Z=z*2,h=c.height,g=c.room?roomGroups.get(c.room):passageGroups.get(k),portal=portalByPassage.get(k),flank=portalSideWalls.get(k);
@@ -83,6 +84,20 @@ for(const [k,c] of cells){
  }
 }
 
+// Give horizontal trims priority at right-angle joins; subtract overlapping
+// intervals from vertical trims. This removes coplanar top-face flicker while
+// preserving the exact wall plane and walkable grid.
+const trimPieces=[];
+const overlap=(a,b,c,d)=>Math.min(b,d)-Math.max(a,c)>1e-7;
+for(const r of skirtRects){
+ let ranges=[[r.z-r.d/2,r.z+r.d/2]];
+ if(r.dx)for(const q of skirtRects){
+  if(q.dx||!overlap(r.x-r.w/2,r.x+r.w/2,q.x-q.w/2,q.x+q.w/2))continue;
+  const a=q.z-q.d/2,b=q.z+q.d/2;
+  ranges=ranges.flatMap(([lo,hi])=>!overlap(lo,hi,a,b)?[[lo,hi]]:[[lo,Math.min(hi,a)],[Math.max(lo,b),hi]].filter(([x,y])=>y-x>1e-7));
+ }
+ for(const [lo,hi] of ranges){const z=(lo+hi)/2,d=hi-lo;box(r.g,r.x,.12,z,r.w,.24,d,darkStone);trimPieces.push({x:r.x,z,w:r.w,d,dx:r.dx});}
+}
 // Merge walls/floors separately from ceiling geometry. The board camera must
 // hide actual attached roof meshes, not the detached source tiles.
 const roofSources=new Set(roofs),mergedRoofs=[];
@@ -289,7 +304,7 @@ for(const [k,f] of features){const g=new T.Group();roomGroups.get(f.room).add(g)
 
 // No lab boss model is inserted. Real gameplay creates and rigs its enemy actor.
 // The boss entry condition remains a hard grid guard until all objectives are met.
-return {data,cells,gates,features,roomGroups,passageGroups,roofs,gatesMesh,featureMesh,blocked,modelStats,
+return {data,cells,gates,features,roomGroups,passageGroups,roofs,gatesMesh,featureMesh,blocked,modelStats,trimPieces,
  ready:Promise.allSettled(modelJobs),newState,gateReady,canEnterBoss:canTestBoss,canEscape,
  walkable:(x,z,state)=>walkable(x,z,state,blocked),
  route:(start,end,state)=>route(start,end,state,blocked),

@@ -27,6 +27,24 @@ function plane(g,x,y,z,w,h,m,rx,ry){const geo=new T.PlaneGeometry(w,h);const uv=
 const portalList=data.architecturalPortals.map(p=>({...p,side:[-p.direction[1],p.direction[0]],extra:(p.width-2)/2,arrival:[p.passage[0]+p.direction[0],p.passage[1]+p.direction[1]]}));
 const portalByPassage=new Map(portalList.map(p=>[key(...p.passage),p]));
 const portalSideWalls=new Map();
+const niches=new Map(furnishings.filter(f=>f[3]==='wall-niche').map(([room,x,z,type,rot])=>[key(x,z),{room,x,z,rot,dx:-Math.round(Math.sin(rot)),dz:-Math.round(Math.cos(rot))}]));
+const insetGroups=[];
+function insetWall(g,X,Z,h,n){
+ const wrap=new T.Group();g.add(wrap);wrap.position.set(X+n.dx,0,Z+n.dz);wrap.rotation.y=n.rot;
+ const width=1.92,height=Math.min(3.12,h-.12);
+ // The opening is cut to the projected outline of the actual model. The surrounding
+ // blocks stay at the original wall plane, and continuous masonry seals the recess.
+ const outline=new T.Shape();outline.moveTo(-1,0);outline.lineTo(1,0);outline.lineTo(1,h);outline.lineTo(-1,h);outline.closePath();
+ const hole=new T.Path();data.nicheOutline.forEach(([x,y],i)=>i?hole.lineTo(x*width,y*height):hole.moveTo(x*width,y*height));hole.closePath();outline.holes.push(hole);
+ const geo=new T.ShapeGeometry(outline),pos=geo.attributes.position,uv=geo.attributes.uv;
+ for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+1)/2,pos.getY(i)/2);
+ mesh(wrap,geo,stone,0,0,0);
+ plane(wrap,0,h/2,-.44,2,h,stone,0,0);
+ // Solid fallback covers the recess if the downloaded model is unavailable.
+ const fallback=plane(wrap,0,h/2,.004,2,h,stone,0,0);
+ insetGroups.push({wrap,width,height,fallback});
+}
+
 for(const p of portalList)for(const sign of [-1,1]){
  const x=p.arrival[0]+p.side[0]*sign,z=p.arrival[1]+p.side[1]*sign;
  portalSideWalls.set(key(x,z),{p,sign});
@@ -43,6 +61,8 @@ for(const [k,c] of cells){
  for(const [dx,dz] of dirs){
   const n=cells.get(key(x+dx,z+dz));
   if(!n){
+   const niche=niches.get(k);
+   if(niche&&niche.dx===dx&&niche.dz===dz){insetWall(g,X,Z,h,niche);continue}
    if(portal&&dx*portal.direction[0]+dz*portal.direction[1]===0)continue;
    if(flank&&dx===-flank.p.direction[0]&&dz===-flank.p.direction[1]){
     const {p,sign}=flank,sx=p.side[0]*sign,sz=p.side[1]*sign;
@@ -78,7 +98,19 @@ for(const g of roomGroups.values()){
  }
 }
 const modelCache=new Map(),modelStats={loaded:0,failed:0};
-function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load('./assets/furnishings/'+name+'.glb',g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
+function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load((name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'./assets/furnishings/')+name+'.glb',g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
+for(const {wrap,width,height,fallback} of insetGroups){
+ if(!webgl)continue;
+ asset('wall-niche').then(original=>{
+  const model=original.clone(true);model.updateMatrixWorld(true);
+  const b=new T.Box3().setFromObject(model),d=b.getSize(new T.Vector3()),mid=b.getCenter(new T.Vector3());
+  const sx=width/d.x,sy=height/d.y,sz=.40/d.z;
+  model.scale.set(sx,sy,sz);
+  // Max front extent is just 7.5cm out of the wall. The hollow face sits behind it.
+  model.position.set(-mid.x*sx,-b.min.y*sy,.075-b.max.z*sz);
+  wrap.add(model);fallback.visible=false;modelStats.loaded++;
+ }).catch(e=>{modelStats.failed++;console.warn('Inset masonry fallback',e)});
+}
 // All models are fitted to their reserved tile or overhead span, using actual world bounds.
 function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=null,spin=false,anchor=null){
  if(!webgl)return;
@@ -97,8 +129,79 @@ function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=
  }).catch(e=>{modelStats.failed++;console.warn('Furnishing fallback:',name,e)});
 }
 
-function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==room||features.has(k)||blocked.has(k))return;blocked.add(k);if(type==='clearance')return;const g=new T.Group();roomGroups.get(room).add(g);g.position.set(x*2,0,z*2);g.rotation.y=rot;
- if(type==='shelf'){box(g,0,1.25,0,1.5,2.5,.48,wood);for(let j=0;j<4;j++){box(g,0,.25+j*.57,.25,1.5,.07,.62,wood);for(let i=0;i<7;i++)box(g,-.6+i*.19,.47+j*.57,.35,.12,.35-(i%3)*.035,.28,i%3===0?gold:i%3===1?darkStone:blue)}}
+const bookColors=[0x63392a,0x43352b,0x564b30,0x354b43,0x343c56,0x715741,0x4e2934].map(color=>new T.MeshStandardMaterial({color,roughness:.93}));
+const pages=new T.MeshStandardMaterial({color:0xb5a07b,roughness:1}),bookBand=new T.MeshStandardMaterial({color:0x94744a,roughness:.84});
+const bookBatches=new Map();
+function book(g,x,y,z,w,h,d,color,flat=false,tilt=0){
+ const v=new T.Group();g.add(v);v.position.set(x,y,z);
+ if(flat)v.rotation.y=tilt;else v.rotation.z=tilt;
+ if(flat){
+  box(v,0,h/2,0,w,h*.64,d*.93,pages);
+  for(const yy of [.09,.91])box(v,0,h*yy,0,w*1.03,h*.18,d,color);
+  box(v,0,h/2,d*.46,w,h,d*.08,color);
+ }else{
+  box(v,0,h/2,-.01,w*.74,h*.94,d*.90,pages);
+  for(const xx of [-.44,.44])box(v,w*xx,h/2,0,w*.12,h,d,color);
+  box(v,0,h/2,d*.46,w,h,d*.09,color);
+  if(w>.07){box(v,0,h*.20,d*.513,w*.86,.012,.008,bookBand);box(v,0,h*.78,d*.513,w*.86,.012,.008,bookBand)}
+ }
+}
+function bookcase(g,room,x,z,rot){
+ let seed=((x+1)*73856093^(z+1)*19349663)>>>0;
+ const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const scale=1.38,depth=.30*scale;
+ const rearX=-Math.round(Math.sin(rot)),rearZ=-Math.round(Math.cos(rot));
+ const wall=!cells.has(key(x+rearX,z+rearZ)),cz=wall?-1+depth/2+.018:-.16;
+ const shelf=new T.Group();g.add(shelf);shelf.position.z=cz;
+ const fallback=[];fallback.push(box(shelf,0,1.40,-.19,1.38,2.8,.04,wood));
+ for(const xx of [-.66,.66])fallback.push(box(shelf,xx,1.40,0,.06,2.8,depth,wood));
+ for(const yy of [.035,.51,1,1.49,1.99])fallback.push(box(shelf,0,yy*scale,0,1.32,.055,depth,wood));
+ decorate(shelf,'bookcase',[1.38,2.8152,.414],[0,0,0],0,fallback);
+ const volumes=new T.Group();shelf.add(volumes);
+ // All bookcases have at least one entirely empty shelf, with several partial clusters.
+ const empty=Math.floor(rand()*4);
+ for(let j=0;j<4;j++){
+  if(j===empty||rand()<.20)continue;
+  const base=[.056,.544,1.034,1.524][j]*scale;
+  let cursor=-.60+rand()*.24, count=2+Math.floor(rand()*8);
+  for(let i=0;i<count;i++){
+   const w=.055+rand()*.075,h=.25+rand()*.20,d=.23+rand()*.10;
+   if(cursor+w>.61)break;
+   book(volumes,cursor+w/2,base,.045-rand()*.06,w,h,d,bookColors[Math.floor(rand()*bookColors.length)]);
+   cursor+=w+.012+rand()*.022;
+   if(i===Math.floor(count/2)&&rand()<.7)cursor+=.09+rand()*.08;
+  }
+  if(cursor<.34&&rand()<.7){
+   for(let n=0;n<1+Math.floor(rand()*2);n++)book(volumes,cursor+.14,base+n*.052,.035,.25,.052,.20,bookColors[Math.floor(rand()*bookColors.length)],true,(rand()-.5)*.22);
+  }
+ }
+ // Debris stays inside the case's already reserved square (no new blocking tiles).
+ if(rand()<.68){
+  const debris=new T.Group();g.add(debris);
+  for(let n=0,c=2+Math.floor(rand()*4);n<c;n++){
+   const xx=-.53+rand()*1.06,zz=Math.min(.80,Math.max(cz+depth/2+.16,cz+depth/2+.17+rand()*.35));
+   book(debris,xx,.012+n*.047,zz,.23+rand()*.10,.047,.19+rand()*.07,bookColors[Math.floor(rand()*bookColors.length)],true,(rand()-.5)*2.5);
+  }
+  // Lower each floor book individually unless it overlaps another, avoiding a floating pile.
+  for(let i=0;i<debris.children.length;i++){
+   const v=debris.children[i];v.position.y=.008;
+   for(let j=0;j<i;j++){const other=debris.children[j];if(Math.abs(v.position.x-other.position.x)<.25&&Math.abs(v.position.z-other.position.z)<.22)v.position.y=Math.max(v.position.y,other.position.y+.048)}
+  }
+ }
+ // Batch the small decorative book meshes at room scale, retaining local coordinates.
+ let list=bookBatches.get(room);if(!list)bookBatches.set(room,list=[]);
+ for(const group of g.children)if(group===shelf)list.push(volumes);else if(group.isGroup)list.push(group);
+}
+function mergeBookBatches(){
+ for(const [room,groups] of bookBatches){
+  const root=roomGroups.get(room),byMaterial=new Map();root.updateMatrixWorld(true);
+  const inv=root.matrixWorld.clone().invert();
+  for(const group of groups){group.traverse(o=>{if(!o.isMesh)return;let list=byMaterial.get(o.material);if(!list)byMaterial.set(o.material,list=[]);list.push(o.geometry.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld)))});group.removeFromParent()}
+  for(const [material,list] of byMaterial){const merged=Utils.mergeGeometries(list);if(merged)root.add(new T.Mesh(merged,material));list.forEach(v=>v.dispose())}
+ }
+}
+function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==room||features.has(k)||blocked.has(k)||type==='wall-niche')return;blocked.add(k);if(type==='clearance')return;const g=new T.Group();roomGroups.get(room).add(g);g.position.set(x*2,0,z*2);g.rotation.y=rot;
+ if(type==='shelf')bookcase(g,room,x,z,rot);
  if(type==='pillar'||type==='arch-pier'){box(g,0,.18,0,1.12,.36,1.12,darkStone);mesh(g,new T.CylinderGeometry(.38,.48,5.5,10),stone,0,3.05,0);box(g,0,5.9,0,1.15,.35,1.15,darkStone)}
  if(type==='statue'||type==='armour'){box(g,0,.18,0,1.15,.36,1.15,darkStone);const m=type==='armour'?iron:darkStone;for(const dx of [-.19,.19]){box(g,dx,.73,0,.22,.85,.28,m);box(g,dx*2.05,1.48,0,.2,.7,.23,m)}box(g,0,1.4,0,.62,.77,.38,m);mesh(g,new T.SphereGeometry(.23,10,8),m,0,1.99,0);if(type==='armour')box(g,0,2.02,.21,.31,.08,.08,gold)}
  if(type==='table'){box(g,0,.85,0,1.52,.13,1.06,wood);for(const xx of [-.61,.61])for(const zz of [-.39,.39])box(g,xx,.42,zz,.12,.82,.12,wood);decorate(g,room==='annex'?'scroll-02':'scroll-01',[.5,.16,.6],[0,.92,0])}
@@ -110,7 +213,7 @@ function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==r
   const fallback=box(g,corner?-.08:0,1.2,-.25,corner?1.8:2.8,2.4,1.48,darkStone);
   decorate(g,type,corner?[1.92,3.2,1.92]:[3.05,3.2,1.84],[0,0,0],0,[fallback],null,false,corner?'rear-corner':'rear-wall');
  }
- if(['demon-statue','mother-child-statue','brazier-pier','wall-niche'].includes(type)){
+ if(['demon-statue','mother-child-statue','brazier-pier'].includes(type)){
   const foot=box(g,0,.12,0,1.58,.24,1.58,darkStone);
   const fallback=box(g,0,.84,0,1.25,1.2,1.15,darkStone);
   decorate(g,type,[type==='castle-fireplace'?3.05:1.84,type.includes('fireplace')?3.2:2.7,1.84],[0,.24,0],0,[fallback]);
@@ -118,6 +221,7 @@ function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==r
  }
 }
 for(const args of furnishings)furnish(...args);
+mergeBookBatches();
 for(const [room,z] of [['atrium',26],['atrium',33],['boss',4],['boss',11]]){
  const g=roomGroups.get(room);
  decorate(g,'church-rib',[8,6.8,.9],[46,5.15,z*2],0,[],stone);
@@ -140,26 +244,45 @@ for(const [k,g] of gates){
   box(o,0,1.34,0,1.68,2.68,.24,wood);for(const y of [.35,2.2])box(o,0,y,.14,1.7,.12,.09,iron);box(o,.56,1.18,.16,.15,.25,.09,gold);
   decorate(o,'medieval-gate',[1.84,2.8,.4],[0,0,0],0,[...o.children]);
  }
- gatesMesh.set(g.id,o);
+ o.userData.gateId=g.id;gatesMesh.set(g.id,o);
 }
 for(const [k,f] of features){const g=new T.Group();roomGroups.get(f.room).add(g);g.position.set(f.x*2,0,f.z*2);featureMesh.set(f.id,g);if(['seal','book','key','chest','merchant','boss'].includes(f.type))blocked.add(k);
  if(f.type==='seal'||f.type==='book'||f.type==='key'){box(g,0,.16,0,.92,.32,.92,darkStone);box(g,0,.54,0,.59,.62,.59,stone);box(g,0,.88,0,1,.12,1,darkStone);if(f.type==='seal'){const o=mesh(g,new T.OctahedronGeometry(.4),purple,0,1.35,0);o.userData.spin=true;decorate(g,'floor-lever',[.58,.6,.58],[.49,0,.39])}else if(f.type==='book'){box(g,0,1,0,.62,.12,.45,wood);box(g,0,1.08,0,.54,.045,.39,gold)}else{const o=mesh(g,new T.TorusGeometry(.12,.038,8,16),gold,0,1.23,0);box(g,0,1.02,0,.055,.25,.055,gold);box(g,.06,.94,0,.12,.06,.06,gold);decorate(g,f.id==='silver'?'enchanted-key':'ornate-key',[.53,.54,.53],[0,1.02,0],0,g.children.slice(3),null,true)}}
  if(f.type==='chest'){box(g,0,.32,0,1.15,.64,.81,wood);box(g,0,.73,0,1.2,.2,.85,wood);for(const xx of [-.39,.39])box(g,xx,.42,.42,.1,.67,.06,iron);box(g,0,.54,.45,.2,.14,.07,gold)}
  if(f.type==='trap')box(g,0,.018,0,1.45,.036,1.45,iron);
- if(f.type==='merchant'){box(g,0,.54,0,1.45,1.08,.83,wood);box(g,0,1.11,0,1.6,.08,.95,wood);box(g,0,2.2,-.52,1.8,.14,1.4,blue)}
+ if(f.type==='merchant'){
+  const stall=data.merchantStall;
+  for(const t of stall.footprint)blocked.add(key(...t));
+  g.position.set(stall.centre[0]*2,0,stall.centre[1]*2);g.rotation.y=stall.rotation;
+  const old=[box(g,0,.53,0,2.48,1.06,1.38,wood),box(g,0,1.05,0,2.58,.1,1.50,wood),box(g,0,2.65,0,2.68,.16,1.84,blue)];
+  decorate(g,'merchant-stall-'+stall.theme,stall.fit,[0,0,0],0,old);
+ }
  if(f.type==='exit'){for(let i=0;i<5;i++)box(g,0,.05+i*.09,-.65+i*.3,1.58,.1+i*.18,.31,darkStone)}
 }
 let mixer=null,bossLoaded=false;
 const bossGroup=featureMesh.get('boss');new GLTFLoader().load('./assets/arcane-sentinel-candidate.glb',gltf=>{const m=gltf.scene,b=new T.Box3().setFromObject(m),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),scale=2.5/s.y;m.scale.setScalar(scale);m.position.set(-c.x*scale,-b.min.y*scale,-c.z*scale);bossGroup.add(m);mixer=new T.AnimationMixer(m);const idle=gltf.animations.find(a=>a.name.toLowerCase()==='idle');if(idle)mixer.clipAction(idle).play();bossLoaded=true;},undefined,()=>{box(bossGroup,0,1.2,0,.8,2.4,.6,iron);message('Sentinel model failed to load — placeholder shown')});
 let state=newState(),pos=[...data.start],heading=0,board=false,queue=[],motion=null,visited=new Set(),last=performance.now();
+const stonePrimary=new Audio('../../sound-lav-v2-1/578490.mp3'),stoneFallback=new Audio('./sfx/stone-slab-fallback.mp3');
+for(const a of [stonePrimary,stoneFallback]){a.preload='auto';a.volume=.78}
+let stonePlaying=null;
+function playStone(){
+ const start=a=>{stonePlaying=a;a.currentTime=0;return a.play()};
+ const chosen=stonePrimary.readyState>=2?stonePrimary:stoneFallback;
+ start(chosen).catch(()=>{if(chosen!==stoneFallback)start(stoneFallback).catch(()=>{})});
+}
+function stopStone(){if(stonePlaying){stonePlaying.pause();stonePlaying=null}}
+const openingNow=()=>[...gatesMesh.values()].some(o=>o.userData.opening!=null);
 const music=new Audio();music.loop=true;music.volume=.34;let musicOn=false,musicMode='';
 function setMusic(mode){if(!musicOn)return;if(mode===musicMode)return;musicMode=mode;music.src='./music/q04-arcane-sentinel-'+mode+'-v3.mp3';music.loop=mode!=='victory';music.play().catch(()=>{});}
 music.onended=()=>setMusic('ambient');
 $('music').onclick=()=>{musicOn=!musicOn;$('music').textContent='Music: '+(musicOn?'on':'off');if(musicOn){musicMode='';setMusic(cells.get(key(...pos))?.room==='boss'&&!state.boss?'boss':'ambient')}else music.pause()};
 function message(s){$('message').textContent=s}
-function nearby(){const candidates=[];for(const [k,g] of gates)if(!state.opened.has(g.id)&&Math.abs(g.x-pos[0])+Math.abs(g.z-pos[1])<=1)candidates.push({kind:'gate',entry:g,d:Math.abs(g.x-pos[0])+Math.abs(g.z-pos[1])});for(const f of features.values())if(!state.claimed.has(f.id)&&Math.abs(f.x-pos[0])+Math.abs(f.z-pos[1])<=1)candidates.push({kind:'feature',entry:f,d:Math.abs(f.x-pos[0])+Math.abs(f.z-pos[1])});const [dx,dz]=dirs[heading];return candidates.sort((a,b)=>a.d-b.d||Number(b.entry.x===pos[0]+dx&&b.entry.z===pos[1]+dz)-Number(a.entry.x===pos[0]+dx&&a.entry.z===pos[1]+dz))[0]}
-function interact(){if(motion||queue.length)return;const n=nearby();if(!n){message('Nothing to interact with nearby');return}const f=n.entry;
- if(n.kind==='gate'){if(f.gate!=='secret'&&!gateReady(f,state)){message('Locked: needs '+f.gate);return}state.opened.add(f.id);const gateObject=gatesMesh.get(f.id);if(f.gate==='secret'){gateObject.userData.opening=performance.now();gateObject.userData.startY=gateObject.position.y;}else gateObject.visible=false;message(f.gate==='secret'?'Secret passage uncovered':'Gate opened');update();return}
+function nearby(){const candidates=[];for(const [k,g] of gates)if(!state.opened.has(g.id)&&Math.abs(g.x-pos[0])+Math.abs(g.z-pos[1])<=1)candidates.push({kind:'gate',entry:g,d:Math.abs(g.x-pos[0])+Math.abs(g.z-pos[1])});for(const f of features.values()){
+ const distance=f.type==='merchant'?Math.min(...data.merchantStall.footprint.map(([x,z])=>Math.abs(x-pos[0])+Math.abs(z-pos[1]))):Math.abs(f.x-pos[0])+Math.abs(f.z-pos[1]);
+ if(!state.claimed.has(f.id)&&distance<=1)candidates.push({kind:'feature',entry:f,d:distance});
+ }const [dx,dz]=dirs[heading];return candidates.sort((a,b)=>a.d-b.d||Number(b.entry.x===pos[0]+dx&&b.entry.z===pos[1]+dz)-Number(a.entry.x===pos[0]+dx&&a.entry.z===pos[1]+dz))[0]}
+function interact(){if(motion||queue.length||openingNow())return;const n=nearby();if(!n){message('Nothing to interact with nearby');return}const f=n.entry;
+ if(n.kind==='gate'){if(f.gate!=='secret'&&!gateReady(f,state)){message('Locked: needs '+f.gate);return}const gateObject=gatesMesh.get(f.id);if(f.gate==='secret'){gateObject.userData.opening=performance.now();gateObject.userData.startY=gateObject.position.y;playStone();message('The stone panel grinds open…');}else{state.opened.add(f.id);gateObject.visible=false;message('Gate opened');}update();return}
  if(f.type==='boss'){if(!canTestBoss(state)){message('Recover the grimoire and destroy all three seals before testing the boss exit.');return}state.boss=true;bossGroup.visible=false;setMusic('victory');message('Boss marked defeated for route testing (no combat simulation).')}
  else if(f.type==='exit'){if(!canEscape(state)){message('Complete all required objectives first');return}state.escaped=true;message('Route validated: exit reached. Campaign save unchanged.')}
  else if(f.type==='seal'){state.seals.add(f.id);message(f.name+' deactivated')}
@@ -169,8 +292,8 @@ function interact(){if(motion||queue.length)return;const n=nearby();if(!n){messa
  else message(f.name+' inspected — loot is not awarded in this lab');
  state.claimed.add(f.id);if(!['exit','merchant','trap','chest','boss'].includes(f.type))featureMesh.get(f.id).visible=false;update();
 }
-function update(){const room=cells.get(key(...pos))?.room;const r=data.rooms.find(r=>r.id===room);if(room)visited.add(room);for(const [k,c] of cells){const [x,z]=k.split(',').map(Number),g=gates.get(k);if(g?.gate==='secret'&&!state.opened.has(g.id))continue;if((room&&c.room===room)||Math.abs(x-pos[0])+Math.abs(z-pos[1])<=1)seenCells.add(k);}for(const r of data.rooms)roomGroups.get(r.id).visible=r.tiles.some(([x,z])=>Math.abs(x-pos[0])+Math.abs(z-pos[1])<=17);$('status').textContent=r?.name||'Connecting passage';$('objective').textContent='Grimoire '+(state.items.has('grimoire')?'✓':'○')+'\nArcane seals '+state.seals.size+'/3\nKeys '+['bronze','silver','obsidian'].filter(i=>state.items.has(i)).length+'/3\nSentinel '+(state.boss?'✓':'○')+' · Escape '+(state.escaped?'✓':'○');const n=nearby();$('interact').disabled=!n||!!motion||queue.length>0;$('interact').textContent=n?.kind==='gate'?(n.entry.gate==='secret'?'Search wall':'Open gate'):n?.entry.type==='boss'?'Test boss defeat':n?.entry.type==='seal'?'Deactivate seal':n?.entry.type==='exit'?'Test escape':'Interact';if(room==='boss'&&!state.boss)setMusic('boss');if(board)drawMap()}
-function step(p){if([...gatesMesh.values()].some(o=>o.userData.opening!=null)){message('Wait for the concealed passage to open');queue=[];return}if(!walkable(...p,state,blocked)){message('Blocked: wall, furnishing or locked gate');queue=[];return}const h=dirs.findIndex(([x,z])=>pos[0]+x===p[0]&&pos[1]+z===p[1]);if(h<0)return;heading=h;motion={from:[...pos],to:p,t:performance.now()};$('interact').disabled=true}
+function update(){const room=cells.get(key(...pos))?.room;const r=data.rooms.find(r=>r.id===room);if(room)visited.add(room);for(const [k,c] of cells){const [x,z]=k.split(',').map(Number),g=gates.get(k);if(g?.gate==='secret'&&!state.opened.has(g.id))continue;if((room&&c.room===room)||Math.abs(x-pos[0])+Math.abs(z-pos[1])<=1)seenCells.add(k);}for(const r of data.rooms)roomGroups.get(r.id).visible=r.tiles.some(([x,z])=>Math.abs(x-pos[0])+Math.abs(z-pos[1])<=17);$('status').textContent=r?.name||'Connecting passage';$('objective').textContent='Grimoire '+(state.items.has('grimoire')?'✓':'○')+'\nArcane seals '+state.seals.size+'/3\nKeys '+['bronze','silver','obsidian'].filter(i=>state.items.has(i)).length+'/3\nSentinel '+(state.boss?'✓':'○')+' · Escape '+(state.escaped?'✓':'○');const n=nearby();$('interact').disabled=!n||!!motion||queue.length>0||openingNow();$('interact').textContent=n?.kind==='gate'?(n.entry.gate==='secret'?'Search wall':'Open gate'):n?.entry.type==='boss'?'Test boss defeat':n?.entry.type==='seal'?'Deactivate seal':n?.entry.type==='exit'?'Test escape':'Interact';if(room==='boss'&&!state.boss)setMusic('boss');if(board)drawMap()}
+function step(p){if(openingNow()){message('Wait for the concealed passage to open');queue=[];return}if(!walkable(...p,state,blocked)){message('Blocked: wall, furnishing or locked gate');queue=[];return}const h=dirs.findIndex(([x,z])=>pos[0]+x===p[0]&&pos[1]+z===p[1]);if(h<0)return;heading=h;motion={from:[...pos],to:p,t:performance.now()};$('interact').disabled=true}
 function manual(sign=1){if(motion||queue.length)return;const [dx,dz]=dirs[heading];step([pos[0]+dx*sign,pos[1]+dz*sign])}
 $('forward').onclick=()=>manual();$('back').onclick=()=>manual(-1);$('left').onclick=()=>{if(!motion)heading=(heading+3)%4};$('right').onclick=()=>{if(!motion)heading=(heading+1)%4};$('interact').onclick=interact;
 const canvas=$('map'),ctx=canvas.getContext('2d');let transform,exploreMap=false,seenCells=new Set();
@@ -186,6 +309,6 @@ $('board').onclick=()=>{board=!board;canvas.style.display=board?'block':'none';$
 $('reset').onclick=()=>location.reload();document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowUp'||e.key==='w')manual();if(e.key==='ArrowDown'||e.key==='s')manual(-1);if(e.key==='ArrowLeft'||e.key==='a')$('left').click();if(e.key==='ArrowRight'||e.key==='d')$('right').click();if(e.key===' '||e.key==='e')interact();if(e.key==='m')$('board').click()});
 window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(board)drawMap()});
 const desired=new T.Quaternion();function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;let px=pos[0],pz=pos[1];if(motion){let t=Math.min(1,(now-motion.t)/250);let p=t*t*(3-2*t);px=T.MathUtils.lerp(motion.from[0],motion.to[0],p);pz=T.MathUtils.lerp(motion.from[1],motion.to[1],p);if(t===1){pos=motion.to;motion=null;update();if(queue.length)step(queue.shift())}}
- camera.position.set(px*2,1.65,pz*2);desired.setFromAxisAngle(new T.Vector3(0,1,0),-heading*Math.PI/2);camera.quaternion.slerp(desired,Math.min(1,dt*14));lamp.position.set(px*2,2.45,pz*2);for(const g of featureMesh.values())for(const o of g.children)if(o.userData.spin){o.rotation.y+=dt*.6*(o.userData.spinSign||1);if(o.userData.keySpin){o.rotation.x=.24*Math.sin(now*.0005);o.rotation.z=.3*Math.cos(now*.00037)}};for(const o of gatesMesh.values())if(o.userData.opening!=null){const t=Math.min(1,(now-o.userData.opening)/850);o.position.y=o.userData.startY-3.4*t*t*(3-2*t);if(t===1){o.visible=false;delete o.userData.opening;}}if(mixer)mixer.update(dt);if(!board)renderer.render(scene,camera)}
+ camera.position.set(px*2,1.65,pz*2);desired.setFromAxisAngle(new T.Vector3(0,1,0),-heading*Math.PI/2);camera.quaternion.slerp(desired,Math.min(1,dt*14));lamp.position.set(px*2,2.45,pz*2);for(const g of featureMesh.values())for(const o of g.children)if(o.userData.spin){o.rotation.y+=dt*.6*(o.userData.spinSign||1);if(o.userData.keySpin){o.rotation.x=.24*Math.sin(now*.0005);o.rotation.z=.3*Math.cos(now*.00037)}};for(const o of gatesMesh.values())if(o.userData.opening!=null){const t=Math.min(1,(now-o.userData.opening)/data.secretOpeningMs);o.position.y=o.userData.startY-3.4*t*t*(3-2*t);if(t===1){o.visible=false;delete o.userData.opening;state.opened.add(o.userData.gateId);stopStone();message('Secret passage uncovered');update();}}if(mixer)mixer.update(dt);if(!board)renderer.render(scene,camera)}
 if(new URLSearchParams(location.search).has('test'))window.labTest={get state(){return state},get pos(){return pos},get motion(){return motion},get queue(){return queue},get bossLoaded(){return bossLoaded},get modelStats(){return modelStats},blocked,nearby,interact,routeTo(p){const path=route(pos,p,state,blocked);if(!path)return false;queue=path;if(queue.length)step(queue.shift());return true},face(h){heading=h}};camera.quaternion.setFromAxisAngle(new T.Vector3(0,1,0),0);update();$('boot').hidden=true;requestAnimationFrame(frame);
 }catch(e){$('boot').innerHTML='<strong>Environment lab could not start</strong><p></p>';$('boot').querySelector('p').textContent=e.message;console.error(e)}

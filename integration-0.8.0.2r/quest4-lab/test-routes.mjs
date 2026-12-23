@@ -54,3 +54,22 @@ for(const p of data.architecturalPortals){
  assert(p.width>2&&p.depth<2);
 }
 console.log('PASS: fireplace back-wall anchors and straight, unobstructed arch threshold.');
+// Inset features are decoration, never genuine passages or floor obstacles.
+for(const [room,x,z,type,rot] of furnishings.filter(f=>f[3]==='wall-niche')){
+ const dx=-Math.round(Math.sin(rot)),dz=-Math.round(Math.cos(rot));
+ assert(!cells.has(key(x+dx,z+dz)),'Inset must face solid wall');
+ assert(!solidTiles.has(key(x,z)),'Inset must not occupy floor square');
+ assert(!walkableForTest(x+dx,z+dz),'False doorway must remain solid');
+}
+function walkableForTest(x,z){return cells.has(key(x,z))}
+assert(data.nicheOutline.length>30);assert(data.nicheOutline.every(([x,y])=>Math.abs(x)<.5&&y>0&&y<1));
+console.log('PASS: both inset false doors are on sealed wall boundaries; adjacent floor squares remain free.');
+const stall=data.merchantStall;
+assert.equal(stall.footprint.length,2);
+for(const t of stall.footprint){assert.equal(cells.get(key(...t)).room,'merchant');assert(solidTiles.has(key(...t)));assert(!cells.has(key(t[0],t[1]+1)));assert(route(start,[t[0],t[1]-1],s,solidTiles));}
+const [cx,cz]=stall.centre;const [w,h,depth]=stall.fit;
+assert(cx*2-w/2>=42*2-1&&cx*2+w/2<=43*2+1);
+assert(cz*2-depth/2>=42*2-1&&cz*2+depth/2<=42*2+1);
+assert(h<cells.get(key(42,42)).height);
+assert.equal(data.secretOpeningMs,3200);
+console.log('PASS: full-size stall fits both reserved tiles, both counter approaches remain accessible.');

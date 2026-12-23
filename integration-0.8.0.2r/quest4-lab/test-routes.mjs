@@ -4,7 +4,10 @@ assert.equal(cells.size,889);assert.equal(data.rooms.length,15);assert.equal(dat
 let s=newState();const start=data.start,byId=id=>[...features.values()].find(f=>f.id===id),reach=(f)=>dirs.some(([dx,dz])=>route(start,[f.x+dx,f.z+dz],s,solidTiles)!==null);const openReady=()=>{for(const g of gates.values())if(gateReady(g,s))s.opened.add(g.id)};
 assert(reach(byId('bronze')));assert(!reach(byId('grimoire')));assert(!reach(byId('seal3')));assert(!reach(byId('boss')));assert(!reach(byId('escape')));
 s.items.add('bronze');openReady();assert(reach(byId('grimoire')));s.items.add('grimoire');assert(reach(byId('silver')));assert(reach(byId('seal1')));assert(reach(byId('seal2')));
-s.items.add('silver');openReady();assert(reach(byId('seal3')));assert(reach(byId('obsidian')));assert(!reach(byId('boss')));s.items.add('obsidian');openReady();assert(reach(byId('boss')));assert(!canTestBoss(s));for(const id of ['seal1','seal2','seal3'])s.seals.add(id);assert(canTestBoss(s));assert(!reach(byId('escape')));s.boss=true;openReady();assert(canEscape(s));assert(reach(byId('escape')));
+s.items.add('silver');openReady();assert(reach(byId('seal3')));assert(reach(byId('obsidian')));assert(!reach(byId('boss')));s.items.add('obsidian');openReady();assert(!reach(byId('boss')));assert(!canTestBoss(s));
+const vault=[...gates.values()].find(g=>g.requiresAllSeals);
+for(const id of ['seal1','seal2']){s.seals.add(id);openReady();assert(!gateReady(vault,s));assert(!reach(byId('boss')));assert(!canTestBoss(s));assert(![...cells].some(([k,c])=>c.room==='boss'&&route(start,k.split(',').map(Number),s,solidTiles)!==null));}
+s.seals.add('seal3');assert(canTestBoss(s));assert(gateReady(vault,s));assert(!reach(byId('boss')));openReady();assert(reach(byId('boss')));assert(!reach(byId('escape')));s.boss=true;openReady();assert(canEscape(s));assert(reach(byId('escape')));
 for(const g of gates.values())if(g.gate==='secret')s.opened.add(g.id);for(const f of features.values())assert(reach(f),'Unreachable '+f.id);
 for(const r of data.rooms)assert(r.tiles.some(t=>route(start,t,s,solidTiles)!==null),'Room inaccessible '+r.id);
 console.log('PASS: 889 cells, 15 rooms, 18 connections; bronze lock cannot be bypassed, both silver paths locked, obsidian/grimoire gate, all seals, boss and escape checks; all 18 feature positions and 15 rooms accessible after unlocks.');
@@ -73,3 +76,12 @@ assert(cz*2-depth/2>=42*2-1&&cz*2+depth/2<=42*2+1);
 assert(h<cells.get(key(42,42)).height);
 assert.equal(data.secretOpeningMs,3200);
 console.log('PASS: full-size stall fits both reserved tiles, both counter approaches remain accessible.');
+
+for(const missing of ['obsidian','grimoire','seal1','seal2','seal3']){
+ const t=newState();for(const id of ['obsidian','grimoire'])if(id!==missing)t.items.add(id);
+ for(const id of ['seal1','seal2','seal3'])if(id!==missing)t.seals.add(id);
+ for(const g of gates.values())if(g.gate!=='boss defeated')t.opened.add(g.id);
+ assert(!gateReady(vault,t));assert(!canTestBoss(t));assert(!canEscape(t));assert(!route(start,[vault.x,vault.z],t,solidTiles));
+ for(const [k,c] of cells)if(c.room==='boss')assert(!route(start,k.split(',').map(Number),t,solidTiles));
+}
+console.log('PASS: all five required items/seals mandatory; no room entry or stale-gate bypass; third seal unlocks only with key/grimoire.');

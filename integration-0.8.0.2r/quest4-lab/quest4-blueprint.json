@@ -2981,7 +2981,7 @@
           11
         ]
       ],
-      "content": "obsidian key gate; Arcane Sentinel and guards; seals affect defence"
+      "content": "Obsidian Sentinel Key, Grimoire of Thaddeus and all three destroyed Arcane Seals required for entry; Arcane Sentinel and guards."
     },
     {
       "id": "exit",
@@ -3725,7 +3725,8 @@
       "gateAt": [
         19,
         15
-      ]
+      ],
+      "requiresAllSeals": true
     },
     {
       "fromRoom": "boss",
@@ -4262,5 +4263,17 @@
       1.86
     ]
   },
-  "secretOpeningMs": 3200
+  "secretOpeningMs": 3200,
+  "bossHeightMetres": 2.5,
+  "bossEntryRequirements": {
+    "keys": [
+      "obsidian"
+    ],
+    "grimoire": "grimoire",
+    "seals": [
+      "seal1",
+      "seal2",
+      "seal3"
+    ]
+  }
 }

@@ -410,3 +410,6 @@ Equip helmets through the separate helmet slot. The Wizard cannot wear these thr
 
 ## V63.30 — board and dice corrections
 Board view in Quest 4 and later hides the ceilings, revealing explored rooms and the heroes; first-person view restores the ceilings. Combat rolls display the full attack or defence pool, including seven or eight dice. Stormcleaver adds four attack dice to the wielder's normal attack rating; it is a two-handed weapon and a shield must be stowed. Existing saved campaigns are compatible. After installing, allow the browser cache to refresh before retesting.
+
+## V63.31 — map labels and item inspection
+In Board view, tap **Room names** to briefly display the names of rooms already revealed; this does not uncover undiscovered rooms. Use Centre board to return to the active hero. The item preview in inventory is contained in its preview box and should no longer obscure controls. If a model is unavailable, the inventory still allows item management. Gravecleaver and Stormcleaver are two-handed swords. Their benefits and restrictions have not changed. You can continue your existing campaign without resetting.

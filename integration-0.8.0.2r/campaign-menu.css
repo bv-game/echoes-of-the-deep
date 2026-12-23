@@ -1,0 +1,54 @@
+/* Original wrought-gold frame treatment. Tutorial panels deliberately untouched. */
+:root{--royal-gold:#caa063;--royal-light:#f8deb0;--royal-dark:#49301e;--royal-ink:#13100e}
+#campaignMenu[hidden]{display:none!important}
+#campaignMenu{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#15100a8c,#080605eb);padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;font-family:Georgia,serif;color:#f7e5c7;touch-action:pan-y}
+#campaignMenu *{box-sizing:border-box}
+#campaignMenu .cm-frame{position:relative;width:min(860px,96vw);max-height:100%;min-height:0;display:flex;flex-direction:column;isolation:isolate;padding:clamp(13px,3vh,28px) clamp(16px,3vw,34px);background:radial-gradient(ellipse at 50% 0,#4a3522 0,#221a14 38%,#14100e 89%);border:3px solid #a47842;border-radius:12px;box-shadow:0 0 0 2px #24170d,0 0 0 5px #664829,0 16px 65px #000c,inset 0 0 0 2px #e2be79,inset 0 0 0 6px #24170f,inset 0 0 0 7px #8a6437}
+#campaignMenu .cm-frame:before,#campaignMenu .cm-frame:after{content:"";position:absolute;pointer-events:none;z-index:-1;width:34px;height:34px;border:solid #e5bd73;filter:drop-shadow(0 2px 1px #000);transform:rotate(0deg)}
+#campaignMenu .cm-frame:before{top:6px;left:6px;border-width:4px 0 0 4px;border-radius:8px 0 0 0}
+#campaignMenu .cm-frame:after{bottom:6px;right:6px;border-width:0 4px 4px 0;border-radius:0 0 8px 0}
+#campaignMenu header{text-align:center;flex:none;padding:0 0 9px;display:block;border:0;background:none}
+#campaignMenu .cm-kicker{color:#d5b477;font-size:clamp(10px,1.8vh,13px);text-transform:uppercase;letter-spacing:.19em}
+#campaignMenu h1{font-size:clamp(24px,5vh,44px);line-height:1.05;margin:3px 0 5px;font-weight:700;text-shadow:0 2px 4px #000}
+#campaignMenu h2{font-size:clamp(18px,3.4vh,28px);margin:2px 0 4px;color:#f5dca6}
+#campaignMenu p{margin:5px 0;line-height:1.35}
+#campaignMenu .cm-rule{height:1px;background:linear-gradient(90deg,transparent,#b58343,#f6d28a,#b58343,transparent);margin:6px 0 9px}
+#campaignMenu .cm-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#a9844b #191411;padding:4px 3px 6px}
+#campaignMenu .cm-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px auto;max-width:660px}
+#campaignMenu button,.cm-gilded-button{position:relative;min-height:38px;padding:8px 14px!important;font:700 clamp(14px,2.5vh,20px) Georgia,serif!important;color:#fae8c6!important;background:linear-gradient(180deg,#59402a 0,#302116 45%,#17120f 50%,#281d15 100%)!important;border:2px solid #a77b49!important;border-radius:6px!important;box-shadow:0 0 0 1px #342415,inset 0 0 0 1px #f1d092,inset 0 0 0 4px #332015,0 3px 5px #0008!important;text-shadow:0 1px 2px #000;cursor:pointer;white-space:normal}
+#campaignMenu button:focus-visible{outline:2px solid #fff1a9;outline-offset:3px}
+#campaignMenu button:hover,#campaignMenu button:active{filter:brightness(1.22)}
+#campaignMenu button:disabled{opacity:.4;cursor:default;filter:none}
+#campaignMenu button.cm-primary{grid-column:1/-1;background:linear-gradient(#6e4b2b,#3c291b 48%,#201611 49%,#412b1c)!important;border-color:#e7ba65!important}
+#campaignMenu .cm-back{align-self:center;margin-top:6px;min-width:130px}
+#campaignMenu .cm-muted{color:#c6b69c;font:clamp(11px,2vh,15px) system-ui,sans-serif}
+#campaignMenu .cm-status{text-align:center;min-height:1.2em;color:#e9cb92;font-size:13px;margin-top:4px}
+#campaignMenu .cm-section{border:1px solid #765a38;background:#18130f9c;border-radius:5px;padding:10px;margin:6px 0}
+#campaignMenu .cm-setting{display:grid;grid-template-columns:1fr minmax(105px,45%);align-items:center;gap:12px;margin:7px 0}
+#campaignMenu input[type=range]{width:100%;accent-color:#e0b97b}
+#campaignMenu select{background:#211810;color:#f4dfbb;border:1px solid #a77b49;border-radius:4px;padding:6px;font:inherit}
+#campaignMenu .cm-slot{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:7px;margin:6px 0;padding:7px;border:1px solid #765a38;border-radius:5px;background:#1b1510}
+#campaignMenu .cm-slot button{font-size:14px!important;min-height:34px}
+#campaignMenu .cm-quests{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+#campaignMenu .cm-quest{padding:5px 7px;border-bottom:1px solid #584025;font-size:14px}
+#campaignMenu .cm-current{color:#ecd18f;background:#55402760}
+#campaignMenu .cm-done{color:#b7d6a0}
+#campaignMenu .cm-heroes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#campaignMenu .cm-hero{background:#171310;border:1px solid #917144;border-radius:5px;padding:9px;min-width:0;overflow-wrap:anywhere}
+#campaignMenu .cm-hero h3{margin:0 0 5px;color:#e9c78b;font-size:17px}
+#campaignMenu .cm-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+#campaignMenu .cm-metric{border:1px solid #86623a;background:#20170f;padding:8px 4px;border-radius:5px;font-size:12px}
+#campaignMenu .cm-metric strong{display:block;color:#f8d398;font-size:21px}
+#campaignMenu .cm-confirm{border:1px solid #bc8454;background:#3b1d15;padding:10px;border-radius:5px;margin:8px 0}
+#campaignMenu .cm-confirm button{margin:5px}
+/* Extend the forged-metal treatment across game dialogs; exact sizing/layout retained. */
+#storyPanel:not(.tutorial-panel),#labModal article,#displayPanel article,#historyPanel article,.mechanism-dialog,#inventoryPanel article,#campaignMenu .cm-section{border-color:#aa7b46!important;box-shadow:0 0 0 2px #22150b,0 0 0 4px #785433,inset 0 0 0 1px #e8c58b,inset 0 0 0 5px #2a1b11,0 10px 35px #0009!important}
+#storyPanel.item-discovery-panel{background:radial-gradient(ellipse at top,#473b2c,#201914 55%,#17110f)!important}
+#storyPanel[data-rarity="legendary"]{border-color:#e7b95a!important;background:radial-gradient(ellipse at top,#6e4b22,#281b14 50%,#15100e)!important}
+#storyPanel[data-rarity="epic"]{border-color:#b79ad9!important;background:radial-gradient(ellipse at top,#493352,#231c2b 55%,#15100e)!important}
+#storyPanel[data-rarity="quest"]{border-color:#9baacc!important;background:radial-gradient(ellipse at top,#394454,#201b20 55%,#15100e)!important}
+#storyPanel[data-rarity="rare"]{border-color:#6f9db5!important;background:radial-gradient(ellipse at top,#304753,#202025 55%,#15100e)!important}
+#storyPanel button,#labModal button,#displayPanel button,#historyPanel button,.mechanism-dialog button{background:linear-gradient(#583e29,#302015 48%,#17120f 51%,#2b1d13)!important;border-color:#b68e56!important;box-shadow:inset 0 0 0 1px #edcc8c,inset 0 0 0 3px #382619,0 2px 4px #0007!important;border-radius:5px!important}
+@media(max-width:550px){#campaignMenu .cm-quests,#campaignMenu .cm-heroes{grid-template-columns:1fr}#campaignMenu .cm-slot{grid-template-columns:1fr auto auto}#campaignMenu .cm-frame{width:100%}}
+@media(max-height:460px) and (orientation:landscape){#campaignMenu .cm-frame{padding:10px 18px}#campaignMenu header{padding-bottom:1px}#campaignMenu h1{font-size:26px}#campaignMenu .cm-actions{gap:6px;margin:2px auto}#campaignMenu button{min-height:34px;padding:6px 12px!important}#campaignMenu .cm-kicker{font-size:10px}#campaignMenu .cm-rule{margin:4px 0}}
+#topTools #pauseLab{font-size:clamp(10px,1.8vw,15px);width:auto;min-width:40px;padding:4px 7px;white-space:nowrap!important}

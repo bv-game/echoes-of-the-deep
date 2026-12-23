@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+let st=new Map();global.localStorage={getItem:k=>st.get(k)??null,setItem:(k,v)=>st.set(k,String(v)),removeItem:k=>st.delete(k)};
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../integration-0.8.0.2r/campaign-menu.js'),'utf8'));
+const M=global.EchoesCampaignMenu;
+M.write(M.CAM,{gold:200});
+const data={schema:1,quest:1,entryId:null,round:4,heroes:[{hp:3},{hp:5},{hp:6},{hp:1}],enemies:[{hp:0}],treasure:{gold:200}};
+M.checkpoint(data);assert.deepStrictEqual(M.live(1,null),data);assert.equal(M.live(2,null),null);
+M.auto('index.html','Round 4');const slot=M.save(1,'index.html','Round 4');assert(M.validEnvelope(slot));
+M.write(M.CAM,{gold:3});M.clearLive();M.restore(slot);assert.equal(M.read(M.CAM).gold,200);assert.deepStrictEqual(M.live(1,null),data);
+assert(!M.validEnvelope({...slot,page:'https://invalid.example'}));
+assert(!M.validEnvelope({...slot,keys:{...slot.keys,[M.LIVE]:'not JSON'}}));
+M.archive(1,{killed:5,enemies:9});M.archive(2,{killed:4,enemies:5});assert.equal(M.read(M.ARCH)[1].killed,5);
+assert(M.validEnvelope(M.save(2,'guild.html','Quest 2 complete')));
+assert(M.validEnvelope(M.save(3,'guild.html','Quest 3 complete')));
+console.log('PASS: save, restore, slots, autosave, validation, archive.');

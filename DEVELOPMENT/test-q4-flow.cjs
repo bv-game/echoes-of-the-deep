@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('node:assert/strict'),vm=require('vm'),path=require('path');
+const base=path.join(__dirname,'..'),st=new Map();
+global.localStorage={getItem:k=>st.get(k)??null,setItem:(k,v)=>st.set(k,String(v)),removeItem:k=>st.delete(k)};
+global.MerchantCatalog={};
+vm.runInThisContext(fs.readFileSync(path.join(base,'merchant-lab-v3/campaign-economy.js'),'utf8'));
+vm.runInThisContext(fs.readFileSync(path.join(base,'integration-0.8.0.2r/campaign-menu.js'),'utf8'));
+const E=global.MerchantEconomy,M=global.EchoesCampaignMenu;
+const state={completedQuest:3,activeQuest:0,gold:1234,owned:['Runeblast','Frostbind','Lifeweave'],bags:[[{id:'potion',n:2}],[],[],[]],equip:[{weapon:'starterSword'},{},{},{}]};
+E.store(state);const result=E.beginQuest4();assert(!result.error);assert.equal(result.state.gold,1234);assert.deepEqual(result.state.bags,state.bags);assert.equal(E.read().activeQuest,4);assert(E.beginQuest4().error);
+const entry=JSON.parse(localStorage.getItem('echoes-q04-entry-v1'));assert.equal(entry.entryId,result.state.entryId);
+M.checkpoint({schema:1,quest:4,entryId:entry.entryId,round:2,heroes:[{},{},{},{}],enemies:[{}],treasure:{gold:1234}});assert(M.validEnvelope(M.save(1,'quest-4.html','Quest 4')));
+const guild=fs.readFileSync(path.join(base,'integration-0.8.0.2r/guild.html'),'utf8');assert(guild.includes('E.beginQuest4()'));assert(guild.includes('Begin Quest 4'));
+console.log('PASS: Guild Quest 4 entry, gold/inventory carry, duplicate-start guard, save envelope and route.');

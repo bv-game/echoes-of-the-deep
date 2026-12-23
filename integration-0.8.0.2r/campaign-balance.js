@@ -14,6 +14,10 @@ const gear={
  gauntletsFury:{name:'Gauntlets of Fury',kind:'armour',rarity:'Epic',defence:0,file:'gauntlets-knight.glb',description:'+1 damage after a damaging melee hit.'},
  shadowweave:{name:'Shadowweave',kind:'armour',rarity:'Legendary',defence:1,file:'shadowweave.glb',description:'20% chance to evade a damaging attack.'},
  robe:{name:'Malachar’s Mantle',kind:'armour',rarity:'Epic',wizard:true,defence:1,file:'malachars-mantle.glb',description:'+1 use of learned limited spells except Soulcall and Wrath of the Ancients.'},
+ forgemasterPlate:{name:'Forgemaster’s Plate',kind:'armour',rarity:'Legendary',heavy:true,defence:2,file:'armour-body-plate.glb',description:'+2 defence dice.'},
+ nordicWarHelm:{name:'Nordic War Helm',kind:'helmet',rarity:'Uncommon',heavy:true,defence:1,file:'helmet-nordic.glb',description:'+1 defence die.'},
+ azureHelm:{name:'Azure Helm',kind:'helmet',rarity:'Rare',defence:1,file:'helmet-persian-blue.glb',description:'+1 defence die; once per quest, reduce incoming spell damage by 1.'},
+ knightsVisor:{name:'Knight’s Visor',kind:'helmet',rarity:'Epic',heavy:true,defence:1,file:'helmet-klapvisor.glb',description:'+1 defence die; once per quest, reduce a damaging melee hit by 1.'},
  guardSallet:{name:'Guard Sallet',kind:'helmet',rarity:'Uncommon',defence:1,file:'helmet-sallet.glb',description:'+1 defence die.'}
 };
 const spells={'Purging Flame':{range:3,dice:2,uses:2},'Stormweave':{range:3,dice:3,uses:2,splash:1},'Truthseeker':{range:0,uses:1,search:true},'Shadowstep':{range:3,uses:2,step:true},"Fortune’s Whisper":{range:3,uses:1,fortune:true},'Wrath of the Ancients':{range:3,dice:5,uses:1,splash:2}};
@@ -27,8 +31,17 @@ function mitigation(h,eq,damage,spell,random=Math.random){
  if(eq?.shield==='batch26ShieldofAshenreach'&&random()<.15)return 0;
  h.itemUsed??={};
  if(spell&&!h.itemUsed.spellWard&&['sevenColours','arcaneTalisman'].includes(eq?.accessory)){h.itemUsed.spellWard=true;damage=Math.max(0,damage-(eq.accessory==='sevenColours'?2:1));}
+ if(damage>0&&spell&&eq?.helmet==='azureHelm'&&!h.itemUsed.azureWard){h.itemUsed.azureWard=true;damage=Math.max(0,damage-1);}
+ if(damage>0&&!spell&&eq?.helmet==='knightsVisor'&&!h.itemUsed.visorGuard){h.itemUsed.visorGuard=true;damage=Math.max(0,damage-1);}
  return damage;
 }
 function fatal(h,eq,damage){h.itemUsed??={};if(damage>=h.hp&&h.hp>0&&eq?.accessory==='ringUndying'&&!h.itemUsed.undying){h.itemUsed.undying=true;return {damage:h.hp-1,saved:true}}return {damage,saved:false}}
-g.EchoesBalance={gear,spells,maxBonus,uses,spellDice,strike,mitigation,fatal};
+g.EchoesBalance={release:"63.31",gear,spells,maxBonus,uses,spellDice,strike,mitigation,fatal};
 })(globalThis);
+
+// Board utility and preview containment (shared by all campaign pages).
+if(typeof document!=='undefined'&&document.head){
+ const style=document.createElement('style');
+ style.textContent='#boardExtras:not([hidden]) #names:not([hidden]){display:inline-block!important}#boardExtras #names[hidden]{display:none!important}.inv-preview{position:relative!important;isolation:isolate;overflow:hidden!important;contain:paint;pointer-events:none}.inv-preview canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important;pointer-events:none!important}';
+ document.head.appendChild(style);
+}

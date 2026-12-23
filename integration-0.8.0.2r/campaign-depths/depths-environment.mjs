@@ -245,6 +245,11 @@ for(const [k,g] of gates){
  }else{
   box(o,0,1.34,0,1.68,2.68,.24,wood);for(const y of [.35,2.2])box(o,0,y,.14,1.7,.12,.09,iron);box(o,.56,1.18,.16,.15,.25,.09,gold);
   decorate(o,'medieval-gate',[1.84,2.8,.4],[0,0,0],0,[...o.children]);
+  if(g.gate==='boss'||g.toRoom===data.rooms.find(r=>r.id==='boss')?.id){
+   for(const side of [-1,1]){box(o,side*.69,1.38,.24,.10,2.65,.09,gold);box(o,side*.69,1.38,-.24,.10,2.65,.09,gold);}
+   for(const front of [-1,1]){const crest=mesh(o,new T.OctahedronGeometry(.24),purple,0,1.8,front*.30);crest.scale.set(1,1.4,.24);}
+  }else if(g.gate==='locked'||g.key){for(const front of [-1,1])box(o,0,1.03,front*.24,.22,.31,.10,iron);}
+
  }
  o.userData.gateId=g.id;gatesMesh.set(g.id,o);
 }

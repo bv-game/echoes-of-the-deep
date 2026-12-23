@@ -1,0 +1,1 @@
+Requires installed V63.27; merge and replace matching paths, keep DEVELOPMENT and DOCUMENTATION offline. Preserve unrelated files. Full backup remains in local workspace but library storage prevented saving it. This delta plus V63.27 reconstructs the V63.28 source overlay.

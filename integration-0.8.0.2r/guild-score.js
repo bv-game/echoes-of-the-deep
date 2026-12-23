@@ -1,7 +1,7 @@
 /* Raven's Hollow score. Independent of narration; preserves existing global music setting. */
 (function(root){
 'use strict';
-function createGuildScore({readVolume,canPlay,source='music/ravens-hollow-guild-hall.mp3?v=63.26'}){
+function createGuildScore({readVolume,canPlay,source='music/ravens-hollow-guild-hall.mp3?v=63.28'}){
  const music=new Audio(source);music.loop=true;music.preload='auto';music.playsInline=true;
  let ducked=false,stopped=false,pending=false,context=null,gain=null;
  function volume(){const level=Math.max(0,Math.min(1,Number(readVolume())||0))*(ducked?.30:1);

@@ -1,23 +1,23 @@
 {
-  "version": "63.10",
+  "version": "63.11",
   "cues": [
     {
       "quest": 1,
       "location": "dreadfall-keep",
       "boss": "murgath",
       "ambient": "../sound-lav-v2-1/assets/860192.mp3",
-      "bossMusic": "music/q01-murgath-boss-v2.mp3",
-      "victory": "music/q01-murgath-victory-v2.mp3",
-      "status": "integrated; device verification pending"
+      "bossMusic": "music/q01-murgath-boss-v3.mp3",
+      "victory": "music/q01-murgath-victory-v3.mp3",
+      "status": "new independent composition; integrated, audition pending"
     },
     {
       "quest": 2,
       "location": "iron-warrens",
       "boss": "grond",
-      "ambient": "music/q02-grond-ambient-v2.mp3",
-      "bossMusic": "music/q02-grond-boss-v2.mp3",
-      "victory": "music/q02-grond-victory-v2.mp3",
-      "status": "integrated; device verification pending"
+      "ambient": "music/q02-grond-ambient-v3.mp3",
+      "bossMusic": "music/q02-grond-boss-v3.mp3",
+      "victory": "music/q02-grond-victory-v3.mp3",
+      "status": "new independent composition; integrated, audition pending"
     },
     {
       "quest": 3,
@@ -32,85 +32,86 @@
       "quest": 4,
       "location": "vault-of-forbidden-knowledge",
       "boss": "arcane-sentinel",
-      "ambient": "music/q04-arcane-sentinel-ambient-v2.mp3",
-      "bossMusic": "music/q04-arcane-sentinel-boss-v2.mp3",
-      "victory": "music/q04-arcane-sentinel-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q04-arcane-sentinel-ambient-v3.mp3",
+      "bossMusic": "music/q04-arcane-sentinel-boss-v3.mp3",
+      "victory": "music/q04-arcane-sentinel-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 5,
       "location": "emberheart-foundry",
       "boss": "damned-forgemaster",
-      "ambient": "music/q05-damned-forgemaster-ambient-v2.mp3",
-      "bossMusic": "music/q05-damned-forgemaster-boss-v2.mp3",
-      "victory": "music/q05-damned-forgemaster-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q05-damned-forgemaster-ambient-v3.mp3",
+      "bossMusic": "music/q05-damned-forgemaster-boss-v3.mp3",
+      "victory": "music/q05-damned-forgemaster-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 6,
       "location": "blackwater-cisterns",
       "boss": "blackwater-wraith",
-      "ambient": "music/q06-blackwater-wraith-ambient-v2.mp3",
-      "bossMusic": "music/q06-blackwater-wraith-boss-v2.mp3",
-      "victory": "music/q06-blackwater-wraith-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q06-blackwater-wraith-ambient-v3.mp3",
+      "bossMusic": "music/q06-blackwater-wraith-boss-v3.mp3",
+      "victory": "music/q06-blackwater-wraith-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 7,
       "location": "skullreach",
       "boss": "throgar",
-      "ambient": "music/q07-throgar-ambient-v2.mp3",
-      "bossMusic": "music/q07-throgar-boss-v2.mp3",
-      "victory": "music/q07-throgar-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q07-throgar-ambient-v3.mp3",
+      "bossMusic": "music/q07-throgar-boss-v3.mp3",
+      "victory": "music/q07-throgar-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 8,
       "location": "sanctuary-of-the-first-light",
       "boss": "saint-of-ashes",
-      "ambient": "music/q08-saint-of-ashes-ambient-v2.mp3",
-      "bossMusic": "music/q08-saint-of-ashes-boss-v2.mp3",
-      "victory": "music/q08-saint-of-ashes-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q08-saint-of-ashes-ambient-v3.mp3",
+      "bossMusic": "music/q08-saint-of-ashes-boss-v3.mp3",
+      "victory": "music/q08-saint-of-ashes-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 9,
       "location": "shattered-depths",
       "boss": "firstborn-of-stone",
-      "ambient": "music/q09-firstborn-of-stone-ambient-v2.mp3",
-      "bossMusic": "music/q09-firstborn-of-stone-boss-v2.mp3",
-      "victory": "music/q09-firstborn-of-stone-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q09-firstborn-of-stone-ambient-v3.mp3",
+      "bossMusic": "music/q09-firstborn-of-stone-boss-v3.mp3",
+      "victory": "music/q09-firstborn-of-stone-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 10,
       "location": "court-of-fallen-kings",
       "boss": "lord-valdran",
-      "ambient": "music/q10-lord-valdran-ambient-v2.mp3",
-      "bossMusic": "music/q10-lord-valdran-boss-v2.mp3",
-      "victory": "music/q10-lord-valdran-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q10-lord-valdran-ambient-v3.mp3",
+      "bossMusic": "music/q10-lord-valdran-boss-v3.mp3",
+      "victory": "music/q10-lord-valdran-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 11,
       "location": "obsidian-gate",
       "boss": "mordrath",
-      "ambient": "music/q11-mordrath-ambient-v2.mp3",
-      "bossMusic": "music/q11-mordrath-boss-v2.mp3",
-      "victory": "music/q11-mordrath-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q11-mordrath-ambient-v3.mp3",
+      "bossMusic": "music/q11-mordrath-boss-v3.mp3",
+      "victory": "music/q11-mordrath-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     },
     {
       "quest": 12,
       "location": "heart-of-oblivion",
       "boss": "aldric",
-      "ambient": "music/q12-aldric-ambient-v2.mp3",
-      "bossMusic": "music/q12-aldric-boss-v2.mp3",
-      "victory": "music/q12-aldric-victory-v2.mp3",
-      "status": "staged for future quest integration"
+      "ambient": "music/q12-aldric-ambient-v3.mp3",
+      "bossMusic": "music/q12-aldric-boss-v3.mp3",
+      "victory": "music/q12-aldric-victory-v3.mp3",
+      "status": "new independent composition; staged for future integration"
     }
   ],
   "onBoss": "After reveal and boss intro voice finish; loop throughout encounter.",
   "onVictory": "On quest exit stop all quest audio before guild hall.",
-  "onBossVictory": "After boss and encounter enemies are defeated and combat presentation finishes, crossfade 1.2 seconds into one-shot victory motif, then resume ambience."
+  "onBossVictory": "After boss and encounter enemies are defeated and combat presentation finishes, crossfade 1.2 seconds into one-shot victory motif, then resume ambience.",
+  "arrangement": "Distinct musical forms, meters, instrumentation, melody, section lengths, harmonic sequences, ambient placement, and escalation. Quest 1 original ambience and approved Quest 3 recordings retained."
 }

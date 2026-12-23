@@ -1,0 +1,52 @@
+[
+  {
+    "file": "boss-gateway-02.glb",
+    "source": "enchanted_gateway (2).glb",
+    "source_triangles": 257956,
+    "triangles": 23996,
+    "bytes": 1646928,
+    "notes": "Centred at mid-height; 2 units tall; broad side faces front; converted unlit source to rough lit PBR for dungeon lighting.",
+    "status": "boss entrance candidate; layout scale, collision, door animation and lock rules pending",
+    "source_metadata": {
+      "author": "illustros (https://sketchfab.com/illustros)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/enchanted-gateway-226832a67427453e85c5b0008f86850a",
+      "title": "Enchanted Gateway"
+    },
+    "path": "licence-review/environment-models/boss-gateway-02.glb",
+    "source_bytes": 10678336,
+    "appearance": "Blue and bronze",
+    "height": 2,
+    "placement": {
+      "glTF_up": "Y",
+      "floor_offset_y": 1,
+      "width": 1.823664,
+      "depth": 0.28487
+    }
+  },
+  {
+    "file": "boss-gateway-03.glb",
+    "source": "enchanted_gateway (3).glb",
+    "source_triangles": 257956,
+    "triangles": 23996,
+    "bytes": 1599588,
+    "notes": "Centred at mid-height; 2 units tall; broad side faces front; converted unlit source to rough lit PBR for dungeon lighting.",
+    "status": "boss entrance candidate; layout scale, collision, door animation and lock rules pending",
+    "source_metadata": {
+      "author": "illustros (https://sketchfab.com/illustros)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/enchanted-gateway-15b191a3b35649319a1a391d08cdfe6d",
+      "title": "Enchanted Gateway"
+    },
+    "path": "licence-review/environment-models/boss-gateway-03.glb",
+    "source_bytes": 10563860,
+    "appearance": "Weathered brown",
+    "height": 2,
+    "placement": {
+      "glTF_up": "Y",
+      "floor_offset_y": 1,
+      "width": 1.823664,
+      "depth": 0.28487
+    }
+  }
+]

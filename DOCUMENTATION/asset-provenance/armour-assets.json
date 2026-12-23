@@ -1,0 +1,121 @@
+[
+  {
+    "file": "gauntlet-forged.glb",
+    "source": "gauntlet_v5.glb",
+    "source_triangles": 299568,
+    "triangles": 23971,
+    "bytes": 1134156,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "licence review before game deployment; preview optimised",
+    "source_metadata": {
+      "author": "tomhotovy (https://sketchfab.com/tomhotovy)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/gauntlet-v5-d5eefcd567a541cb87ff0368f589e8f1",
+      "title": "Gauntlet v5"
+    },
+    "path": "licence-review/gauntlet-forged.glb",
+    "source_bytes": 50187020
+  },
+  {
+    "file": "helmet-nordic.glb",
+    "source": "nordic_helmet.glb",
+    "source_triangles": 9998,
+    "triangles": 9998,
+    "bytes": 487248,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "licence review before game deployment; preview optimised",
+    "source_metadata": {
+      "author": "Mysanthrope (https://sketchfab.com/Mysanthrope)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/nordic-helmet-3bbd3c5727f44280930829e3debf6303",
+      "title": "Nordic helmet"
+    },
+    "path": "licence-review/helmet-nordic.glb",
+    "source_bytes": 1984572
+  },
+  {
+    "file": "helmet-persian-blue.glb",
+    "source": "blue_persian_helmet.glb",
+    "source_triangles": 9946,
+    "triangles": 9946,
+    "bytes": 646612,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "licence review before game deployment; preview optimised",
+    "source_metadata": {
+      "author": "Mysanthrope (https://sketchfab.com/Mysanthrope)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/blue-persian-helmet-b125ee39942b49b4b90682348ebddeb3",
+      "title": "Blue Persian Helmet"
+    },
+    "path": "licence-review/helmet-persian-blue.glb",
+    "source_bytes": 3196420
+  },
+  {
+    "file": "armour-body-plate.glb",
+    "source": "body_armor_photogrammetry.glb",
+    "source_triangles": 368332,
+    "triangles": 25997,
+    "bytes": 1102932,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "licence review before game deployment; preview optimised",
+    "source_metadata": {
+      "author": "Austin Beaulier (https://sketchfab.com/Austin.Beaulier)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/body-armor-photogrammetry-077788b03de441fea36a55d26f6f5a20",
+      "title": "Body Armor photogrammetry"
+    },
+    "path": "licence-review/armour-body-plate.glb",
+    "source_bytes": 13152112
+  },
+  {
+    "file": "helmet-klapvisor.glb",
+    "source": "klapvisor_helmet.glb",
+    "source_triangles": 279774,
+    "triangles": 19996,
+    "bytes": 932920,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "licence review before game deployment; preview optimised",
+    "source_metadata": {
+      "author": "Robobranden (https://sketchfab.com/Robobranden)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/klapvisor-helmet-bf332327f93b476785cb7fd17b57dbef",
+      "title": "Klapvisor Helmet"
+    },
+    "path": "licence-review/helmet-klapvisor.glb",
+    "source_bytes": 12626624
+  },
+  {
+    "file": "gauntlets-knight.glb",
+    "source": "articulated_knight_gauntlets.glb",
+    "source_triangles": 29831,
+    "triangles": 17999,
+    "bytes": 2472836,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "candidate equipment preview; wearable rig fitting and item mechanics not assigned",
+    "source_metadata": {
+      "author": "noobozkurt (https://sketchfab.com/noobozkurt)",
+      "license": "CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
+      "source": "https://sketchfab.com/3d-models/articulated-knight-gauntlets-3c9886017fbe49bea408cb33b37b88e0",
+      "title": "Articulated Knight Gauntlets"
+    },
+    "path": "integration-0.8.0.2r/equipment-test-models/gauntlets-knight.glb",
+    "source_bytes": 14410756
+  },
+  {
+    "file": "helmet-sallet.glb",
+    "source": "salada_type_helmet.glb",
+    "source_triangles": 121249,
+    "triangles": 21999,
+    "bytes": 939120,
+    "notes": "Centred; original embedded materials, vertex colours if present and textures preserved; mesh reduction.",
+    "status": "candidate equipment preview; wearable rig fitting and item mechanics not assigned",
+    "source_metadata": {
+      "author": "Virtual Museums of Ma\u0142opolska (https://sketchfab.com/WirtualneMuzeaMalopolski)",
+      "license": "CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
+      "source": "https://sketchfab.com/3d-models/salada-type-helmet-c1d459a7014442889b1729460b0e4228",
+      "title": "Salada type helmet"
+    },
+    "path": "integration-0.8.0.2r/equipment-test-models/helmet-sallet.glb",
+    "source_bytes": 18965768
+  }
+]

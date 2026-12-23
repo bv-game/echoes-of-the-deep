@@ -1,0 +1,62 @@
+[
+  {
+    "file": "ring-moss-agate.glb",
+    "source": "moss agate ring.glb",
+    "source_triangles": 3978,
+    "triangles": 3978,
+    "bytes": 588560,
+    "notes": "Original gemstone; embedded 4K reduced to 768. Gold material roughness/tint adjusted to avoid invisible mirror highlights; upright framing.",
+    "proposed_name": "Moss Agate Ring",
+    "status": "asset ready; item effect and availability pending"
+  },
+  {
+    "file": "ring-seven-gems.glb",
+    "source": "7-stone-ring.fbx",
+    "source_triangles": 156968,
+    "triangles": 18580,
+    "bytes": 975944,
+    "notes": "Restored named gemstone colors and normal maps; reduced high-poly metal mounts.",
+    "proposed_name": "Ring of Seven Colours",
+    "status": "asset ready; item effect and availability pending"
+  },
+  {
+    "file": "ring-celestial-moon.glb",
+    "source": "Celestial Rings.fbx",
+    "source_triangles": 3870,
+    "triangles": 3870,
+    "bytes": 1042144,
+    "notes": "Separated by original mesh and restored all 4 PBR maps.",
+    "proposed_name": "Ring of the Undying (candidate)",
+    "status": "asset ready; item effect and availability pending"
+  },
+  {
+    "file": "ring-celestial-sun.glb",
+    "source": "Celestial Rings.fbx",
+    "source_triangles": 3712,
+    "triangles": 3712,
+    "bytes": 872136,
+    "notes": "Separated by original mesh and restored all 4 PBR maps.",
+    "proposed_name": "Sunward Ring",
+    "status": "asset ready; item effect and availability pending"
+  },
+  {
+    "file": "ring-diamond.glb",
+    "source": "model.fbx",
+    "source_triangles": 3702,
+    "triangles": 3702,
+    "bytes": 849028,
+    "notes": "Repaired transparent FBX import by assigning polished metal and faceted gemstone PBR; simplified constant maps.",
+    "proposed_name": "Silver Diamond Ring",
+    "status": "asset ready; item effect and availability pending"
+  },
+  {
+    "file": "ring-stylised.glb",
+    "source": "sylized_ring.glb",
+    "source_triangles": 4352,
+    "triangles": 4352,
+    "bytes": 128392,
+    "notes": "Original low-poly geometry and materials retained; texture dimensions capped at 512.",
+    "proposed_name": "Amethyst Signet",
+    "status": "asset ready; item effect and availability pending"
+  }
+]

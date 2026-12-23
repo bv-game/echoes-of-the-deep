@@ -1,0 +1,57 @@
+[
+  {
+    "file": "amulet-in-gall.glb",
+    "source": "in-gall_ring-amulet.glb",
+    "source_triangles": 86932,
+    "triangles": 19000,
+    "bytes": 1013540,
+    "notes": "Centred; original material links and embedded textures preserved; mobile mesh/texture reduction.",
+    "status": "candidate accessory; stats and chapter gating not assigned",
+    "path": "integration-0.8.0.2r/equipment-test-models/amulet-in-gall.glb",
+    "source_bytes": 25835076
+  },
+  {
+    "file": "amulet-ancient-eye.glb",
+    "source": "udjat_eye_of_ra_1297-1185_bce.glb",
+    "source_triangles": 63266,
+    "triangles": 9999,
+    "bytes": 843056,
+    "notes": "Centred; original material links and embedded textures preserved; mobile mesh/texture reduction.",
+    "status": "candidate accessory; stats and chapter gating not assigned",
+    "path": "integration-0.8.0.2r/equipment-test-models/amulet-ancient-eye.glb",
+    "source_bytes": 31539336
+  },
+  {
+    "file": "amulet-seed-reference.glb",
+    "source": "korok_seed_amulet__botw_inspired.glb",
+    "source_triangles": 856,
+    "triangles": 856,
+    "bytes": 506860,
+    "notes": "Centred; original material links and embedded textures preserved; mobile mesh/texture reduction.",
+    "status": "reference only; source design permission needed",
+    "path": "reference-only/amulet-seed-reference.glb",
+    "source_bytes": 2047708
+  },
+  {
+    "file": "amulet-pockets-reference.glb",
+    "source": "made_in_rec_room_-_backrooms_object_51_pockets.glb",
+    "source_triangles": 7792,
+    "triangles": 7792,
+    "bytes": 771984,
+    "notes": "Centred; original material links and embedded textures preserved; mobile mesh/texture reduction.",
+    "status": "reference only; source design permission needed",
+    "path": "reference-only/amulet-pockets-reference.glb",
+    "source_bytes": 2268024
+  },
+  {
+    "file": "amulet-pentagram.glb",
+    "source": "pentagram_keychain.glb",
+    "source_triangles": 6968,
+    "triangles": 6968,
+    "bytes": 427412,
+    "notes": "Centred; original material links and embedded textures preserved; mobile mesh/texture reduction.",
+    "status": "candidate accessory; stats and chapter gating not assigned",
+    "path": "integration-0.8.0.2r/equipment-test-models/amulet-pentagram.glb",
+    "source_bytes": 1315336
+  }
+]

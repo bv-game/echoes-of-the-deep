@@ -1,0 +1,2 @@
+User supplied Pendant.glb -> elowens-promise.glb; Leather_armour.glb -> shadowweave.glb; Wizard_robes.glb -> malachars-mantle.glb; woodland_wraith.zip -> blackwater-wraith.glb; zombie-number-7-animated.zip -> ashen-revenant.glb.
+User has approved use in project; original asset licences should be checked before wider publication. Original uploaded files are retained in the user's saved files. Two scanned gateway candidates and unapproved/reference-only assets are not included.

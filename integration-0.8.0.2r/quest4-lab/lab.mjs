@@ -23,13 +23,45 @@ function box(g,x,y,z,w,h,d,m){const o=new T.Mesh(boxGeo,m);o.position.set(x,y,z)
 function mesh(g,geo,m,x,y,z){const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
 for(const id of [...data.rooms.map(r=>r.id),'passages']){const g=new T.Group();scene.add(g);roomGroups.set(id,g)}
 function plane(g,x,y,z,w,h,m,rx,ry){const geo=new T.PlaneGeometry(w,h);const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/2,uv.getY(i)*h/2);const o=mesh(g,geo,m,x,y,z);o.rotation.set(rx,ry,0);return o}
+// An architectural opening spans the room threshold, not the middle of a corridor tile.
+const portalList=data.architecturalPortals.map(p=>({...p,side:[-p.direction[1],p.direction[0]],extra:(p.width-2)/2,arrival:[p.passage[0]+p.direction[0],p.passage[1]+p.direction[1]]}));
+const portalByPassage=new Map(portalList.map(p=>[key(...p.passage),p]));
+const portalSideWalls=new Map();
+for(const p of portalList)for(const sign of [-1,1]){
+ const x=p.arrival[0]+p.side[0]*sign,z=p.arrival[1]+p.side[1]*sign;
+ portalSideWalls.set(key(x,z),{p,sign});
+}
+function wallStrip(g,X,Z,dx,dz,bottom,top,width=2,shiftX=0,shiftZ=0,skirt=false){
+ const a=dx?-dx*Math.PI/2:dz===1?Math.PI:0;
+ plane(g,X+dx+shiftX,(bottom+top)/2,Z+dz+shiftZ,width,top-bottom,stone,0,a);
+ if(skirt)box(g,X+dx*.94+shiftX,.12,Z+dz*.94+shiftZ,dx?.12:width,.24,dx?width:.12,darkStone);
+}
 for(const [k,c] of cells){
- const [x,z]=k.split(',').map(Number),X=x*2,Z=z*2,h=c.height,g=roomGroups.get(c.room||'passages');
+ const [x,z]=k.split(',').map(Number),X=x*2,Z=z*2,h=c.height,g=roomGroups.get(c.room||'passages'),portal=portalByPassage.get(k),flank=portalSideWalls.get(k);
  plane(g,X,0,Z,2,2,floor,-Math.PI/2,0);
  plane(g,X,h,Z,2,2,stone,Math.PI/2,0);
- for(const [dx,dz] of dirs){const n=cells.get(key(x+dx,z+dz));const a=dx?-dx*Math.PI/2:dz===1?Math.PI:0;
-  if(!n){plane(g,X+dx,h/2,Z+dz,2,h,stone,0,a);box(g,X+dx*.94,.12,Z+dz*.94,dx?.12:2,.24,dx?2:.12,darkStone)}
-  else if(n.height<h){plane(g,X+dx,(h+n.height)/2,Z+dz,2,h-n.height,stone,0,a)}
+ for(const [dx,dz] of dirs){
+  const n=cells.get(key(x+dx,z+dz));
+  if(!n){
+   if(portal&&dx*portal.direction[0]+dz*portal.direction[1]===0)continue;
+   if(flank&&dx===-flank.p.direction[0]&&dz===-flank.p.direction[1]){
+    const {p,sign}=flank,sx=p.side[0]*sign,sz=p.side[1]*sign;
+    wallStrip(g,X,Z,dx,dz,0,h,2-p.extra,sx*p.extra/2,sz*p.extra/2,true);
+    wallStrip(g,X,Z,dx,dz,p.height,h,p.extra,-sx*(1-p.extra/2),-sz*(1-p.extra/2));
+   }else wallStrip(g,X,Z,dx,dz,0,h,2,0,0,true);
+  }else if(n.height<h){wallStrip(g,X,Z,dx,dz,n.height,h)}
+ }
+ if(portal){
+  // Expand the final straight section by the exact jamb width. The centre grid lane stays clear.
+  const [dx,dz]=portal.direction,[sx,sz]=portal.side,e=portal.extra;
+  for(const sign of [-1,1]){
+   const sideX=sx*sign,sideZ=sz*sign,px=X+sideX*(1+e/2),pz=Z+sideZ*(1+e/2);
+   plane(g,px,0,pz,sx?e:2,sx?2:e,floor,-Math.PI/2,0);
+   plane(g,px,h,pz,sx?e:2,sx?2:e,stone,Math.PI/2,0);
+   wallStrip(g,X,Z,sideX,sideZ,0,h,2,sideX*e,sideZ*e,true);
+   // Short return walls join the wider entrance to the ordinary two-metre passage.
+   wallStrip(g,X,Z,-dx,-dz,0,h,e,sideX*(1+e/2),sideZ*(1+e/2),true);
+  }
  }
 }
 
@@ -48,14 +80,17 @@ for(const g of roomGroups.values()){
 const modelCache=new Map(),modelStats={loaded:0,failed:0};
 function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load('./assets/furnishings/'+name+'.glb',g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
 // All models are fitted to their reserved tile or overhead span, using actual world bounds.
-function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=null,spin=false){
+function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=null,spin=false,anchor=null){
  if(!webgl)return;
  asset(name).then(original=>{
   const model=original.clone(true);model.updateMatrixWorld(true);
   const bounds=new T.Box3().setFromObject(model),dim=bounds.getSize(new T.Vector3()),mid=bounds.getCenter(new T.Vector3());
   if(!Number.isFinite(dim.x+dim.y+dim.z)||Math.max(dim.x,dim.y,dim.z)<=0)throw Error('Invalid model '+name);
   const k=Math.min(fit[0]/Math.max(dim.x,.001),fit[1]/Math.max(dim.y,.001),fit[2]/Math.max(dim.z,.001));
-  const wrap=new T.Group();wrap.position.set(...offset);wrap.rotation.y=rotation;model.scale.setScalar(k);model.position.set(-mid.x*k,-bounds.min.y*k,-mid.z*k);
+  const wrap=new T.Group();wrap.position.set(...offset);wrap.rotation.y=rotation;
+  // Anchors are in the model's local axes, before the parent hearth rotation.
+  if(anchor==='rear-corner')wrap.position.x=-1+dim.x*k/2+.012;
+  if(anchor)wrap.position.z=-1+dim.z*k/2+.012;model.scale.setScalar(k);model.position.set(-mid.x*k,-bounds.min.y*k,-mid.z*k);
   if(material)model.traverse(o=>{if(o.isMesh)o.material=material});
   wrap.add(model);parent.add(wrap);if(spin){wrap.userData.spin=true;wrap.userData.keySpin=true;wrap.userData.spinSign=name==='enchanted-key'?-1:1};
   for(const child of replace)child.visible=false;modelStats.loaded++;
@@ -69,7 +104,13 @@ function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==r
  if(type==='table'){box(g,0,.85,0,1.52,.13,1.06,wood);for(const xx of [-.61,.61])for(const zz of [-.39,.39])box(g,xx,.42,zz,.12,.82,.12,wood);decorate(g,room==='annex'?'scroll-02':'scroll-01',[.5,.16,.6],[0,.92,0])}
  if(type==='pillar'||type==='arch-pier'){decorate(g,'church-pier',[1.75,type==='arch-pier'?5.15:8.4,1.75],[0,0,0],0,[...g.children],stone)}
  if(type==='statue')decorate(g,'demon-statue',[1.65,2.4,1.65],[0,.36,0],0,g.children.slice(1));
- if(['demon-statue','mother-child-statue','corner-fireplace','castle-fireplace','brazier-pier','wall-niche'].includes(type)){
+ if(type==='corner-fireplace'||type==='castle-fireplace'){
+  const corner=type==='corner-fireplace';
+  // Both assets stand directly on the floor. No decorative plinth under a hearth.
+  const fallback=box(g,corner?-.08:0,1.2,-.25,corner?1.8:2.8,2.4,1.48,darkStone);
+  decorate(g,type,corner?[1.92,3.2,1.92]:[3.05,3.2,1.84],[0,0,0],0,[fallback],null,false,corner?'rear-corner':'rear-wall');
+ }
+ if(['demon-statue','mother-child-statue','brazier-pier','wall-niche'].includes(type)){
   const foot=box(g,0,.12,0,1.58,.24,1.58,darkStone);
   const fallback=box(g,0,.84,0,1.25,1.2,1.15,darkStone);
   decorate(g,type,[type==='castle-fireplace'?3.05:1.84,type.includes('fireplace')?3.2:2.7,1.84],[0,.24,0],0,[fallback]);
@@ -82,10 +123,11 @@ for(const [room,z] of [['atrium',26],['atrium',33],['boss',4],['boss',11]]){
  decorate(g,'church-rib',[8,6.8,.9],[46,5.15,z*2],0,[],stone);
 }
 for(const [x,z] of [[19,17],[22,18],[25,19]]){const g=roomGroups.get('observatory');const ring=mesh(g,new T.RingGeometry(.15,.75,5),gold,x*2,.012,z*2);ring.rotation.x=-Math.PI/2}
-// The passage paths are ordered; face an arch/gate along its actual local straight section, not the overall dog-leg direction.
-for(const c of data.connections.filter(c=>!c.gate&&['atrium','boss'].includes(c.toRoom))){
- const p=c.tiles.at(-1),end=dirs.find(([dx,dz])=>cells.get(key(p[0]+dx,p[1]+dz))?.room===c.toRoom),alongX=!!end?.[0],g=roomGroups.get('passages');
- decorate(g,'arch-doorway',[2.65,3.15,1.1],[p[0]*2,0,p[1]*2],alongX?Math.PI/2:0);
+// Full-height pointed stone arch: its rear face meets the room threshold exactly.
+for(const p of portalList){
+ const [dx,dz]=p.direction,[x,z]=p.passage,g=roomGroups.get('passages');
+ const angle=Math.atan2(-dx,-dz); // model front faces arriving adventurers
+ decorate(g,'arch-doorway',[p.width,p.height,p.depth],[x*2+dx*(1-p.depth/2),0,z*2+dz*(1-p.depth/2)],angle);
 }
 for(const [k,g] of gates){
  const alongX=dirs.filter(([dx,dz])=>cells.has(key(g.x+dx,g.z+dz))).every(([dx,dz])=>dz===0),o=new T.Group();roomGroups.get('passages').add(o);o.position.set(g.x*2,0,g.z*2);if(alongX)o.rotation.y=Math.PI/2;

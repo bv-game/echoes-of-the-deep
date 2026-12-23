@@ -83,18 +83,29 @@ for(const [k,c] of cells){
  }
 }
 
-// Combine static masonry per room and material: fewer draw calls in the expanded map.
+// Merge walls/floors separately from ceiling geometry. The board camera must
+// hide actual attached roof meshes, not the detached source tiles.
+const roofSources=new Set(roofs),mergedRoofs=[];
 for(const g of roomGroups.values()){
  const groups=new Map();
- for(const child of [...g.children])if(child.isMesh){const k=child.material.uuid;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(child)}
+ for(const child of [...g.children])if(child.isMesh){
+  const k=child.material.uuid+':'+(roofSources.has(child)?'roof':'masonry');
+  if(!groups.has(k))groups.set(k,[]);groups.get(k).push(child);
+ }
  for(const list of groups.values()){
   if(list.length<2)continue;
+  const isRoof=roofSources.has(list[0]);
   const geometries=list.map(o=>{o.updateMatrix();return o.geometry.clone().applyMatrix4(o.matrix)});
   const merged=Utils.mergeGeometries(geometries);
   geometries.forEach(o=>o.dispose());
-  if(merged){g.add(new T.Mesh(merged,list[0].material));for(const o of list)g.remove(o)}
+  if(merged){
+   const batch=new T.Mesh(merged,list[0].material);g.add(batch);
+   if(isRoof)mergedRoofs.push(batch);
+   for(const o of list)g.remove(o);
+  }
  }
 }
+roofs.splice(0,roofs.length,...roofs.filter(o=>o.parent!==null),...mergedRoofs);
 const modelCache=new Map(),modelStats={loaded:0,failed:0},modelJobs=[];
 function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'../quest4-lab/assets/furnishings/')+name+'.glb',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
 for(const {wrap,width,height,fallback} of insetGroups){
@@ -244,12 +255,21 @@ for(const [k,g] of gates){
   plane(o,0,1.6,0,2,3.2,stone,0,0);plane(o,0,1.6,-.12,2,3.2,stone,0,Math.PI);
  }else{
   box(o,0,1.34,0,1.68,2.68,.24,wood);for(const y of [.35,2.2])box(o,0,y,.14,1.7,.12,.09,iron);box(o,.56,1.18,.16,.15,.25,.09,gold);
-  decorate(o,'medieval-gate',[1.84,2.8,.4],[0,0,0],0,[...o.children]);
-  if(g.gate==='boss'||g.toRoom===data.rooms.find(r=>r.id==='boss')?.id){
-   for(const side of [-1,1]){box(o,side*.69,1.38,.24,.10,2.65,.09,gold);box(o,side*.69,1.38,-.24,.10,2.65,.09,gold);}
-   for(const front of [-1,1]){const crest=mesh(o,new T.OctahedronGeometry(.24),purple,0,1.8,front*.30);crest.scale.set(1,1.4,.24);}
-  }else if(g.gate==='locked'||g.key){for(const front of [-1,1])box(o,0,1.03,front*.24,.22,.31,.10,iron);}
-
+  if(g.gate==='boss'&&g.toRoom==='boss'){
+   // The entire closed sculpted gate retracts with the existing gate animation.
+   // Its static header uses the same masonry as the passage and is not part of the moving door.
+   const frame=new T.Group();passageGroups.get(k).add(frame);frame.position.copy(o.position);frame.rotation.copy(o.rotation);
+   const header=box(frame,0,2.69,0,2,1.02,.48,passageGroups.get(k).userData.wallMaterial||stone);
+   // Keep the normal fallback and its original height until the sculpted asset resolves.
+   header.visible=false;
+   const fallback=[...o.children];
+   const jobCount=modelJobs.length;
+   decorate(o,[5,7,10].includes(data.quest)?'boss-gateway-03':'boss-gateway-02',[1.98,2.6,.48],[0,0,0],0,fallback);
+   if(modelJobs.length>jobCount)modelJobs[modelJobs.length-1].then(()=>{header.visible=fallback.every(n=>!n.visible);});
+  }else{
+   decorate(o,'medieval-gate',[1.84,2.8,.4],[0,0,0],0,[...o.children]);
+   if(g.gate==='locked'||g.key)for(const front of [-1,1])box(o,0,1.03,front*.24,.22,.31,.10,iron);
+  }
  }
  o.userData.gateId=g.id;gatesMesh.set(g.id,o);
 }

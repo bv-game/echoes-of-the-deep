@@ -1,0 +1,98 @@
+[
+  {
+    "id": "floor-lever",
+    "source": "Stone Floor Lever.fbx",
+    "triangles_before": 10498,
+    "triangles_after": 8999,
+    "bytes": 622312,
+    "bounds_metres_blender_xyz": [
+      0.29472655057907104,
+      0.15994811058044434,
+      0.3100000023841858
+    ],
+    "texture_max_px": 1024,
+    "usage": "Floor lever mechanism, static mesh",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "brazier-pier",
+    "source": "Mossy Round Brazier Pillar.fbx",
+    "triangles_before": 6000,
+    "triangles_after": 6000,
+    "bytes": 957652,
+    "bounds_metres_blender_xyz": [
+      0.7706599235534668,
+      0.7744156122207642,
+      1.149999976158142
+    ],
+    "texture_max_px": 1024,
+    "usage": "Dungeon brazier pillar",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "church-pier",
+    "source": "SM_F06_Pier_Clustered_Stone_8m4.fbx",
+    "triangles_before": 6104,
+    "triangles_after": 6104,
+    "bytes": 317672,
+    "bounds_metres_blender_xyz": [
+      1.533639907836914,
+      1.533639907836914,
+      8.399999618530273
+    ],
+    "texture_max_px": 512,
+    "usage": "Clustered stone column, neutral material",
+    "source_texture_count": 0,
+    "embedded_images": 0
+  },
+  {
+    "id": "church-rib",
+    "source": "SM_F06_Arch_Rib_Transverse_Nave_7m.fbx",
+    "triangles_before": 1032,
+    "triangles_after": 1032,
+    "bytes": 78992,
+    "bounds_metres_blender_xyz": [
+      7.239553451538086,
+      0.45997923612594604,
+      6.15000057220459
+    ],
+    "texture_max_px": 512,
+    "usage": "Gothic arch rib, neutral material",
+    "source_texture_count": 0,
+    "embedded_images": 0
+  },
+  {
+    "id": "church-pew",
+    "source": "SM_F06_Pew_Oak_Gothic_2m.fbx",
+    "triangles_before": 3552,
+    "triangles_after": 3552,
+    "bytes": 256192,
+    "bounds_metres_blender_xyz": [
+      2.0322651863098145,
+      0.7163887023925781,
+      1.1899999380111694
+    ],
+    "texture_max_px": 512,
+    "usage": "Oak pew, neutral material",
+    "source_texture_count": 0,
+    "embedded_images": 0
+  },
+  {
+    "id": "fire-shield",
+    "source": "Fire_shield.fbx",
+    "triangles_before": 28276,
+    "triangles_after": 8000,
+    "bytes": 449852,
+    "bounds_metres_blender_xyz": [
+      1.049885630607605,
+      1.0461331605911255,
+      0.13919512927532196
+    ],
+    "texture_max_px": 512,
+    "usage": "Shield test candidate, untextured",
+    "source_texture_count": 0,
+    "embedded_images": 0
+  }
+]

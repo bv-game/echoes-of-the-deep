@@ -1,0 +1,130 @@
+[
+  {
+    "id": "demon-statue",
+    "source": "demon_statue.fbx",
+    "triangles_before": 157143,
+    "triangles_after": 9999,
+    "bytes": 466412,
+    "bounds_metres_blender_xyz": [
+      2.6294140815734863,
+      1.6440846920013428,
+      2.398820161819458
+    ],
+    "texture_max_px": 1024,
+    "usage": "Grand hall, boss entrance, shrine alcoves",
+    "source_texture_count": 0,
+    "embedded_images": 0
+  },
+  {
+    "id": "medieval-gate",
+    "source": "Historic_Medieval_Castle_Gate_Metal_Rusty_ygpqaci_Low.fbx",
+    "triangles_before": 1886,
+    "triangles_after": 1886,
+    "bytes": 1133680,
+    "bounds_metres_blender_xyz": [
+      2.1799073219299316,
+      0.1933199167251587,
+      2.6999998092651367
+    ],
+    "texture_max_px": 1024,
+    "usage": "Locked dungeon gates; verify hinge and collision",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "scroll-01",
+    "source": "Historic_Medieval_Library_Scroll_Mixed_Old_05_xivoagv_Low.fbx",
+    "triangles_before": 3236,
+    "triangles_after": 3236,
+    "bytes": 291060,
+    "bounds_metres_blender_xyz": [
+      0.3199999928474426,
+      0.08781015872955322,
+      0.05630401894450188
+    ],
+    "texture_max_px": 768,
+    "usage": "Library desk or loot preview",
+    "source_texture_count": 3,
+    "embedded_images": 3
+  },
+  {
+    "id": "scroll-02",
+    "source": "Historic_Medieval_Library_Scroll_Mixed_Old_06_xivobbw_Low.fbx",
+    "triangles_before": 3822,
+    "triangles_after": 3822,
+    "bytes": 341232,
+    "bounds_metres_blender_xyz": [
+      0.3199999928474426,
+      0.04221201315522194,
+      0.0420435294508934
+    ],
+    "texture_max_px": 768,
+    "usage": "Scribes\u2019 gallery and archive tables",
+    "source_texture_count": 3,
+    "embedded_images": 3
+  },
+  {
+    "id": "corner-fireplace",
+    "source": "Historic_Medieval_Library_Fireplace_Stone_Old_ximodhwr_Mid.fbx",
+    "triangles_before": 7054,
+    "triangles_after": 7054,
+    "bytes": 591744,
+    "bounds_metres_blender_xyz": [
+      1.7793922424316406,
+      1.8075228929519653,
+      2.799999952316284
+    ],
+    "texture_max_px": 1024,
+    "usage": "Wall feature or fireplace",
+    "source_texture_count": 3,
+    "embedded_images": 3
+  },
+  {
+    "id": "wall-niche",
+    "source": "Urban_Ruin_Arch_Niche_Sandstone_Weathered_ygnmajb_Mid.fbx",
+    "triangles_before": 3672,
+    "triangles_after": 3672,
+    "bytes": 396792,
+    "bounds_metres_blender_xyz": [
+      3.25665020942688,
+      0.8977197408676147,
+      2.6999998092651367
+    ],
+    "texture_max_px": 1024,
+    "usage": "Recessed masonry alcove",
+    "source_texture_count": 3,
+    "embedded_images": 3
+  },
+  {
+    "id": "iron-knocker",
+    "source": "Urban_Medieval_Door_Knocker_Iron_Rusty_ygvnchk_Low.fbx",
+    "triangles_before": 1753,
+    "triangles_after": 1753,
+    "bytes": 207928,
+    "bounds_metres_blender_xyz": [
+      0.17646220326423645,
+      0.04689555615186691,
+      0.24000000953674316
+    ],
+    "texture_max_px": 512,
+    "usage": "Metal or oak door decoration",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "tall-fireplace",
+    "source": "02-tall_fireplace_secret_door.glb",
+    "triangles_before": 305571,
+    "triangles_after": 29997,
+    "bytes": 2393816,
+    "bounds_metres_blender_xyz": [
+      0.9080181121826172,
+      2.418224811553955,
+      4.002804279327393
+    ],
+    "texture_max_px": 1536,
+    "usage": "Secret passage facade; animation and collision pending",
+    "source_texture_count": 2,
+    "embedded_images": 2
+  }
+]

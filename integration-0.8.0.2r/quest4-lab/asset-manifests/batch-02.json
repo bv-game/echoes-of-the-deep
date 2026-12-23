@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ornate-key",
+    "source": "Ornate Wrought-Iron Key.fbx",
+    "triangles_before": 4704,
+    "triangles_after": 3997,
+    "bytes": 399472,
+    "bounds_metres_blender_xyz": [
+      0.25,
+      0.02931223437190056,
+      0.11433247476816177
+    ],
+    "texture_max_px": 768,
+    "usage": "Alternate quest key; rotating preview",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "moon-staff",
+    "source": "Crescent Moon Witch Staff.fbx",
+    "triangles_before": 4600,
+    "triangles_after": 4600,
+    "bytes": 407824,
+    "bounds_metres_blender_xyz": [
+      0.3777996003627777,
+      0.20015615224838257,
+      1.649999976158142
+    ],
+    "texture_max_px": 1024,
+    "usage": "Wizard staff candidate; grip and equipment stats pending",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "castle-fireplace",
+    "source": "Historic_Medieval_Castle_Fireplace_Mixed_Old_ygwhbde_Mid.fbx",
+    "triangles_before": 10461,
+    "triangles_after": 10461,
+    "bytes": 944776,
+    "bounds_metres_blender_xyz": [
+      2.9244182109832764,
+      1.4638309478759766,
+      3.200000047683716
+    ],
+    "texture_max_px": 1280,
+    "usage": "Large ceremonial fireplace",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "arch-doorway",
+    "source": "Urban_Ruin_Arch_Doorway_Limestone_Weathered_ygqkafp_Mid.fbx",
+    "triangles_before": 4304,
+    "triangles_after": 4304,
+    "bytes": 502272,
+    "bounds_metres_blender_xyz": [
+      3.299659490585327,
+      0.8504515290260315,
+      3.200000286102295
+    ],
+    "texture_max_px": 1024,
+    "usage": "Architectural passage trim; preserve opening",
+    "source_texture_count": 3,
+    "embedded_images": 3
+  },
+  {
+    "id": "enchanted-key",
+    "source": "Enchanted_Key.fbx",
+    "triangles_before": 3880,
+    "triangles_after": 3880,
+    "bytes": 423816,
+    "bounds_metres_blender_xyz": [
+      0.07319940626621246,
+      0.020914733409881592,
+      0.25
+    ],
+    "texture_max_px": 768,
+    "usage": "Magical lock key candidate; rotating preview",
+    "source_texture_count": 4,
+    "embedded_images": 3
+  },
+  {
+    "id": "mother-child-statue",
+    "source": "HR-model.obj",
+    "triangles_before": 1881688,
+    "triangles_after": 23998,
+    "bytes": 3682108,
+    "bounds_metres_blender_xyz": [
+      1.064,
+      0.332,
+      2.3
+    ],
+    "texture_max_px": 1536,
+    "usage": "Sanctuary, chapel or grand hall statue",
+    "source_texture_count": 3,
+    "embedded_images": 3
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "source": "Stylized Medieval Market LITE \u2014 Avianda; only red stall shipped in source, three recolours authored for Echoes",
+  "variants": [
+    {
+      "theme": "red",
+      "file": "merchant-stall-red.glb",
+      "bytes": 472060,
+      "dimensionsMetres": [
+        2.7,
+        2.79,
+        1.86
+      ]
+    },
+    {
+      "theme": "green",
+      "file": "merchant-stall-green.glb",
+      "bytes": 465908,
+      "dimensionsMetres": [
+        2.7,
+        2.79,
+        1.86
+      ]
+    },
+    {
+      "theme": "blue",
+      "file": "merchant-stall-blue.glb",
+      "bytes": 467524,
+      "dimensionsMetres": [
+        2.7,
+        2.79,
+        1.86
+      ]
+    },
+    {
+      "theme": "gold",
+      "file": "merchant-stall-gold.glb",
+      "bytes": 476212,
+      "dimensionsMetres": [
+        2.7,
+        2.79,
+        1.86
+      ]
+    }
+  ],
+  "campaignAssignments": {
+    "4": "red",
+    "7": "green",
+    "10": "blue"
+  },
+  "additionalVariant": "gold",
+  "placement": "Use only in authored optional Nameless merchant rooms. Reserve complete floor footprint; choose further themes cyclically in authored encounter order. Never alter quest objectives or restock rules."
+}

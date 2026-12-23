@@ -1,0 +1,18 @@
+LICENSE - Stylized Medieval Market LITE
+Copyright (c) 2026 Avianda (Vian Jacobs). All rights reserved.
+
+If you received this pack from Fab, the Fab licence you bought (Personal or Professional) applies.
+If you received it from itch.io, these terms apply:
+
+You MAY:
+- Use these assets in unlimited personal and commercial projects (games, apps, films, renders, prototypes).
+- Modify the assets in any way for use in your projects.
+- Ship the assets inside compiled/packaged games and apps.
+
+You MAY NOT:
+- Resell or redistribute the assets (original or modified) as assets, e.g. in another asset pack,
+  on a marketplace, or as free downloads.
+- Use the assets to train AI models or include them in AI datasets.
+- Claim the assets as your own original work.
+
+Credit is appreciated but not required: "Assets by Avianda".

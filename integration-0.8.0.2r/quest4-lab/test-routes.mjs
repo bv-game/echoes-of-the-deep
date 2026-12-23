@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {data} from './quest4-data.mjs';import {cells,gates,features,key,dirs,newState,gateReady,route,canTestBoss,canEscape,solidTiles} from './quest4-routes.mjs';
-assert.equal(cells.size,505);assert.equal(data.rooms.length,15);assert.equal(data.connections.length,18);
-let s=newState();const start=[20,39],byId=id=>[...features.values()].find(f=>f.id===id),reach=(f)=>dirs.some(([dx,dz])=>route(start,[f.x+dx,f.z+dz],s,solidTiles)!==null);const openReady=()=>{for(const g of gates.values())if(gateReady(g,s))s.opened.add(g.id)};
+assert.equal(cells.size,773);assert.equal(data.rooms.length,15);assert.equal(data.connections.length,18);
+let s=newState();const start=data.start,byId=id=>[...features.values()].find(f=>f.id===id),reach=(f)=>dirs.some(([dx,dz])=>route(start,[f.x+dx,f.z+dz],s,solidTiles)!==null);const openReady=()=>{for(const g of gates.values())if(gateReady(g,s))s.opened.add(g.id)};
 assert(reach(byId('bronze')));assert(!reach(byId('grimoire')));assert(!reach(byId('seal3')));assert(!reach(byId('boss')));assert(!reach(byId('escape')));
 s.items.add('bronze');openReady();assert(reach(byId('grimoire')));s.items.add('grimoire');assert(reach(byId('silver')));assert(reach(byId('seal1')));assert(reach(byId('seal2')));
 s.items.add('silver');openReady();assert(reach(byId('seal3')));assert(reach(byId('obsidian')));assert(!reach(byId('boss')));s.items.add('obsidian');openReady();assert(reach(byId('boss')));assert(!canTestBoss(s));for(const id of ['seal1','seal2','seal3'])s.seals.add(id);assert(canTestBoss(s));assert(!reach(byId('escape')));s.boss=true;openReady();assert(canEscape(s));assert(reach(byId('escape')));
 for(const g of gates.values())if(g.gate==='secret')s.opened.add(g.id);for(const f of features.values())assert(reach(f),'Unreachable '+f.id);
 for(const r of data.rooms)assert(r.tiles.some(t=>route(start,t,s,solidTiles)!==null),'Room inaccessible '+r.id);
-console.log('PASS: 505 cells, 15 rooms, 18 connections; bronze lock cannot be bypassed, both silver paths locked, obsidian/grimoire gate, all seals, boss and escape checks; all 18 feature positions and 15 rooms accessible after unlocks.');
+console.log('PASS: 773 cells, 15 rooms, 18 connections; bronze lock cannot be bypassed, both silver paths locked, obsidian/grimoire gate, all seals, boss and escape checks; all 18 feature positions and 15 rooms accessible after unlocks.');

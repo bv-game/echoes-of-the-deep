@@ -24,9 +24,9 @@ function start(n,page){
  if(!active)write(RETURN,safePage(page));
  clearQA();
  if(seed){const k=n===2?'echoes-q02-entry-r61':n===3?'echoes-q03-entry-r63':'echoes-q'+String(n).padStart(2,'0')+'-entry-v1';write(PREFIX+CAM,JSON.stringify(seed));write(PREFIX+k,JSON.stringify(seed))}
- write(FLAG,'1');g.location.replace((n===1?'index.html':'quest-'+n+'.html')+'?v=63.34');
+ write(FLAG,'1');g.location.replace((n===1?'index.html':'quest-'+n+'.html')+'?v=63.35');
 }
-function exit(){const page=safePage(read(RETURN)||'index.html');clearQA();native.remove.call(session,FLAG);native.remove.call(session,RETURN);g.location.replace(page+'?v=63.34')}
+function exit(){const page=safePage(read(RETURN)||'index.html');clearQA();native.remove.call(session,FLAG);native.remove.call(session,RETURN);g.location.replace(page+'?v=63.35')}
 g.addEventListener('pageshow',e=>{if(e.persisted&&(read(FLAG)==='1')!==active)g.location.reload()});
 g.EchoesTest={active,start,exit};
 })(window);

@@ -1,0 +1,5 @@
+ECHOES OF THE DEEP | V63.35 | 24 December 2026
+Requires V63.34. Standard ZIP; extract and merge integration-0.8.0.2r into the existing repository, replacing matching files. Keep ALL existing assets, including V63.34 furnishings. DEVELOPMENT and DOCUMENTATION are offline records.
+No save reset needed. Wait for GitHub Pages deployment, then reopen and verify 0.8.0.2r.63.35 in the HUD.
+Test: first movement roll after loading, seven-dice attacks, fatal Wizard spell/melee/trap reactions, each hero/enemy death and corpse after save/load. Weapon placement should not elevate a corpse.
+Automated tests use four actual enemy mesh assets and a synthetic native-gear rig; Wizard original Draco decoding and complete mobile animation playthrough are unverified. Keep V63.31 recovery backup and all subsequent deltas.

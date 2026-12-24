@@ -426,10 +426,14 @@ Enemy highlights now track their animated feet when walking, approaching for att
 - A hero in a clear room may open an eligible chest even if other heroes are fighting elsewhere. A chest may still need a key or unlock ability, a trap may need disarming, and opening an unopened chest requires the hero's unused primary action.
 - Wizard attack effects now distinguish hit, block and miss. A blocked bolt dissipates at its target; a missed bolt passes beside the enemy and dissipates further away or on a wall/furnishing. The dice determine the outcome as before.
 
-## V63.34 — inspection and dungeon presentation (24 December 2026)
+## V63.35 — inspection and dungeon presentation (24 December 2026)
 
 - When disarming a trap, the camera now pauses to look down at the trap before the usual examination or magical effect. A trap may be disarmed from the hero's own square when eligible.
 - Discovering a concealed passage turns the active hero's view towards the opening before it moves; if you were using the board, the view returns to first person. Let the sequence finish before moving.
 - Quest 4 and later use animated treasure chests, decorative armour displays and wall-mounted torches. Torches help illuminate points of interest but do not guarantee that a secret is present.
 - Gravecleaver is a two-handed sword; its benefits are unchanged. Floor-contact adjustments improve Dwarf attacks and enemy deaths; combat results are unchanged. Armour upgrades are still preview-only on playable heroes.
 - Continue an existing campaign without resetting. The test selector remains available until release approval.
+
+
+## V63.35 — Dice and character animations
+The dice roller is prepared during the quest loading screen so the first throw does not need to construct the full renderer. Movement and combat dice work exactly as before, including large attack pools. Every character now uses shared ground-contact corrections during fatal animations, with equipment handled independently. No new menu controls, combat rules or save resets are required.

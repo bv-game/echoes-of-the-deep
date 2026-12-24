@@ -413,3 +413,15 @@ Board view in Quest 4 and later hides the ceilings, revealing explored rooms and
 
 ## V63.31 — map labels and item inspection
 In Board view, tap **Room names** to briefly display the names of rooms already revealed; this does not uncover undiscovered rooms. Use Centre board to return to the active hero. The item preview in inventory is contained in its preview box and should no longer obscure controls. If a model is unavailable, the inventory still allows item management. Gravecleaver and Stormcleaver are two-handed swords. Their benefits and restrictions have not changed. You can continue your existing campaign without resetting.
+
+## V63.32 — enemy animations and targeting
+Enemy highlights now track their animated feet when walking, approaching for attacks or returning to a square. The rings stay on the floor; the underlying board movement rules are unchanged. Enemy death animations have a shared floor-contact correction so bodies and held weapons are not left visibly penetrating the floor or suspended by a weapon. Your existing saves and equipment remain compatible.
+
+
+## V63.33 — testing and exploration update (23 December 2026)
+
+- The Guild Hall's gold **Begin Quest** button advances the campaign when the party is ready.
+- **Menu → Quest selector · test** lets you jump to any of the twelve quests from the beginning. This creates a temporary separate game in the current tab, not a new real campaign. Later quests use the last recorded campaign gear and gold where available; prior mandatory fragments are provided for access. Choose **Menu → Return to campaign** to discard the test. The test selector will be removed before final release.
+- In Quest 4 onwards, stand beside a table bearing a scroll and select **Read scroll** (or choose it from Nearby interactions). Optional lore is recorded in your current quest journal. It costs no primary action, but requires a clear room and an available hero; mandatory quest books still behave as before.
+- A hero in a clear room may open an eligible chest even if other heroes are fighting elsewhere. A chest may still need a key or unlock ability, a trap may need disarming, and opening an unopened chest requires the hero's unused primary action.
+- Wizard attack effects now distinguish hit, block and miss. A blocked bolt dissipates at its target; a missed bolt passes beside the enemy and dissipates further away or on a wall/furnishing. The dice determine the outcome as before.

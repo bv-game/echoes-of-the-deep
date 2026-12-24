@@ -468,3 +468,21 @@ Validation: CPU geometry/route tests Q4–12 verify attached and hidden roofs, r
 - Quest 4–12 perpendicular wall-base trims are split at intersecting corners to eliminate coplanar surfaces; walkable squares, door logic, room layouts and ceiling switching remain unchanged.
 - Item previews in every quest are confined to their designated viewport, do not intercept touches, reuse a single preview renderer per quest, and clean up when replaced or closed. A preview failure must not prevent item management. Gravecleaver and Stormcleaver are correctly described as two-handed swords, not axes; combat stats and equipment rules are unchanged.
 - Automated geometry, route, save round-trip, preview lifecycle and syntax checks passed. Real-device verification of the reported corner flicker and inventory lock remains required. Compatible with V63.30 saves.
+
+## V63.32 — enemy death contacts and moving highlights
+- Every campaign combat runtime performs an exact final world-space contact pass on the visible deformed body surface of a dying enemy after rig-specific corrections. The
+  lowest body point is placed on the local floor, independent of enemy scale or pose. Weapon grip corrections run separately; a penetrating weapon is corrected without lifting the whole corpse.
+- Calibrated enemy retargeting uses the original death clip's joint directions to reduce incorrect fall orientation. Existing hero moves, skeleton-specific adjustments, damage, grid occupancy and defeat rules are retained.
+- Combat and board marker centres follow the visual actor's foot midpoint (visual pivot or model root fallback); rings stay flat on the floor and retain existing fog and visibility rules. Target indicators follow the selected character, not a stale tile.
+- Applies to melee, magical, trap and restored enemy death poses in all twelve quests. The change is visual only and requires no saved-game migration.
+- Verified 104 sampled floor/marker cases against real Sentinel, Fragment, Blackwater Wraith and Ashen Revenant skinned geometry, including synthetic falls and available native animations; all four runtime source paths, script syntax and Quest 4–12 mocked host boot/save regressions passed. The full retargeted animation library and real mobile rendering still require playthrough confirmation.
+
+
+## V63.33 — room-local interactions, QA route selection and combat presentation (23 December 2026)
+
+- Combat locks chest opening, searching and non-combat equipment changes in the relevant room only; combat in another room does not prohibit a hero's otherwise legal action. Connecting passages no longer count as one dungeon-wide room. Dormant, inactive enemies do not impose the room-clear restriction. Normal adjacency, lock/key, trap, primary action and end-of-turn rules remain. Escape requirements are unchanged.
+- Quest 4–12 furnished scroll tables have optional Read scroll interactions. Stand beside a table in a clear room on an available hero turn; reading is free, does not grant loot or fulfil required objectives, and adds the text to that quest's journal. Main quest journal items retain existing action/collection rules.
+- Temporary Quest selector permits a fresh isolated test of quests 1–12. Quest 1 is a fresh start; later quests copy the last recorded campaign loadout and gold where available, with earlier mandatory Crown fragments populated and starter spells available. The test session uses separate tab-local storage for all local save operations, including manual slots. Return to campaign discards QA data and resumes the original saved page. Remove selector before release. No actual quest completion or rewards are granted to the real campaign.
+- Guild Hall Begin Quest button is a compact gold primary action.
+- Wizard projectile outcome presentation: attack success connects; a defended attack disperses on contact; a zero-success miss passes laterally beside the enemy and dissipates approximately two tiles (four metres) beyond the target, or earlier when encountering solid terrain. Existing dice, damage, spells, and turn rules are unchanged.
+- Living enemy reaction animation is grounded using existing sole/ankle contact logic after mixer poses; prior enemy death and highlight contact rules retained. Automated tests verify wiring and rule paths; visual device testing is still required.

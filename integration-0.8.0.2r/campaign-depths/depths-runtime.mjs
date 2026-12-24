@@ -14,7 +14,7 @@ export function questRuntime(data){
   const bossDead=()=>valid()&&ENCOUNTERS.filter(e=>e.encounter==='boss').every(e=>enemies().find(a=>a.id===e.id)?.hp<=0);
   const state=()=>({...s,boss:bossDead()});
   const roomOf=a=>cells.get(key(a.x,a.z))?.room;
-  const clear=a=>!enemies().some(e=>e.hp>0&&roomOf(e)===roomOf(a));
+  const clear=a=>!enemies().some(e=>!e.dormant&&e.hp>0&&roomOf(e)===roomOf(a));
   const available=a=>a&&heroes().includes(a)&&a.hp>0&&canInteract(a)&&!s.escaped&&!motions.size;
   const gatePosition=(id,u)=>{const g=environment.gatesMesh.get(id),h=homes.get(id);g.position.copy(h);g.position.y+=(gs.get(id).gate==='secret'?-3.4:3.35)*u;g.visible=u<1};
   function tick(t=now()){for(const [id,m] of motions){const u=Math.max(0,Math.min(1,(t-m.start)/m.duration));gatePosition(id,u*u*(3-2*u));if(u===1){s.opened.add(id);motions.delete(id)}}}

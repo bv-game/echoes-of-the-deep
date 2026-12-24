@@ -38,11 +38,41 @@ function surfaceLowest(root){
  }
  return low;
 }
-export function groundEnemyDeath(a,clip){
+// A protruding gauntlet/boot can hold the torso above the floor even when
+// the lowest vertex is exactly grounded. On the final Sentinel pose, find a
+// small tilt that gives the armour body a better support plane without sinking.
+function settleSentinelSupport(a){
+ if(!['ArcaneSentinel','SentinelFragment'].includes(a.entity.name)||a.contactSettled)return;
+ a.contactSettled=true;
+ const root=a.pivot,origin=root.getWorldPosition(root.position.clone()),p=origin.clone(),body=[],all=[];
+ root.traverse(m=>{
+  if(!m.isSkinnedMesh||!visibleFrom(m,root))return;
+  const {position,skinIndex,skinWeight}=m.geometry.attributes;if(!position||!skinIndex||!skinWeight)return;
+  const torso=m.skeleton.bones.map(b=>/hips|spine|chest|pelvis/i.test(b.name)),f=['getX','getY','getZ','getW'];
+  for(let i=0;i<position.count;i++){
+   m.getVertexPosition(i,p);p.applyMatrix4(m.matrixWorld).sub(origin);const q=[p.x,p.y,p.z];if(!q.every(Number.isFinite))continue;all.push(q);
+   let w=0;for(const k of f)if(torso[skinIndex[k](i)])w+=skinWeight[k](i);if(w>.65)body.push(q);
+  }
+ });
+ if(!all.length||!body.length)return;
+ const span=axis=>Math.max(...body.map(p=>p[axis]))-Math.min(...body.map(p=>p[axis]));
+ if(span(1)>Math.max(span(0),span(2)))return; // standing/falling, not a settled horizontal body
+ const score=(rx,rz)=>{const sx=Math.sin(rx),cx=Math.cos(rx),sz=Math.sin(rz),cz=Math.cos(rz),y=p=>(p[1]*cx-p[2]*sx)*cz+p[0]*sz;let low=Infinity,torso=Infinity;for(const p of all)low=Math.min(low,y(p));for(const p of body)torso=Math.min(torso,y(p));return torso-low+.045*(Math.abs(rx)+Math.abs(rz));};
+ let best=score(0,0),rx=0,rz=0;if(best<.055)return;
+ for(const x of [-.22,-.11,0,.11,.22])for(const z of [-.22,-.11,0,.11,.22]){const v=score(x,z);if(v<best-.008){best=v;rx=x;rz=z;}}
+ if(rx||rz){
+  // Convert world tilt axes to the actor's parent orientation.
+  const parentQ=a.parent.getWorldQuaternion(root.quaternion.clone()).invert();
+  const axisX=root.position.clone().set(1,0,0).applyQuaternion(parentQ),axisZ=root.position.clone().set(0,0,1).applyQuaternion(parentQ);
+  root.quaternion.premultiply(root.quaternion.clone().setFromAxisAngle(axisX,rx));root.quaternion.premultiply(root.quaternion.clone().setFromAxisAngle(axisZ,rz));a.parent.updateMatrixWorld(true);
+ }
+}
+export function groundEnemyDeath(a,clip,finalPose=false){
  if(!a.enemy||!clip||!(/death|die|dying/i.test(clip.name)))return false;
  // Update parent and all descendant bone world matrices before sampling;
  // SkinnedMesh.updateMatrixWorld also refreshes attached bindMatrixInverse.
  a.parent.updateWorldMatrix(true,false);a.parent.updateMatrixWorld(true);
+ if(finalPose)settleSentinelSupport(a);
  const floor=a.parent.getWorldPosition(a.parent.position.clone()).y;
  const low=surfaceLowest(a.pivot),scale=a.parent.getWorldScale(a.parent.position.clone()).y;
  if(!Number.isFinite(low)||!Number.isFinite(scale)||scale<1e-5)return false;

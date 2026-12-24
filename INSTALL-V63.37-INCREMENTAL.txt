@@ -1,0 +1,4 @@
+ECHOES OF THE DEEP | V63.37 | 24 December 2026
+Requires V63.36. Standard ZIP. Extract and MERGE integration-0.8.0.2r into the existing GitHub repo. Replace matching files; retain all previous assets and directories. Include the new quest4-lab/assets/furnishings GLBs, campaign-environment-upgrades.mjs and both environment modules. No campaign reset required; verify V63.37 in the HUD after Pages deploys. The final quest's throne has a new 2x2 solid footprint; if testing from a save in those four tiles, move the heroes out of that corner before upgrading.
+Q1–3 gameplay and furnishings unchanged. Q4–12 use the new decorative models. Existing interactions, gates, chest animation, campaign rules and encounter counts are unchanged.
+Source diagnostics and documentation included. No physical iPhone render or complete live playthrough claimed.

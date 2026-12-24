@@ -1,8 +1,9 @@
 // Deterministic torch placement: only actual wall faces, not open passages.
-export function wallTorchSites({cells,key,dirs,rooms,links,features=[],gates=[],furnishings=[],roomTiles=[],portals=[]}){
+export function wallTorchSites({cells,key,dirs,rooms,links,features=[],gates=[],furnishings=[],roomTiles=[],portals=[],excludedFaces=[]}){
+ const excluded=new Set(excludedFaces.map(o=>key(o.x,o.z)+':'+o.dx+','+o.dz));
  const result=[],portalTiles=new Set(portals.flatMap(p=>{const [x,z]=p.passage||[];return dirs.map(([dx,dz])=>key(x+dx,z+dz)).concat(key(x,z))}));
  const niches=new Set(furnishings.filter(f=>f[3]==='wall-niche').map(f=>key(f[1],f[2])));
- const wallFaces=(x,z,room)=>portalTiles.has(key(x,z))||niches.has(key(x,z))?[]:dirs.filter(([dx,dz])=>!cells.has(key(x+dx,z+dz))).map(([dx,dz])=>({x,z,dx,dz,room}));
+ const wallFaces=(x,z,room)=>portalTiles.has(key(x,z))||niches.has(key(x,z))?[]:dirs.filter(([dx,dz])=>!cells.has(key(x+dx,z+dz))&&!excluded.has(key(x,z)+':'+dx+','+dz)).map(([dx,dz])=>({x,z,dx,dz,room}));
  const distance=(a,b)=>Math.hypot(a.x+a.dx*.5-b.x-(b.dx||0)*.5,a.z+a.dz*.5-b.z-(b.dz||0)*.5);
  rooms.forEach((r,i)=>{
   const tiles=roomTiles[i]?.tiles||[],id=roomTiles[i]?.id;

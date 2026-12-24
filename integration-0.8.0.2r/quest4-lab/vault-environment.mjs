@@ -1,3 +1,5 @@
+import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint} from '../campaign-environment-upgrades.mjs?v=63.37';
+import {createArmourDisplay} from './armour-display-geometry.mjs?v=63.36';
 // Production migration seam: approved r63.20 vault geometry without demo player,
 // test-boss interactions or simulated rewards. Caller supplies the gameplay engine
 // Three instance, loader, renderer, scene and shared stone/floor materials.
@@ -121,7 +123,7 @@ for(const g of roomGroups.values()){
 }
 roofs.splice(0,roofs.length,...roofs.filter(o=>o.parent!==null),...mergedRoofs);
 const modelCache=new Map(),modelStats={loaded:0,failed:0},modelJobs=[];
-function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'./assets/furnishings/')+name+'.glb',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
+function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'./assets/furnishings/')+name+'.glb?v=63.37',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
 for(const {wrap,width,height,fallback} of insetGroups){
  if(!webgl)continue;
  modelJobs.push(asset('wall-niche').then(original=>{
@@ -135,20 +137,26 @@ for(const {wrap,width,height,fallback} of insetGroups){
  }).catch(e=>{modelStats.failed++;console.warn('Inset masonry fallback',e)}));
 }
 // All models are fitted to their reserved tile or overhead span, using actual world bounds.
-function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=null,spin=false,anchor=null){
+function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=null,spin=false,anchor=null,onReady=null){
  if(!webgl)return;
  modelJobs.push(asset(name).then(original=>{
-  const model=original.clone(true);model.updateMatrixWorld(true);
+  const model=new T.Group();const content=original.clone(true);model.add(content);
+  if(name==='tall-fireplace')content.rotation.y+=Math.PI/2;
+  if(name==='small-throne')content.rotation.y+=Math.PI;
+  model.updateMatrixWorld(true);
   const bounds=new T.Box3().setFromObject(model),dim=bounds.getSize(new T.Vector3()),mid=bounds.getCenter(new T.Vector3());
   if(!Number.isFinite(dim.x+dim.y+dim.z)||Math.max(dim.x,dim.y,dim.z)<=0)throw Error('Invalid model '+name);
   const k=Math.min(fit[0]/Math.max(dim.x,.001),fit[1]/Math.max(dim.y,.001),fit[2]/Math.max(dim.z,.001));
   const wrap=new T.Group();wrap.position.set(...offset);wrap.rotation.y=rotation;
   // Anchors are in the model's local axes, before the parent hearth rotation.
   if(anchor==='rear-corner')wrap.position.x=-1+dim.x*k/2+.012;
-  if(anchor)wrap.position.z=-1+dim.z*k/2+.012;model.scale.setScalar(k);model.position.set(-mid.x*k,-bounds.min.y*k,-mid.z*k);
+  if(anchor==='rear-wall'||anchor==='rear-corner')wrap.position.z=-1+dim.z*k/2+.012;
+  const scale=anchor==='secret-hearth'?new T.Vector3(fit[0]/dim.x,fit[1]/dim.y,fit[2]/dim.z):new T.Vector3(k,k,k);
+  if(name==='grand-throne')scale.y*=1.16;
+  model.scale.copy(scale);model.position.set(-mid.x*scale.x,-bounds.min.y*scale.y,-mid.z*scale.z);
   if(material)model.traverse(o=>{if(o.isMesh)o.material=material});
   wrap.add(model);parent.add(wrap);if(spin){wrap.userData.spin=true;wrap.userData.keySpin=true;wrap.userData.spinSign=name==='enchanted-key'?-1:1};
-  for(const child of replace)child.visible=false;modelStats.loaded++;
+  for(const child of replace)child.visible=false;modelStats.loaded++;if(onReady)onReady(wrap,dim.clone().multiply(scale));
  }).catch(e=>{modelStats.failed++;console.warn('Furnishing fallback:',name,e)}));
 }
 
@@ -224,11 +232,53 @@ function mergeBookBatches(){
  }
 }
 function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==room||features.has(k)||blocked.has(k)||type==='wall-niche')return;blocked.add(k);if(type==='clearance')return;const g=new T.Group();roomGroups.get(room).add(g);g.position.set(x*2,0,z*2);g.rotation.y=rot;
+ const upgrade=upgradedFurnishing(data.quest,room,x,z,type);
+ if(upgrade!==type){
+  const height=cells.get(k).height;
+  g.userData.environmentUpgrade=upgrade;
+  if(upgrade.startsWith('large-statue-')){
+   const base=box(g,0,.27,0,1.72,.54,1.72,darkStone);
+   decorate(g,upgrade,[1.72,Math.min(height-.85,5.1),1.72],[0,.54,0],0,[]);
+  }else if(upgrade==='grand-throne'){
+   // A genuine two-tile-wide throne in the final chamber's NE wall corner.
+   for(const [a,b] of finalThroneFootprint){const fk=key(a,b);if(cells.get(fk)?.room!==room||features.has(fk))throw Error('Invalid final throne footprint');blocked.add(fk);}
+   g.position.set(85,0,3);g.rotation.y=0;
+   decorate(g,upgrade,[3.85,5.5,3.85],[0,0,0]);
+  }else if(upgrade==='small-throne'){
+   g.rotation.y=0;decorate(g,upgrade,[1.85,2.15,1.85],[0,0,0]);
+  }else if(upgrade==='dining-table'){
+   // Existing table footprint remains solid. Place items at the loaded table's actual top height.
+   box(g,0,.85,0,1.52,.13,1.06,wood);for(const xx of [-.61,.61])for(const zz of [-.39,.39])box(g,xx,.42,zz,.12,.82,.12,wood);
+   decorate(g,upgrade,[1.85,1.20,1.85],[0,0,0],0,[...g.children],null,false,null,(wrap,d)=>{
+    decorate(g,'candle-holder',[.25,.30,.25],[-d.x*.22,d.y,d.z*.12],0);
+    decorate(g,'scroll-02',[.35,.10,.28],[d.x*.22,d.y,-d.z*.12],0);
+   });
+  }else if(upgrade==='hanging-cage'){
+   const h=Math.min(2.2,height-1.2),y=height-h-.10;
+   decorate(g,upgrade,[1.62,h,1.62],[0,y,0],0,[],null,false,null,(wrap,d)=>{
+    const top=y+d.y;box(g,0,(top+height)/2,0,.045,Math.max(.04,height-top),.045,iron);
+   });
+  }else if(upgrade==='cracked-mirror'){
+   decorate(g,upgrade,[1.50,2.4,.8],[0,0,0]);
+  }else if(upgrade==='broken-pillar'){
+   decorate(g,upgrade,[1.75,Math.min(height-.2,3.0),1.75],[0,0,0],0,[],stone);
+  }else if(upgrade==='church-pew'){
+   decorate(g,upgrade,[1.85,1.25,1.85],[0,0,0]);
+  }else if(upgrade==='lion-statue'){
+   box(g,0,.28,0,1.75,.56,1.75,darkStone);decorate(g,upgrade,[1.82,Math.min(height-.7,2.8),1.82],[0,.56,0]);
+  }else if(upgrade==='alchemist-workbench'){
+   decorate(g,upgrade,[1.85,1.85,1.85],[0,0,0]);
+  }
+  return;
+ }
+
  if(type==='shelf')bookcase(g,room,x,z,rot);
  if(type==='pillar'||type==='arch-pier'){box(g,0,.18,0,1.12,.36,1.12,darkStone);mesh(g,new T.CylinderGeometry(.38,.48,5.5,10),stone,0,3.05,0);box(g,0,5.9,0,1.15,.35,1.15,darkStone)}
- if(type==='statue'||type==='armour'){box(g,0,.18,0,1.15,.36,1.15,darkStone);const m=type==='armour'?iron:darkStone;for(const dx of [-.19,.19]){box(g,dx,.73,0,.22,.85,.28,m);box(g,dx*2.05,1.48,0,.2,.7,.23,m)}box(g,0,1.4,0,.62,.77,.38,m);mesh(g,new T.SphereGeometry(.23,10,8),m,0,1.99,0);if(type==='armour')box(g,0,2.02,.21,.31,.08,.08,gold)}
+ if(type==='armour'){box(g,0,.18,0,1.15,.36,1.15,darkStone);g.add(createArmourDisplay(T));modelStats.loaded++;}
+ if(type==='statue'){box(g,0,.18,0,1.15,.36,1.15,darkStone);const m=darkStone;for(const dx of [-.19,.19]){box(g,dx,.73,0,.22,.85,.28,m);box(g,dx*2.05,1.48,0,.2,.7,.23,m)}box(g,0,1.4,0,.62,.77,.38,m);mesh(g,new T.SphereGeometry(.23,10,8),m,0,1.99,0);}
  if(type==='table'){box(g,0,.85,0,1.52,.13,1.06,wood);for(const xx of [-.61,.61])for(const zz of [-.39,.39])box(g,xx,.42,zz,.12,.82,.12,wood);decorate(g,room==='annex'?'scroll-02':'scroll-01',[.5,.16,.6],[0,.92,0])}
  if(type==='pillar'||type==='arch-pier'){decorate(g,'church-pier',[1.75,type==='arch-pier'?5.15:8.4,1.75],[0,0,0],0,[...g.children],stone)}
+ 
  if(type==='statue')decorate(g,'demon-statue',[1.65,2.4,1.65],[0,.36,0],0,g.children.slice(1));
  if(type==='corner-fireplace'||type==='castle-fireplace'){
   const corner=type==='corner-fireplace';
@@ -244,6 +294,14 @@ function furnish(room,x,z,type,rot=0){const k=key(x,z);if(cells.get(k)?.room!==r
  }
 }
 for(const args of furnishings)furnish(...args);
+const knockerRows=knockerSites(data.quest,cells,key);
+for(const {room,x,z,dx,dz,y} of knockerRows){
+ const g=roomGroups.get(room);
+ // Keep back of the shallow model touching the wall and its face pointed into the room.
+ const angle=Math.atan2(-dx,-dz);const wrap=new T.Group();
+ wrap.rotation.y=angle;wrap.position.set(x*2+dx*.995,y-.24,z*2+dz*.995);g.add(wrap);
+ decorate(wrap,'iron-knocker',[.42,.48,.16],[0,0,.08],0,[],null,false,null,(model,d)=>{model.position.y=.24-d.y/2;model.position.z=d.z/2;});
+}
 mergeBookBatches();
 for(const [room,z] of [['atrium',26],['atrium',33],['boss',4],['boss',11]]){
  const g=roomGroups.get(room);
@@ -262,7 +320,15 @@ for(const [k,g] of gates){
   // Flush masonry face at the room threshold. No hinges, bands, handles or visible doorway outline.
   const side=dirs.find(([dx,dz])=>cells.get(key(g.x+dx,g.z+dz))?.room===g.fromRoom);
   if(side){o.position.x+=side[0]*.98;o.position.z+=side[1]*.98;}
-  plane(o,0,1.6,0,2,3.2,stone,0,0);plane(o,0,1.6,-.12,2,3.2,stone,0,Math.PI);
+  const wallMat=roomGroups.get(g.fromRoom)?.userData.wallMaterial||stone;plane(o,0,1.6,0,2,3.2,wallMat,0,0);plane(o,0,1.6,-.12,2,3.2,wallMat,0,Math.PI);
+  const hearth=secretFireplace(data.quest,g.id);
+  if(hearth&&side){
+   const faceAngle=Math.atan2(side[0],side[1])-o.rotation.y;
+   const facade=new T.Group();o.add(facade);facade.rotation.y=faceAngle;
+   // Masonry backing remains with the facade; all slide down together, clear of adjacent props.
+   decorate(facade,hearth,[1.88,3.10,.68],[0,0,.35],0,[],null,false,'secret-hearth',(wrap,d)=>{wrap.position.z=.035+d.z/2;});
+  }
+
  }else{
   box(o,0,1.34,0,1.68,2.68,.24,wood);for(const y of [.35,2.2])box(o,0,y,.14,1.7,.12,.09,iron);box(o,.56,1.18,.16,.15,.25,.09,gold);
   if(g.toRoom==='boss'){
@@ -299,8 +365,8 @@ for(const [k,f] of features){const g=new T.Group();roomGroups.get(f.room).add(g)
 
 // No lab boss model is inserted. Real gameplay creates and rigs its enemy actor.
 // The boss entry condition remains a hard grid guard until all objectives are met.
-return {data,cells,gates,features,roomGroups,passageGroups,roofs,gatesMesh,featureMesh,blocked,modelStats,trimPieces,
- ready:Promise.allSettled(modelJobs),newState,gateReady,canEnterBoss:canTestBoss,canEscape,
+return {data,cells,gates,features,roomGroups,passageGroups,roofs,gatesMesh,featureMesh,blocked,modelStats,trimPieces,knockerRows,
+ ready:(async()=>{let n=0;while(n<modelJobs.length){const jobs=modelJobs.slice(n);n=modelJobs.length;await Promise.allSettled(jobs)}})(),newState,gateReady,canEnterBoss:canTestBoss,canEscape,
  walkable:(x,z,state)=>walkable(x,z,state,blocked),
  route:(start,end,state)=>route(start,end,state,blocked),
  bossSpawn:[...features.values()].find(f=>f.type==='boss'),

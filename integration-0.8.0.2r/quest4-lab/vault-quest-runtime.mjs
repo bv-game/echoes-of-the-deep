@@ -54,7 +54,7 @@ export function createVaultQuest({environment,actors,consumeAction,awardCache,ca
  const bossDead=()=>actorRosterValid()&&bossMembers().length===3&&bossMembers().every(e=>Number.isFinite(e.hp)&&e.hp<=0);
  const state=()=>({...s,boss:bossDead()});
  const roomOf=a=>cells.get(key(a.x,a.z))?.room;
- const roomClear=a=>!enemies().some(e=>e.hp>0&&roomOf(e)===roomOf(a));
+ const roomClear=a=>!enemies().some(e=>!e.dormant&&e.hp>0&&roomOf(e)===roomOf(a));
  const heroValid=a=>a&&heroes().includes(a)&&a.hp>0&&canInteract(a)&&!s.escaped&&!motions.size;
  const gatePosition=(id,u)=>{const g=environment.gatesMesh.get(id),home=gateHomes.get(id);if(!g||!home)return;
   // Keep the approved secret slab descending into the floor. Ordinary closed gates retract upward.

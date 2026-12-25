@@ -40,7 +40,7 @@ else{let target=main;if(p.art){target=node('div','guild',undefined,main);picture
 if(p.note)node('p','note','◆ '+p.note,main)}
 $('counter').textContent=(current+1)+' / '+pages.length;$('prev').disabled=current===0;$('next').disabled=current===pages.length-1;main.scrollTop=0;main.focus({preventScroll:true});}
 $('contents').onclick=()=>go(1);$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
-function closeGuide(){if(window.parent!==window){window.parent.postMessage({type:'echoes:guide-menu'},location.origin==='null'?'*':location.origin)}else location.href='index.html?v=63.43'}
+function closeGuide(){if(window.parent!==window){window.parent.postMessage({type:'echoes:guide-menu'},location.origin==='null'?'*':location.origin)}else location.href='index.html?v=63.44'}
 $('menu').onclick=closeGuide;document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeGuide()}else if(e.key==='ArrowRight'&&e.target.tagName!=='BUTTON'){e.preventDefault();go(current+1)}else if(e.key==='ArrowLeft'&&e.target.tagName!=='BUTTON'){e.preventDefault();go(current-1)}});
 go(1);
 </script></body></html>

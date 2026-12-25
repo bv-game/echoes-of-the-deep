@@ -1,0 +1,6 @@
+ECHOES OF THE DEEP — 0.8.0.2r.63.44 | FIRST RELEASE PASS
+Merge this source overlay into the existing GitHub repository ROOT (V63.43 or V63.42 with inherited assets). Overwrite matching files. Never delete inherited models, textures, audio, libraries or the production quest4-lab directory. This is not a standalone game.
+The ZIP includes the earlier Quest 4 loading repair, illustrated player guide, and V63.44 narration/QA retirement.
+Commit and wait for GitHub Pages to deploy. Open https://bv-game.github.io/integration-0.8.0.2r/index.html?v=63.44
+Normal saves are preserved. If a previous temporary test session existed, it is discarded and normal campaign is restored. For Taylor's first adventure, choose New campaign only when intentionally starting from the beginning. Manual save slots are retained by that action.
+Do not clear browser storage as an update step. Live mobile and complete campaign playthrough still require validation.

@@ -2908,8 +2908,8 @@
     "id": "campaign_welcome",
     "file": "story/campaign_welcome.mp3",
     "text": "Welcome, heroes. I am Malachar. The people of Raven’s Hollow have called upon you, and I have reason to believe that their troubles are only beginning. Gather your courage. We have much to do.",
-    "status": "planned",
-    "trigger": "Optional first campaign welcome before Q1 briefing; do not repeat on resume",
+    "status": "retired",
+    "trigger": "Archived optional welcome; never played automatically in release. Quest 1 starts with q01_intro.",
     "min_quest": 1,
     "batch": "01_Malachar/Malachar_20.txt",
     "order": 1

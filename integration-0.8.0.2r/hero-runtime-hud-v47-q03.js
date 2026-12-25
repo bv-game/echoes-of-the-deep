@@ -1,4 +1,4 @@
-import {registerActorVisual,groundActorDeath,groundActorGear} from './actor-contact.mjs?v=63.43';
+import {registerActorVisual,groundActorDeath,groundActorGear} from './actor-contact.mjs?v=63.44';
 import * as T from 'three';
 import {clone as cloneRig} from 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/utils/SkeletonUtils.js';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js';

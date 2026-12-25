@@ -1,10 +1,10 @@
-import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint,keyVisual} from '../campaign-environment-upgrades.mjs?v=63.43';
-import {createArmourDisplay} from './armour-display-geometry.mjs?v=63.43';
+import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint,keyVisual} from '../campaign-environment-upgrades.mjs?v=63.44';
+import {createArmourDisplay} from './armour-display-geometry.mjs?v=63.44';
 // Production migration seam: approved r63.20 vault geometry without demo player,
 // test-boss interactions or simulated rewards. Caller supplies the gameplay engine
 // Three instance, loader, renderer, scene and shared stone/floor materials.
-import {data} from './quest4-data.mjs?v=63.43';
-import {cells,gates,features,key,dirs,newState,gateReady,walkable,route,canTestBoss,canEscape,furnishings} from './quest4-routes.mjs?v=63.43';
+import {data} from './quest4-data.mjs?v=63.44';
+import {cells,gates,features,key,dirs,newState,gateReady,walkable,route,canTestBoss,canEscape,furnishings} from './quest4-routes.mjs?v=63.44';
 export function buildVaultEnvironment({T,GLTFLoader,Utils,scene,renderer,materials={},loadModels=true}){
  const webgl=loadModels;
 function texture(kind){

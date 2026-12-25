@@ -1,8 +1,8 @@
 // Quest 4 production objective adapter. This module never simulates an attack,
 // awards gold directly, or declares a boss dead from a scenery interaction.
 // Combat, inventory, turn ownership, camera and narration belong to the host.
-import {data} from './quest4-data.mjs?v=63.43';
-import {cells,gates,features,key,gateReady,canTestBoss} from './quest4-routes.mjs?v=63.43';
+import {data} from './quest4-data.mjs?v=63.44';
+import {cells,gates,features,key,gateReady,canTestBoss} from './quest4-routes.mjs?v=63.44';
 
 export const QUEST=4;
 export const HERO_STARTS=Object.freeze([[22,47],[23,47],[22,48],[23,48]].map(Object.freeze));

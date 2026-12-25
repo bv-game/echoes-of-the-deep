@@ -1,0 +1,9 @@
+ECHOES OF THE DEEP — THE HOLLOW CROWN | 0.8.0.2r.63.42
+Requires the complete V63.41 installation. This is a source overlay, not a standalone game.
+1. Keep your previous deployment/backup and existing asset folders.
+2. Extract the ZIP. Merge integration-0.8.0.2r, DOCUMENTATION and DEVELOPMENT into the repository root. Overwrite matching files only.
+3. Keep the entire new player-guide-art directory and player-guide.html. No new gameplay models or music are required for this update.
+4. Commit and wait for GitHub Pages deployment. Refresh the usual game URL with ?v=63.42.
+5. Menu → Settings → Player guide; Contents / Previous / Next / Main menu work inside the paused game.
+No save reset is needed. Prior manual slots remain compatible. Testing selector retained for campaign QA.
+Print PDF is delivered separately. Known limitations: enemy art is interpretive, not exact model portraits. Browser binaries were unavailable for actual rendering; static checks and mock DOM interaction tests passed. Device validation remains pending.

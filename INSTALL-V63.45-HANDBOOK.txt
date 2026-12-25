@@ -1,0 +1,5 @@
+ECHOES OF THE DEEP — V63.45 ILLUSTRATED HANDBOOK UPDATE
+Merge this source overlay into the existing GitHub repository ROOT. Replace matching files. Never remove inherited assets, audio, original model libraries, or the production quest4-lab directory. This is not a standalone game.
+It contains the V63.44 release fixes plus a 28-page in-game player guide and new concept artwork. The full 60-page manual is a standalone print PDF; the in-game quick guide remains spoiler-light. No gameplay or save format changes.
+Wait for Pages deployment, then launch https://bv-game.github.io/integration-0.8.0.2r/index.html?v=63.45
+Open Menu → Settings → Player guide. Return via Main menu then Resume.

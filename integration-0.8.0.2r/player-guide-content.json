@@ -12,7 +12,7 @@
     "id": "contents",
     "title": "The adventurer’s index",
     "sub": "A companion to the campaign",
-    "intro": "Welcome to Raven’s Hollow. This handbook explains the rules without revealing the locations of secrets or the endings of quests.",
+    "intro": "Choose a chapter. Guardian dossiers reveal the names of later bosses; read them when you reach the relevant quest.",
     "sections": []
   },
   {
@@ -39,7 +39,7 @@
       ]
     ],
     "note": "You do not need to rush. Read the status bar, check the board and think before committing.",
-    "illustration": "scene01.jpg"
+    "illustration": "party1.jpg"
   },
   {
     "id": "controls",
@@ -488,7 +488,7 @@
       ]
     ],
     "note": "Never clear browser/site data if you want to keep your saves. New campaign resets active progress; save first.",
-    "illustration": "scene11.jpg"
+    "illustration": "party2.jpg"
   },
   {
     "id": "enemies1",
@@ -559,6 +559,282 @@
     "note": "Treat boss phases and marked tiles as meaningful warnings. Learn conditions before committing the party."
   },
   {
+    "id": "field-enemy-0",
+    "title": "Raiders of the keep",
+    "sub": "Bestiary · field notes",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "enemy0.jpg",
+        "Goblins",
+        "Early raiders",
+        "Small dungeon raiders who thrive when heroes split up. They threaten the occupied keep.",
+        "Finish vulnerable enemies quickly; protect the Wizard from being surrounded."
+      ],
+      [
+        "enemy1.jpg",
+        "Orcs",
+        "Raiding forces and guards",
+        "The merciless occupiers and jailers of Ashenreach’s early depths. Their veteran kin serve later strongholds.",
+        "Use a strong frontline and planned attacks against their stronger variants."
+      ]
+    ]
+  },
+  {
+    "id": "field-enemy-1",
+    "title": "The restless dead",
+    "sub": "Bestiary · field notes",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "enemy2.jpg",
+        "Skeletons",
+        "Restless dead",
+        "The ancient burial grounds no longer keep their dead at rest. Their animated bones wield weapons against intruders.",
+        "Anti-undead attacks are valuable; clear several foes before pushing further."
+      ],
+      [
+        "enemy3.jpg",
+        "Gravebound",
+        "Corrupted undead",
+        "Heavier undead encountered in the ruined burial chambers, signs of the corruption spreading beneath Ashenreach.",
+        "Attack together; do not leave an injured hero isolated in a tomb."
+      ]
+    ]
+  },
+  {
+    "id": "field-enemy-2",
+    "title": "Magic and the depths",
+    "sub": "Bestiary · field notes",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "enemy4.jpg",
+        "Sentinel fragments",
+        "Animated guardians",
+        "The arcane vault contains armoured guardians, remnants of magical work that survives its creator.",
+        "Prepare for tougher defences and clear the surrounding enemies."
+      ],
+      [
+        "enemy5.jpg",
+        "Wraiths",
+        "Spectral enemies",
+        "The old water passages are haunted by unnatural presences linked to the darkness below.",
+        "Pay attention to legal movement, warning areas and the enemy phase."
+      ]
+    ]
+  },
+  {
+    "id": "field-enemy-3",
+    "title": "Stone and ritual",
+    "sub": "Bestiary · field notes",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "enemy6.jpg",
+        "Stone guardians",
+        "Ancient constructs",
+        "Imposing defenders in the broken-earth chambers. Their strength is rooted in the ancient structures they guard.",
+        "Concentrate attacks; watch the marked hazards and avoid crowded routes."
+      ],
+      [
+        "enemy7.jpg",
+        "Cultists and acolytes",
+        "Ritual servants",
+        "Servants of forbidden magic and corrupted sanctuaries. Their allegiance binds them to dangerous rituals.",
+        "Check spell range and line of sight; prioritise exposed casters."
+      ]
+    ]
+  },
+  {
+    "id": "field-enemy-4",
+    "title": "The fallen court",
+    "sub": "Bestiary · field notes",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "enemy8.jpg",
+        "Revenants",
+        "Armoured undead",
+        "Restless figures of the fallen kingdom. They are a reminder of a court that never truly passed into history.",
+        "Use undead bonuses where applicable and finish one foe at a time."
+      ],
+      [
+        "enemy9.jpg",
+        "Corrupted knights",
+        "Elite defenders",
+        "Armoured servants of the ruined kingdom, still guarding their fallen masters.",
+        "Wear appropriate armour and use strong attacks against their defence."
+      ]
+    ]
+  },
+  {
+    "id": "field-enemy-5",
+    "title": "Servants of the Crown",
+    "sub": "Bestiary · field notes",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "enemy10.jpg",
+        "Soulbound casters",
+        "Ritual spellcasters",
+        "The deepest halls contain servants of the binding arts, drawing on the same corruption as the ancient court.",
+        "Break lines of sight where practical and do not ignore ranged foes."
+      ],
+      [
+        "enemy11.jpg",
+        "The crowned dead",
+        "Royal undead",
+        "The old kingdom’s tragedy endures in its royal dead. The deeper the party ventures, the greater their influence.",
+        "Remember that a named guardian can have unique prerequisites and phases."
+      ]
+    ]
+  },
+  {
+    "id": "guardian-0",
+    "title": "The keep and the prison",
+    "sub": "Bestiary · guardian dossiers · minor spoilers",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "boss0.jpg",
+        "Murgath the Merciless",
+        "Dreadfall Keep · Quest 1",
+        "The brutal but calculating leader of the force occupying the frontier keep. His raid leaves Blackfell’s watch silent.",
+        "Fight together; clear the guards and recover the captain’s journal."
+      ],
+      [
+        "boss1.jpg",
+        "Grond the Lockkeeper",
+        "The Iron Warrens · Quest 2",
+        "The master of the prison passages below Dreadfall. The villagers taken there depend upon the party to open their cells.",
+        "Find the keys, rescue the captives and beware his reinforced guard stance."
+      ]
+    ]
+  },
+  {
+    "id": "guardian-1",
+    "title": "Tombs and forbidden knowledge",
+    "sub": "Bestiary · guardian dossiers · minor spoilers",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "boss2.jpg",
+        "Malrik the Restless",
+        "Tombs of the Unresting · Quest 3",
+        "Death has not released this ancient guardian, who stands watch over the Deathshard in the ruined burial chambers.",
+        "Bring anti-undead gear; keep room to deal with any summoned skeletons."
+      ],
+      [
+        "boss3.jpg",
+        "The Arcane Sentinel",
+        "Vault of Forbidden Knowledge · Quest 4",
+        "A guardian animated by the royal alchemist’s forbidden art. Its master is gone, but its duty endures.",
+        "Obtain the Grimoire and all three seals before the vault encounter."
+      ]
+    ]
+  },
+  {
+    "id": "guardian-2",
+    "title": "Fire and black water",
+    "sub": "Bestiary · guardian dossiers · minor spoilers",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "boss4.jpg",
+        "The Damned Forgemaster",
+        "Emberheart Foundry · Quest 5",
+        "Durgan Ironhand was a master smith. Bound to the forge, his once-proud craft has become a prison.",
+        "Watch the hammer’s warning zones; step away before the enemy phase."
+      ],
+      [
+        "boss5.jpg",
+        "The Blackwater Wraith",
+        "Blackwater Cisterns · Quest 6",
+        "Grief has taken terrible form in the depths of the old waterways. The Wraith guards the flooded passages.",
+        "Operate the sluices and stay clear of marked draining pools."
+      ]
+    ]
+  },
+  {
+    "id": "guardian-3",
+    "title": "War and corrupted faith",
+    "sub": "Bestiary · guardian dossiers · minor spoilers",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "boss6.jpg",
+        "Throgar Blacktusk",
+        "Skullreach · Quest 7",
+        "A warlord raising an army below the surface settlements. Break his command and his forces lose their purpose.",
+        "Disrupt his supplies; conserve health for his more aggressive phase."
+      ],
+      [
+        "boss7.jpg",
+        "The Saint of Ashes",
+        "Sanctuary of the First Light · Quest 8",
+        "Once a servant of the light, the Saint now guards a corrupted sanctuary.",
+        "Purify the shrines and prepare for close combat once protection falls."
+      ]
+    ]
+  },
+  {
+    "id": "guardian-4",
+    "title": "Stone and royal steel",
+    "sub": "Bestiary · guardian dossiers · minor spoilers",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "boss8.jpg",
+        "The Firstborn of Stone",
+        "Shattered Depths · Quest 9",
+        "An ancient guardian of the broken earth, far older than the party’s expedition.",
+        "Recover the Keystone; avoid warned shockwaves and exploit weakened armour."
+      ],
+      [
+        "boss9.jpg",
+        "Lord Valdran",
+        "Court of Fallen Kings · Quest 10",
+        "The former king’s champion remains loyal even in the ruin of his kingdom.",
+        "Gather the royal seals; keep a healthy defender ready when his shield falls."
+      ]
+    ]
+  },
+  {
+    "id": "guardian-5",
+    "title": "The last darkness",
+    "sub": "Bestiary · guardian dossiers · minor spoilers",
+    "intro": "Study the enemy before committing a turn.",
+    "sections": [],
+    "heroes": [
+      [
+        "boss10.jpg",
+        "Mordrath the Soulbinder",
+        "Obsidian Gate · Quest 11",
+        "The old High Sorcerer preserves his master’s unnatural power with ritual magic.",
+        "Interrupt the rituals; deal with summoned cultists as well as Mordrath."
+      ],
+      [
+        "boss11.jpg",
+        "Aldric the Hollow",
+        "Heart of Oblivion · Quest 12",
+        "The fallen king of Ashenreach, imprisoned deep beneath his lost kingdom.",
+        "Follow Malachar’s final instructions; remove his protection and heed danger warnings."
+      ]
+    ]
+  },
+  {
     "id": "tips",
     "title": "Secrets of survival",
     "sub": "Field advice",
@@ -582,7 +858,7 @@
       ]
     ],
     "note": "If a door will not open, read the current quest objectives. A missing key or seal is often the answer.",
-    "illustration": "lore08.jpg"
+    "illustration": "party0.jpg"
   },
   {
     "id": "quick",
@@ -633,7 +909,7 @@
         "Survivors return to the Guild and the party is restored for the next quest. Unrecovered physical gear can be lost."
       ]
     ],
-    "illustration": "lore10.jpg"
+    "illustration": "party3.jpg"
   },
   {
     "id": "back",

@@ -61,7 +61,7 @@ function claimForgeReward(s){
  if(i!==undefined){s.bags[i].push({id:'forgemasterPlate',n:1});delete s.pendingForgeReward;}
  return s;
 }
-g.EchoesBalance={release:"63.45",jewelleryKind,migrateEquip,migrateTreasure,shieldAlly,ravenRetry,grantForgeReward,claimForgeReward,gear,spells,maxBonus,uses,spellDice,strike,mitigation,fatal};
+g.EchoesBalance={release:"63.46",jewelleryKind,migrateEquip,migrateTreasure,shieldAlly,ravenRetry,grantForgeReward,claimForgeReward,gear,spells,maxBonus,uses,spellDice,strike,mitigation,fatal};
 })(globalThis);
 
 // Board utility and preview containment (shared by all campaign pages).

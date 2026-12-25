@@ -38,7 +38,8 @@
         "Choose a primary action, such as attacking or searching, then End turn. Repeat for the other heroes. The Dungeon Master controls enemies after your party has acted."
       ]
     ],
-    "note": "You do not need to rush. Read the status bar, check the board and think before committing."
+    "note": "You do not need to rush. Read the status bar, check the board and think before committing.",
+    "illustration": "scene01.jpg"
   },
   {
     "id": "controls",
@@ -63,7 +64,8 @@
         "Interact changes with nearby objects and enemies. Search room, Spells / Abilities, History and Menu are available when appropriate."
       ]
     ],
-    "note": "A dimmed button means that action is not currently permitted. Check range, room clearance, remaining movement and action availability."
+    "note": "A dimmed button means that action is not currently permitted. Check range, room clearance, remaining movement and action availability.",
+    "illustration": "scene02.jpg"
   },
   {
     "id": "heroes1",
@@ -136,7 +138,8 @@
         "Finish explicitly. After all eligible living heroes finish, discovered active enemies move and attack automatically. Wait for their phase and cinematic sequences to finish."
       ]
     ],
-    "note": "The safest habit: plan your destination and target before rolling or spending an action."
+    "note": "The safest habit: plan your destination and target before rolling or spending an action.",
+    "illustration": "scene02.jpg"
   },
   {
     "id": "combat",
@@ -161,7 +164,8 @@
         "Three skulls against one enemy shield = two damage before special effects. No skulls means no ordinary hit; a full defence blocks it."
       ]
     ],
-    "note": "Choose a target with a clear approach. Focus attacks on one threat rather than leaving several enemies alive."
+    "note": "Choose a target with a clear approach. Focus attacks on one threat rather than leaving several enemies alive.",
+    "illustration": "scene04.jpg"
   },
   {
     "id": "magic",
@@ -186,7 +190,8 @@
         "Later merchants and discoveries expand the spellbook. A spell’s own description gives range, charges and effect. Walls, closed doors and obstructing characters or solid objects can block sight."
       ]
     ],
-    "note": "Limited spell charges refill for a new quest. Save Frostbind for the most dangerous surviving enemy."
+    "note": "Limited spell charges refill for a new quest. Save Frostbind for the most dangerous surviving enemy.",
+    "illustration": "scene05.jpg"
   },
   {
     "id": "explore",
@@ -211,7 +216,8 @@
         "Read journals and optional scroll tables, review the Quest log and investigate locks. Keys, seals and quest items can be mandatory. Complete the listed objectives before attempting to escape."
       ]
     ],
-    "note": "The board only shows revealed space. An unremarkable wall may be more interesting than it appears."
+    "note": "The board only shows revealed space. An unremarkable wall may be more interesting than it appears.",
+    "illustration": "scene06.jpg"
   },
   {
     "id": "traps",
@@ -236,7 +242,8 @@
         "Combat in a different room does not automatically block treasure or searching here. The room containing the object must be clear when the action requires it."
       ]
     ],
-    "note": "Keep the Dwarf close when entering a new area. Collect and distribute useful gear before moving on."
+    "note": "Keep the Dwarf close when entering a new area. Collect and distribute useful gear before moving on.",
+    "illustration": "scene07.jpg"
   },
   {
     "id": "equipment",
@@ -261,7 +268,8 @@
         "A standard health potion restores up to 3 HP. Share supplies with eligible nearby allies. Use appropriate slots and make room before collecting more loot."
       ]
     ],
-    "note": "A powerful two-handed weapon trades away shield defence. Compare both stats, not merely attack dice."
+    "note": "A powerful two-handed weapon trades away shield defence. Compare both stats, not merely attack dice.",
+    "illustration": "scene09.jpg"
   },
   {
     "id": "abilities",
@@ -286,7 +294,8 @@
         "A new learned spell can restore an eligible fallen hero. It is limited and does not automatically restore their lost possessions."
       ]
     ],
-    "note": "Do not spend every powerful ability in the first room. Save one for when an encounter turns against you."
+    "note": "Do not spend every powerful ability in the first room. Save one for when an encounter turns against you.",
+    "illustration": "scene10.jpg"
   },
   {
     "id": "guild",
@@ -311,6 +320,151 @@
     "note": "Make a separate manual save at the Guild Hall before beginning every quest."
   },
   {
+    "id": "shops",
+    "title": "The merchants of Raven’s Hollow",
+    "sub": "Guild hall · field guide",
+    "intro": "Four familiar guild stalls and a rare hidden trade await. Choose the hero who will carry or equip each purchase.",
+    "sections": [
+      [
+        "Silas Blackwood",
+        "Everyday supplies and inexpensive gear. Keep a reserve of healing potions."
+      ],
+      [
+        "Hadrik Forgekeeper",
+        "Melee weapons, shields and helmets; compare the attack and defence trade-off."
+      ],
+      [
+        "Nysera Duskmere",
+        "Learn spells and buy magical aids. Learned spells belong to the Wizard."
+      ],
+      [
+        "The Gilded Stranger",
+        "Rare artefacts and valuable upgrades. A Nameless Merchant may be found in secret rooms."
+      ]
+    ],
+    "illustration": "lore04.jpg",
+    "note": "Stock expands with completed quests; shared party gold pays for purchases."
+  },
+  {
+    "id": "guide-shop-silas",
+    "title": "Silas Blackwood",
+    "sub": "Guild hall · merchant profile",
+    "intro": "General supplies. The first stop for a practical adventurer, especially when the party has spent its healing charges.",
+    "sections": [
+      [
+        "Health potion",
+        "25 gold; restores up to three health, capped by the hero’s current maximum. Carry several and distribute among heroes who can reach each other."
+      ],
+      [
+        "Practical buying",
+        "Choose the recipient first, inspect available backpack space and make room where necessary."
+      ]
+    ],
+    "illustration": "lore00.jpg"
+  },
+  {
+    "id": "guide-shop-hadrik",
+    "title": "Hadrik Forgekeeper",
+    "sub": "Guild hall · merchant profile",
+    "intro": "Weapons and armour. A fighter’s equipment determines the balance between attack and survival.",
+    "sections": [
+      [
+        "Early choices",
+        "Iron Axe 90g, Iron Longsword 100g, Exile Sword 95g, Copper Shield 85g; Guard Sallet 95g from the second quest tier."
+      ],
+      [
+        "Compare",
+        "A high-damage two-handed weapon can cost a shield. Keep defensive options ready for the hero who leads approaches."
+      ]
+    ],
+    "illustration": "lore01.jpg"
+  },
+  {
+    "id": "guide-shop-nysera",
+    "title": "Nysera Duskmere",
+    "sub": "Guild hall · merchant profile",
+    "intro": "Magic and potions. Visit for spells that extend the Wizard’s useful roles beyond basic attack and heal.",
+    "sections": [
+      [
+        "Early spells",
+        "Ward of Light 120g at Q2 tier; Infernal Breath 150g at Q3 tier. Supplies include health potions at 25g."
+      ],
+      [
+        "Prioritise",
+        "Choose spells to complement the party: reliable offence, healing, control, then late big-encounter spells."
+      ]
+    ],
+    "illustration": "lore02.jpg"
+  },
+  {
+    "id": "guide-shop-gilded",
+    "title": "The rare merchants",
+    "sub": "Guild hall · merchant profile",
+    "intro": "The Gilded Stranger and the enigmatic Nameless Merchant specialise in uncommon opportunities.",
+    "sections": [
+      [
+        "Gilded Stranger",
+        "Nightreaver 125g and Silver Diamond Ring 150g at Q2 tier; Verdant Edge 240g, Runeward Shield 210g, Sunward Ring 250g and Azure Helm 260g at Q4."
+      ],
+      [
+        "One-time finds",
+        "A hidden quest reward may be unique; do not assume it will be sold by a merchant if you abandon it. Prices and availability are displayed in-game."
+      ]
+    ],
+    "illustration": "lore03.jpg"
+  },
+  {
+    "id": "relics",
+    "title": "Relics and rare rewards",
+    "sub": "Field guide · treasures",
+    "intro": "Rewards range from modest supplies to one-of-a-kind equipment. Story objects are stored apart from ordinary gear.",
+    "sections": [
+      [
+        "Read the item card",
+        "Inspect the item name, compatible heroes, dice bonuses, slot and special effect."
+      ],
+      [
+        "Legendary gear",
+        "Some swords and relics improve attacks against particular enemies or provide limited protection."
+      ],
+      [
+        "Quest objects",
+        "Keys and required relics open specific routes. They are not ordinary equipment or merchandise."
+      ],
+      [
+        "Keep what matters",
+        "Do not abandon unique equipment on a fallen hero’s square. Recovery may save it for future quests."
+      ]
+    ],
+    "illustration": "lore06.jpg"
+  },
+  {
+    "id": "bosses",
+    "title": "Face the danger",
+    "sub": "Field guide · bosses",
+    "intro": "An encounter may have more than one phase, a guardian, ritual, seal or other condition.",
+    "sections": [
+      [
+        "Before entry",
+        "Read the objective list. Bring the party together and heal before opening a major gate."
+      ],
+      [
+        "During combat",
+        "Watch the warning marks and status line; move away from telegraphed hazards."
+      ],
+      [
+        "Use the right tool",
+        "Damage, defence, magic and healing each have their own place. Do not spend rare charges too early."
+      ],
+      [
+        "After victory",
+        "Finish remaining alerted enemies and required objectives; gather survivors at the exit."
+      ]
+    ],
+    "illustration": "quest03.jpg",
+    "note": "A locked boss gate is a clue to unfinished objectives, not a reason to attack the door."
+  },
+  {
     "id": "saves",
     "title": "Preserve your adventure",
     "sub": "Menu, progress, saves and survival",
@@ -333,7 +487,8 @@
         "If all heroes fall, retry the quest or load a save. Fulfil objectives and escort living heroes to the exit. The final quest concludes with Malachar’s epilogue and a return to the menu."
       ]
     ],
-    "note": "Never clear browser/site data if you want to keep your saves. New campaign resets active progress; save first."
+    "note": "Never clear browser/site data if you want to keep your saves. New campaign resets active progress; save first.",
+    "illustration": "scene11.jpg"
   },
   {
     "id": "enemies1",
@@ -426,7 +581,8 @@
         "Save a healing potion and a powerful skill for major battles. Pay attention to the floor, boss messages, prerequisites and the enemy phase."
       ]
     ],
-    "note": "If a door will not open, read the current quest objectives. A missing key or seal is often the answer."
+    "note": "If a door will not open, read the current quest objectives. A missing key or seal is often the answer.",
+    "illustration": "lore08.jpg"
   },
   {
     "id": "quick",
@@ -451,7 +607,33 @@
         "Runeblast unlimited · Frostbind 2 uses/range 2 · Lifeweave 2 uses/range 3/+3 HP. Potions +3 HP. Save at the Guild Hall."
       ]
     ],
-    "note": "Explore. Learn. Protect your companions. Return to Raven’s Hollow."
+    "note": "Explore. Learn. Protect your companions. Return to Raven’s Hollow.",
+    "illustration": "scene08.jpg"
+  },
+  {
+    "id": "survival",
+    "title": "Leave no one behind",
+    "sub": "Field guide · party survival",
+    "intro": "A quest is won by fulfilling its goals and bringing the surviving party to safety.",
+    "sections": [
+      [
+        "Watch health",
+        "Use healing before a hero reaches critical health. Keep the Wizard protected."
+      ],
+      [
+        "Recover equipment",
+        "A fallen hero drops possessions; an adjacent living hero can recover them if there is room."
+      ],
+      [
+        "Retry if defeated",
+        "If the entire party falls, retry the quest from entry or load a manual save."
+      ],
+      [
+        "The next expedition",
+        "Survivors return to the Guild and the party is restored for the next quest. Unrecovered physical gear can be lost."
+      ]
+    ],
+    "illustration": "lore10.jpg"
   },
   {
     "id": "back",

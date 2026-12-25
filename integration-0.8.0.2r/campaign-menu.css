@@ -73,7 +73,7 @@
 
 #campaignMenu [data-page=test] .cm-primary{width:100%}
 
-/* V63.44 — full-screen handbook, no navigation or save-state changes. */
+/* V63.45 — full-screen handbook, no navigation or save-state changes. */
 #campaignMenu .cm-guide-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 2px}
 #campaignMenu .cm-guide-actions .cm-settings-reset{margin:0}
 #campaignMenu .cm-guide-launch{border-color:#e2bb76!important;background:linear-gradient(170deg,#6a4a2a,#392719 65%,#2d2016)!important}

@@ -1,5 +1,5 @@
-import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint,keyVisual} from '../campaign-environment-upgrades.mjs?v=63.44';
-import {createArmourDisplay} from '../quest4-lab/armour-display-geometry.mjs?v=63.44';
+import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint,keyVisual} from '../campaign-environment-upgrades.mjs?v=63.45';
+import {createArmourDisplay} from '../quest4-lab/armour-display-geometry.mjs?v=63.45';
 import {buildRoutes,key,dirs} from './depths-routes.mjs';
 export function buildVaultEnvironment({T,GLTFLoader,Utils,scene,renderer,materials={},loadModels=true,data}){
  const {cells,gates,features,furnishings,newState,gateReady,walkable,route,canTestBoss,canEscape}=buildRoutes(data);
@@ -125,7 +125,7 @@ for(const g of roomGroups.values()){
 roofs.splice(0,roofs.length,...roofs.filter(o=>o.parent!==null),...mergedRoofs);
 const apparitions=[];
 const modelCache=new Map(),modelStats={loaded:0,failed:0},modelJobs=[];
-function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('key-')?'../equipment-test-models/':name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'../quest4-lab/assets/furnishings/')+name+'.glb?v=63.44',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
+function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('key-')?'../equipment-test-models/':name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'../quest4-lab/assets/furnishings/')+name+'.glb?v=63.45',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
 for(const {wrap,width,height,fallback} of insetGroups){
  if(!webgl)continue;
  modelJobs.push(asset('wall-niche').then(original=>{

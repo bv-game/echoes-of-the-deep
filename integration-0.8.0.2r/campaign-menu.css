@@ -73,7 +73,7 @@
 
 #campaignMenu .cm-test-select{display:block;width:100%;margin:10px 0;padding:8px;color:#f6e2bd;background:#21170f;border:1px solid #c3a06a;border-radius:6px}#campaignMenu .cm-test-note{color:#f2d28b;text-align:center;font-size:12px;margin:3px 0}#campaignMenu [data-page=test] .cm-primary{width:100%}
 
-/* V63.42 — full-screen handbook, no navigation or save-state changes. */
+/* V63.43 — full-screen handbook, no navigation or save-state changes. */
 #campaignMenu .cm-guide-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 2px}
 #campaignMenu .cm-guide-actions .cm-settings-reset{margin:0}
 #campaignMenu .cm-guide-launch{border-color:#e2bb76!important;background:linear-gradient(170deg,#6a4a2a,#392719 65%,#2d2016)!important}

@@ -6,6 +6,13 @@ const skeleton={l5:'spine1',th12:'spine2',th1:'spine3',c7:'neck',skull:'head'};
 export const required=['pelvis','spine1','head','upperarm_l','lowerarm_l','hand_l','upperarm_r','lowerarm_r','hand_r','thigh_l','calf_l','foot_l','thigh_r','calf_r','foot_r'];
 export function key(name,flavour='auto'){
  const n=norm(name);
+ if(flavour==='characterCreator'){
+ const x=n.replace(/^ccbase/,'');
+ const core={pelvis:'pelvis',waist:'spine1',spine01:'spine2',spine02:'spine3',necktwist01:'neck',head:'head'};
+ if(core[x])return core[x];
+ const r=x.match(/^([lr])(clavicle|upperarm|forearm|hand|thigh|calf|foot|toebase)$/);
+ return r?suffix[r[2]]+'_'+r[1]:null;
+ }
  if(flavour==='malrik'){
   const m={spine:'pelvis',spine001:'spine1',spine002:'spine2',spine003:'spine3',spine005:'neck',spine006:'head'};
   if(m[n])return m[n];

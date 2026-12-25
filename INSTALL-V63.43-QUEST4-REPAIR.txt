@@ -1,0 +1,8 @@
+ECHOES OF THE DEEP — 0.8.0.2r.63.43 | QUEST 4 MODULE REPAIR
+This ZIP is a source overlay for the existing V63.42 deployment (or a complete earlier deployment with all asset updates applied). Not a standalone game. It includes the V63.42 player guide and all Quest 4 runtime module source dependencies, but not the inherited 3D model/audio/texture assets.
+1. Merge the contents into the GitHub repository ROOT. Overwrite matching files only. Preserve other directories and all assets.
+2. In particular, do not remove integration-0.8.0.2r/quest4-lab: despite its historical name it contains PRODUCTION Quest 4 geometry, rules, models and sound.
+3. Commit, wait for Pages deployment, then open https://bv-game.github.io/integration-0.8.0.2r/index.html?v=63.43
+4. Resume existing progress. Do not use New Campaign or delete browser data. If already in Quest 4, close the stuck tab or home screen app and open https://bv-game.github.io/integration-0.8.0.2r/quest-4.html?v=63.43 using the same Safari storage context if possible.
+5. If it fails again, screenshot the new loading error: it will name any missing module, HTTP status or incorrect script MIME type.
+No combat rules, assets, progression or save format changes. The original error was an import failure in an older 63.37 page; local module import, Q4 runtime and mocked host tests passed. Deployed site was not accessible to this session; live iPhone validation remains unverified.

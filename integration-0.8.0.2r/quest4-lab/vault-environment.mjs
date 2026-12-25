@@ -1,10 +1,10 @@
-import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint} from '../campaign-environment-upgrades.mjs?v=63.37';
-import {createArmourDisplay} from './armour-display-geometry.mjs?v=63.36';
+import {upgradedFurnishing,secretFireplace,knockerSites,finalThroneFootprint,keyVisual} from '../campaign-environment-upgrades.mjs?v=63.43';
+import {createArmourDisplay} from './armour-display-geometry.mjs?v=63.43';
 // Production migration seam: approved r63.20 vault geometry without demo player,
 // test-boss interactions or simulated rewards. Caller supplies the gameplay engine
 // Three instance, loader, renderer, scene and shared stone/floor materials.
-import {data} from './quest4-data.mjs';
-import {cells,gates,features,key,dirs,newState,gateReady,walkable,route,canTestBoss,canEscape,furnishings} from './quest4-routes.mjs';
+import {data} from './quest4-data.mjs?v=63.43';
+import {cells,gates,features,key,dirs,newState,gateReady,walkable,route,canTestBoss,canEscape,furnishings} from './quest4-routes.mjs?v=63.43';
 export function buildVaultEnvironment({T,GLTFLoader,Utils,scene,renderer,materials={},loadModels=true}){
  const webgl=loadModels;
 function texture(kind){
@@ -123,7 +123,7 @@ for(const g of roomGroups.values()){
 }
 roofs.splice(0,roofs.length,...roofs.filter(o=>o.parent!==null),...mergedRoofs);
 const modelCache=new Map(),modelStats={loaded:0,failed:0},modelJobs=[];
-function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'./assets/furnishings/')+name+'.glb?v=63.37',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
+function asset(name){if(!modelCache.has(name))modelCache.set(name,new Promise((resolve,reject)=>new GLTFLoader().load(new URL((name.startsWith('key-')?'../equipment-test-models/':name.startsWith('merchant-stall-')?'../assets/secret-merchants/':'./assets/furnishings/')+name+'.glb?v=63.40',import.meta.url).href,g=>resolve(g.scene),undefined,reject)));return modelCache.get(name)}
 for(const {wrap,width,height,fallback} of insetGroups){
  if(!webgl)continue;
  modelJobs.push(asset('wall-niche').then(original=>{
@@ -141,6 +141,7 @@ function decorate(parent,name,fit,offset=[0,0,0],rotation=0,replace=[],material=
  if(!webgl)return;
  modelJobs.push(asset(name).then(original=>{
   const model=new T.Group();const content=original.clone(true);model.add(content);
+  if(name.startsWith('key-'))content.rotation.x=Math.PI/2;
   if(name==='tall-fireplace')content.rotation.y+=Math.PI/2;
   if(name==='small-throne')content.rotation.y+=Math.PI;
   model.updateMatrixWorld(true);
@@ -326,7 +327,8 @@ for(const [k,g] of gates){
    const faceAngle=Math.atan2(side[0],side[1])-o.rotation.y;
    const facade=new T.Group();o.add(facade);facade.rotation.y=faceAngle;
    // Masonry backing remains with the facade; all slide down together, clear of adjacent props.
-   decorate(facade,hearth,[1.88,3.10,.68],[0,0,.35],0,[],null,false,'secret-hearth',(wrap,d)=>{wrap.position.z=.035+d.z/2;});
+   if(hearth==='sacrificial-altar')decorate(facade,hearth,[1.88,1.32,.78],[0,0,.35],0,[],null,false,null,(wrap,d)=>{wrap.position.z=.035+d.z/2;});
+   else decorate(facade,hearth,[1.88,3.10,.68],[0,0,.35],0,[],null,false,'secret-hearth',(wrap,d)=>{wrap.position.z=.035+d.z/2;});
   }
 
  }else{
@@ -350,7 +352,7 @@ for(const [k,g] of gates){
  o.userData.gateId=g.id;gatesMesh.set(g.id,o);
 }
 for(const [k,f] of features){const g=new T.Group();roomGroups.get(f.room).add(g);g.position.set(f.x*2,0,f.z*2);featureMesh.set(f.id,g);if(['seal','book','key','chest','merchant'].includes(f.type))blocked.add(k);
- if(f.type==='seal'||f.type==='book'||f.type==='key'){box(g,0,.16,0,.92,.32,.92,darkStone);box(g,0,.54,0,.59,.62,.59,stone);box(g,0,.88,0,1,.12,1,darkStone);if(f.type==='seal'){const o=mesh(g,new T.OctahedronGeometry(.4),purple,0,1.35,0);o.userData.spin=true;decorate(g,'floor-lever',[.58,.6,.58],[.49,0,.39])}else if(f.type==='book'){box(g,0,1,0,.62,.12,.45,wood);box(g,0,1.08,0,.54,.045,.39,gold)}else{const o=mesh(g,new T.TorusGeometry(.12,.038,8,16),gold,0,1.23,0);box(g,0,1.02,0,.055,.25,.055,gold);box(g,.06,.94,0,.12,.06,.06,gold);decorate(g,f.id==='silver'?'enchanted-key':'ornate-key',[.53,.54,.53],[0,1.02,0],0,g.children.slice(3),null,true)}}
+ if(f.type==='seal'||f.type==='book'||f.type==='key'){box(g,0,.16,0,.92,.32,.92,darkStone);box(g,0,.54,0,.59,.62,.59,stone);box(g,0,.88,0,1,.12,1,darkStone);if(f.type==='seal'){const o=mesh(g,new T.OctahedronGeometry(.4),purple,0,1.35,0);o.userData.spin=true;decorate(g,'floor-lever',[.58,.6,.58],[.49,0,.39])}else if(f.type==='book'){box(g,0,1,0,.62,.12,.45,wood);box(g,0,1.08,0,.54,.045,.39,gold)}else{const o=mesh(g,new T.TorusGeometry(.12,.038,8,16),gold,0,1.23,0);box(g,0,1.02,0,.055,.25,.055,gold);box(g,.06,.94,0,.12,.06,.06,gold);decorate(g,keyVisual(data.quest,f.id),[.53,.54,.53],[0,1.02,0],0,g.children.slice(3),null,true)}}
  if(f.type==='chest'){box(g,0,.32,0,1.15,.64,.81,wood);box(g,0,.73,0,1.2,.2,.85,wood);for(const xx of [-.39,.39])box(g,xx,.42,.42,.1,.67,.06,iron);box(g,0,.54,.45,.2,.14,.07,gold)}
  if(f.type==='trap')box(g,0,.018,0,1.45,.036,1.45,iron);
  if(f.type==='merchant'){
@@ -374,3 +376,5 @@ return {data,cells,gates,features,roomGroups,passageGroups,roofs,gatesMesh,featu
  dispose(){for(const group of roomGroups.values())group.removeFromParent();}
 };
 }
+
+export {keyVisual};

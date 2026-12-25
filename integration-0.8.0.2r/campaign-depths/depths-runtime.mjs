@@ -6,7 +6,7 @@ export function questRuntime(data){
  const fs=new Map([...features.values()].map(f=>[f.id,f])),gs=new Map([...gates.values()].map(g=>[g.id,g]));
  const itemIds=new Set([...fs.values()].filter(f=>['book','key'].includes(f.type)).map(f=>f.id)),sealIds=new Set([...fs.values()].filter(f=>f.type==='seal').map(f=>f.id));
  const HERO_STARTS=data.heroStarts,ENCOUNTERS=data.encounters,TRAPS=data.traps,CACHE_LOOT=data.cacheLoot;
- function createVaultQuest({environment,actors,consumeAction,awardCache,canInteract=()=>true,playCue=()=>{},carriedFragments=[],now=()=>performance.now()}){
+ function createVaultQuest({environment,actors,consumeAction,awardCache,canInteract=()=>true,playCue=()=>{},onGateStart=()=>0,carriedFragments=[],now=()=>performance.now()}){
   const s={items:new Set(),seals:new Set(),opened:new Set(),claimed:new Set(),discovered:new Set(),escaped:false};
   const motions=new Map(),homes=new Map([...environment.gatesMesh].map(([id,g])=>[id,g.position.clone()]));
   const enemies=()=>actors().enemies,heroes=()=>actors().heroes;
@@ -17,8 +17,8 @@ export function questRuntime(data){
   const clear=a=>!enemies().some(e=>!e.dormant&&e.hp>0&&roomOf(e)===roomOf(a));
   const available=a=>a&&heroes().includes(a)&&a.hp>0&&canInteract(a)&&!s.escaped&&!motions.size;
   const gatePosition=(id,u)=>{const g=environment.gatesMesh.get(id),h=homes.get(id);g.position.copy(h);g.position.y+=(gs.get(id).gate==='secret'?-3.4:3.35)*u;g.visible=u<1};
-  function tick(t=now()){for(const [id,m] of motions){const u=Math.max(0,Math.min(1,(t-m.start)/m.duration));gatePosition(id,u*u*(3-2*u));if(u===1){s.opened.add(id);motions.delete(id)}}}
-  function startGate(g){const duration=g.gate==='secret'?environment.secretOpeningMs||3200:1800;motions.set(g.id,{start:now(),duration});playCue(g.gate==='secret'?'gate_stone':'gate_iron');return pass('gate-opening',{id:g.id,duration})}
+  function tick(t=now()){for(const [id,m] of motions){if(t<m.start)continue;if(!m.started){m.started=true;playCue(m.cue);}const u=Math.max(0,Math.min(1,(t-m.start)/m.duration));gatePosition(id,u*u*(3-2*u));if(u===1){s.opened.add(id);motions.delete(id)}}}
+  function startGate(g){const duration=g.gate==='secret'?environment.secretOpeningMs||3200:1800;const cue=g.gate==='secret'?'gate_stone':'gate_iron',delay=g.gate==='secret'?Math.max(0,onGateStart(g,duration)||0):0;motions.set(g.id,{start:now()+delay,duration,cue,started:!delay});if(!delay)playCue(cue);return pass('gate-opening',{id:g.id,duration})}
   function reason(g){if(g.gate==='secret')return 'Search the adjoining room.';if(g.gate==='boss'&&!canTestBoss(state()))return 'The passage is sealed. Required: '+data.entryRequirements.filter(id=>!has(s,id)).map(id=>fs.get(id).name).join(', ');if(g.gate==='boss defeated'&&!canEscape(state()))return 'Defeat '+data.boss+' and complete the required objectives.';return gateReady(g,state())?'':'Find '+(fs.get(g.gate)?.name||g.gate)+'.'}
   function openGate(a,id){const g=gs.get(id);if(!available(a)||!g||!near(a,g))return fail('Choose an available hero beside the gate.');if(s.opened.has(id))return fail('Already open.');const r=reason(g);return r?fail(r):startGate(g)}
   function searchable(a){return available(a)&&clear(a)?[...gs.values()].filter(g=>g.gate==='secret'&&g.fromRoom===roomOf(a)&&!s.opened.has(g.id)&&!motions.has(g.id)):[]}

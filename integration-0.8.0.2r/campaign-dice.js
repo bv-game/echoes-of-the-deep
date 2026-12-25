@@ -11,7 +11,7 @@ function preload(){
  s.ready=new Promise(resolve=>{
   s.readyListener=e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.kind!=='echoes-dice-ready')return;clearTimeout(s.timer);removeEventListener('message',s.readyListener);resolve(true)};
   addEventListener('message',s.readyListener);s.timer=setTimeout(()=>{dispose(s);resolve(false)},18000);
-  frame.src='./dice-overlay.html?v=63.37';document.body.append(layer);
+  frame.src='./dice-overlay.html?v=63.40';document.body.append(layer);
  });return s.ready;
 }
 async function roll(type,count,results=[],attack=false){

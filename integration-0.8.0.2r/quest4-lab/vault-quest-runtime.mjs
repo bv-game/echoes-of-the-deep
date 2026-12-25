@@ -1,8 +1,8 @@
 // Quest 4 production objective adapter. This module never simulates an attack,
 // awards gold directly, or declares a boss dead from a scenery interaction.
 // Combat, inventory, turn ownership, camera and narration belong to the host.
-import {data} from './quest4-data.mjs';
-import {cells,gates,features,key,gateReady,canTestBoss} from './quest4-routes.mjs';
+import {data} from './quest4-data.mjs?v=63.43';
+import {cells,gates,features,key,gateReady,canTestBoss} from './quest4-routes.mjs?v=63.43';
 
 export const QUEST=4;
 export const HERO_STARTS=Object.freeze([[22,47],[23,47],[22,48],[23,48]].map(Object.freeze));
@@ -41,7 +41,7 @@ const fail=reason=>({ok:false,reason});
 const pass=(event,extra={})=>({ok:true,event,...extra});
 const arr=s=>[...s].sort();
 const readSet=(v,allowed,label)=>{if(!Array.isArray(v)||v.some(x=>!allowed.has(x))||new Set(v).size!==v.length)throw Error('Invalid '+label);return new Set(v)};
-export function createVaultQuest({environment,actors,consumeAction,awardCache,canInteract=()=>true,playCue=()=>{},now=()=>performance.now()}){
+export function createVaultQuest({environment,actors,consumeAction,awardCache,canInteract=()=>true,playCue=()=>{},onGateStart=()=>0,now=()=>performance.now()}){
  if(!environment||typeof actors!=='function'||typeof consumeAction!=='function'||typeof awardCache!=='function')throw Error('Live engine bindings required');
  const s={items:new Set(),seals:new Set(),opened:new Set(),claimed:new Set(),discovered:new Set(),escaped:false};
  const motions=new Map(),gateHomes=new Map();
@@ -72,12 +72,12 @@ export function createVaultQuest({environment,actors,consumeAction,awardCache,ca
  }
  function startGate(g){
   const duration=g.gate==='secret'?environment.secretOpeningMs||3200:1800;
-  motions.set(g.id,{start:now(),duration});playCue(g.gate==='secret'?'gate_stone':'gate_iron');
+  const cue=g.gate==='secret'?'gate_stone':'gate_iron',delay=g.gate==='secret'?Math.max(0,onGateStart(g,duration)||0):0;motions.set(g.id,{start:now()+delay,duration,cue,started:!delay});if(!delay)playCue(cue);
   return pass('gate-opening',{id:g.id,duration});
  }
  function tick(t=now()){
   for(const [id,m] of motions){
-   const u=Math.max(0,Math.min(1,(t-m.start)/m.duration));gatePosition(id,u*u*(3-2*u));
+   if(t<m.start)continue;if(!m.started){m.started=true;playCue(m.cue);}const u=Math.max(0,Math.min(1,(t-m.start)/m.duration));gatePosition(id,u*u*(3-2*u));
    if(u===1){s.opened.add(id);motions.delete(id);}
   }
  }

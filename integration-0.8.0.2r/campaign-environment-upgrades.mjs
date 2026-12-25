@@ -1,4 +1,4 @@
-// V63.37 environmental furnishing plan. Coordinates are existing reserved furnishing tiles;
+// V63.40 environmental furnishing plan. Coordinates are existing reserved furnishing tiles;
 // only the final throne has an explicit 2x2 footprint. No quest gates or rewards change.
 const upgrades={
  4:{'atrium:14,26':'large-statue-1','atrium:30,33':'large-statue-2'},
@@ -11,7 +11,7 @@ const upgrades={
  11:{'hub:32,56':'large-statue-3','guard:33,25':'hanging-cage'},
  12:{'hub:32,47':'large-statue-1','hub:42,47':'large-statue-2','central:42,33':'large-statue-3','boss:42,2':'grand-throne'}
 };
-const secretFireplaces={4:{gate4:'secret-fireplace'},7:{gate10:'tall-fireplace'},10:{gate17:'secret-fireplace'}};
+const secretFireplaces={4:{gate4:'secret-fireplace'},7:{gate10:'tall-fireplace'},8:{gate17:'sacrificial-altar'},10:{gate17:'secret-fireplace'}};
 export function secretFireplace(quest,id){return secretFireplaces[quest]?.[id]||null}
 export function upgradedFurnishing(quest,room,x,z,type){return upgrades[quest]?.[room+':'+x+','+z]||(type==='pew'?'church-pew':type)}
 export const finalThroneFootprint=[[42,2],[43,2],[42,1],[43,1]];
@@ -25,3 +25,6 @@ export function knockerSites(quest,cells,key){
  for(let i=0;i<2*count-1;i++){let a=x+tx*i,b=z+tz*i;if(cells.get(key(a,b))?.room!==room||cells.has(key(a+dx,b+dz)))throw Error('Invalid knocker wall Q'+quest)}
  return Array.from({length:count},(_,i)=>({room,x:x+tx*i*2,z:z+tz*i*2,dx,dz,y:2.5}));
 }
+
+// Stable key appearances; IDs and quest locks are never changed.
+export function keyVisual(quest,id){const q4={bronze:'key-padlock',silver:'key-classic',obsidian:'key-skeleton'};if(quest===4)return q4[id]||'key-classic';const n=Number(String(id).match(/(\d+)$/)?.[1]||1);return ['key-classic','key-padlock','key-skeleton'][(quest+n-5)%3];}

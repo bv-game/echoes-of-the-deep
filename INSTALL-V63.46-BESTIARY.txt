@@ -1,0 +1,5 @@
+ECHOES OF THE DEEP — V63.46 ILLUSTRATED BESTIARY UPDATE
+Merge this cumulative source overlay into your existing GitHub repository ROOT. Replace matching files. Do not delete inherited asset/audio/model libraries or the production quest4-lab directory; this is not a standalone game.
+Includes the V63.44 release fixes, the updated 40-page player guide, new reference-based party artwork and twelve guardian portraits. No gameplay or save format changes.
+Wait for Pages deployment, then launch https://bv-game.github.io/integration-0.8.0.2r/index.html?v=63.46
+Open Menu → Settings → Player guide. The separate print PDF is 80 pages.

@@ -16,7 +16,7 @@ vm.runInNewContext(fs.readFileSync(root+'campaign-menu.js','utf8'),context);
 let api=context.EchoesCampaignMenu;api.install({canOpen:()=>true,progress:()=>({quest:4,completed:3,heroes:[]}),settings:()=>({quality:'High'}),set:()=>{},onOpen:()=>opens++,onClose:()=>closes++});api.open();
 function find(e,p){if(p(e))return e;for(let c of e.children){let x=find(c,p);if(x)return x}}
 let get=t=>find(document.body,e=>e.textContent===t&&e.tagName==='BUTTON');
-assert(!get('Quest selector · test'));assert(!get('Return to campaign'));get('Settings').onclick();get('Player guide').onclick();let iframe=find(document.body,e=>e.tagName==='IFRAME');assert(iframe);assert(iframe.src==='player-guide.html?v=63.45');assert.equal(opens,1);assert.equal(closes,0);
+assert(!get('Quest selector · test'));assert(!get('Return to campaign'));get('Settings').onclick();get('Player guide').onclick();let iframe=find(document.body,e=>e.tagName==='IFRAME');assert(iframe);assert(iframe.src==='player-guide.html?v=63.46');assert.equal(opens,1);assert.equal(closes,0);
 handlers.message({source:{},origin:context.location.origin,data:{type:'echoes:guide-menu'}});assert(find(document.body,e=>e.tagName==='IFRAME'));
 handlers.message({source:iframe.contentWindow,origin:'https://wrong.example',data:{type:'echoes:guide-menu'}});assert(find(document.body,e=>e.tagName==='IFRAME'));
 handlers.message({source:iframe.contentWindow,origin:context.location.origin,data:{type:'echoes:guide-menu'}});assert(!find(document.body,e=>e.tagName==='IFRAME'));assert(api.isOpen());assert.equal(closes,0);get('Continue').onclick();assert.equal(closes,1);assert(!api.isOpen());

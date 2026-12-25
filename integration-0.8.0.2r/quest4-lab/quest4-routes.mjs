@@ -1,4 +1,4 @@
-import {data} from './quest4-data.mjs?v=63.45';
+import {data} from './quest4-data.mjs?v=63.46';
 export const key=(x,z)=>`${x},${z}`;
 export const dirs=[[0,-1],[1,0],[0,1],[-1,0]];
 export const cells=new Map(), gates=new Map(), features=new Map();
